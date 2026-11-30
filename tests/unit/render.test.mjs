@@ -7,17 +7,22 @@ const a = load();
 const item = id => { a.reset(); a.S.F.all = 1; return a.evalAll().find(x => x.r.id === id); };
 
 test('R01 cards flag an unconfirmed payload and leave sourced ones alone', () => {
-  const tahoe = a.cardHTML(item('tahoe15'));
-  assert.match(tahoe, /class="unconf"/);
-  assert.match(tahoe, /Unconfirmed payload\./);
-  assert.match(tahoe, /door-jamb Tire and Loading label/);
+  const open = a.DB.find(r => r.conf.pay === 'r');
+  assert.ok(open, 'at least one record still has an unconfirmed payload');
+  const card = a.cardHTML(item(open.id));
+  assert.match(card, /class="unconf"/);
+  assert.match(card, /Unconfirmed payload\./);
+  assert.match(card, /door-jamb Tire and Loading label/);
   assert.doesNotMatch(a.cardHTML(item('seq23')), /class="unconf"/);
 });
 
 test('R02 a setup with an unverified tow rating says so, even when the record is verified', () => {
   a.reset();
-  const r = a.byId.f150_21, c = r.cfg[1];
-  assert.equal(c.c, 'r');
+  // A copy of a verified record with one setup marked unverified.
+  const src = a.byId.silv19;
+  assert.equal(src.conf.tow, 'v');
+  const r = { ...src, cfg: src.cfg.map(x => ({ ...x })) }, c = r.cfg[1];
+  c.c = 'r';
   const html = a.ticketHTML(a.ev(r, c, a.S.P));
   assert.match(html, /Unconfirmed tow rating\./);
   assert.match(html, /window sticker or owner’s manual/);
@@ -25,10 +30,10 @@ test('R02 a setup with an unverified tow rating says so, even when the record is
 
 test('R03 door-sticker payload and tow figures replace the unconfirmed warning on the ticket', () => {
   a.reset();
-  const r = a.byId.tahoe15, c = r.cfg[0];
-  const ov = { pay: 1650, t: 8600 };
+  const r = a.DB.find(x => x.conf.pay === 'r'), c = r.cfg[0];
+  const ov = { pay: 1250, t: c.t };
   assert.doesNotMatch(a.ticketHTML(a.ev(r, c, a.S.P, ov), ov), /class="unconf"/);
-  assert.match(a.ticketHTML(a.ev(r, c, a.S.P, { pay: 1650 }), { pay: 1650 }), /class="unconf"/);
+  assert.match(a.ticketHTML(a.ev(r, c, a.S.P, { pay: 1250 }), { pay: 1250 }), /class="unconf"/);
 });
 
 test('R04 the ticket carries the tongue-weight advice for a light tongue', () => {

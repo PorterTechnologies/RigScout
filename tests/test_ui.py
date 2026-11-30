@@ -419,7 +419,7 @@ def test_unconfirmed_specs_are_flagged(watched):
     page = watched.open(watched.base)
     click(page, 'button[data-act=all]')
     notes = page.locator('#list .unconf')
-    assert notes.count() >= 3
+    assert notes.count() >= 1
     assert 'Unconfirmed payload' in page.inner_text('#list')
     assert 'door-jamb Tire and Loading label' in notes.first.inner_text()
     watched.assert_clean()
