@@ -45,19 +45,20 @@ try{const raw=localStorage.getItem(LS);if(raw)S=merge(clone(DEF),JSON.parse(raw)
 function save(push=true){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(push)queuePush()}
 
 // ===== Tow math =====
-const occW=P=>P.occ.reduce((s,o)=>s+num(o.w),0);
+const pos=v=>Math.max(0,num(v));
+const occW=P=>P.occ.reduce((s,o)=>s+pos(o.w),0);
 function ev(r,c,P,ov){
  ov=ov||{};
  const N=P.occ.length,K=P.occ.filter(o=>o.kid).length,ow=occW(P),T=Math.max(0,num(P.trailer)),fw=P.type==='fw';
  const twPct=fw?20:num(P.twPct)||12;
- const tw=T?(num(P.twLb)>0?num(P.twLb):Math.round(T*twPct/100)):0;
+ const tw=T?(pos(P.twLb)>0?pos(P.twLb):Math.round(T*twPct/100)):0;
  const pay=c.pay||r.pay;
  let cap=ov.pay||(P.best?pay.m:pay.t);
  const t=ov.t||c.t, g=ov.g||c.g||null;
  const curb=c.curb||r.curb;
  let cw=curb?(P.best?curb[0]:curb[1]):null;
  if(ov.pay&&ov.gvwr)cw=ov.gvwr-ov.pay;
- const other=ow+num(P.cargo)+num(P.hitch)+num(P.acc);
+ const other=ow+pos(P.cargo)+pos(P.hitch)+pos(P.acc);
  const used=other+tw, margin=cap-used;
  const towPct=T&&t?T/t:0;
  const tgLim=ov.tg||c.tg||Math.round(t*(num(P.tgPct)||10)/100), tgAssumed=!(ov.tg||c.tg);
@@ -87,6 +88,17 @@ function ev(r,c,P,ov){
  const score=(seatBad||(fw&&!isTruck(r))?-9:0)+Math.min(...xs);
  return {r,c,tw,twPct,ow,N,K,T,cap,used,margin,t,towPct,tgLim,tgAssumed,cw,gcw,g,gm,fw,reasons:R,v:worst===2?'over':worst===1?'tight':'fit',score};
 }
+// Bumper-pull tongue weight belongs at 10–15% of the loaded trailer (5% floor for a boat):
+// lighter invites sway, heavier overloads the hitch and rear axle. Applies to the rig, not one vehicle.
+const pct1=x=>(Math.round(x*1000)/10)+'%';
+function tongueAdvice(P){const T=pos(P.trailer);if(!T||P.type==='fw')return null;
+ const lb=pos(P.twLb)>0?pos(P.twLb):T*(num(P.twPct)||12)/100,p=lb/T,lo=P.tpick==='s-boat'?0.05:0.10;
+ if(p<lo)return {k:'twlow',s:1,p,m:`Tongue is ${pct1(p)} of the trailer, under the ${pct(lo)} minimum: expect sway. Load heavy gear ahead of the trailer axles.`};
+ if(p>0.15)return {k:'twhigh',s:1,p,m:`Tongue is ${pct1(p)} of the trailer, over the usual 15%: it loads the hitch and rear axle. Shift weight back or re-weigh.`};
+ return null}
+// Which of this setup's figures have no published source behind them yet.
+function unconfirmed(r,c){const u=[];if((c.c||r.conf.tow)==='r')u.push('tow rating');if(r.conf.pay==='r')u.push('payload');return u}
+const unconfHTML=(r,c)=>{const u=unconfirmed(r,c);return u.length?`<p class="unconf" role="note"><b>Unconfirmed ${u.join(' and ')}.</b> No published source checked yet, so treat ${u.length>1?'these numbers':'this number'} as an estimate${u.includes('payload')?': read the payload off the door-jamb Tire and Loading label':''}${u.includes('tow rating')?`${u.includes('payload')?', and':': confirm'} the tow rating on the window sticker or owner’s manual`:''}.</p>`:''};
 const VR={fit:0,tight:1,over:2};
 const better=(a,b)=>VR[a.v]-VR[b.v]||b.score-a.score;
 const mpgOf=(r,c)=>c.mpg||r.mpg||null;

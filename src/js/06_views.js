@@ -48,7 +48,9 @@ function renderSaved(){
   ${s.notes?`<p>${esc(s.notes)}</p>`:''}
   <div class="acts">${href?`<a class="btn" href="${esc(href)}">Open listing</a>`:''}<button data-act="lotload" data-id="${esc(s.id)}">Open in At the lot</button><button class="ghost" data-act="del" data-id="${esc(s.id)}">Delete</button></div></article>`}).join('');
 }
-function csv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+// Text a spreadsheet would run as a formula (=, +, -, @, tab, CR) gets a leading apostrophe; plain numbers stay numbers.
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s)&&!/^[+-]?\d+(\.\d+)?$/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`};
+function csv(){const q=csvCell;
  const head=['Vehicle','Setup','Verdict','Price','Miles','VIN','Payload left (lb)','Trailer use','Link','Notes'];
  const rows=S.saved.map(s=>{const g=getK(s.k),e=g?ev(g.r,g.c,S.P,stickerOv(s.st)):null;return [s.label,g?`${g.c.e} ${g.c.d} ${g.c.p||''}`:'',e?VL[e.v]:'',s.price||'',s.miles||'',s.vin||'',e?Math.round(e.margin):'',e&&e.T?pct(e.towPct):'',s.url||'',s.notes||''].map(q).join(',')});
  return [head.map(q).join(','),...rows].join('\n')}

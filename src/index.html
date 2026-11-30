@@ -52,6 +52,7 @@
      </details>
      <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
      <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
+     <p id="twWarn" class="warn" role="status" aria-live="polite"></p>
      <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
      <div class="two"><label class="f">Cargo in the vehicle (lb)<input id="cargo" type="number" inputmode="numeric" min="0"></label><label class="f">Hitch &amp; WD bars (lb)<input id="hitch" type="number" inputmode="numeric" min="0"></label></div>
      <div class="two"><label class="f">Accessories added (lb)<input id="acc" type="number" inputmode="numeric" min="0"></label><label class="f">Tow guideline <output id="thOut"></output><input id="thresh" type="range" min="60" max="100" step="5"></label></div>
@@ -86,7 +87,7 @@
     </div>
     <p class="dim">Saved on this device only. <button id="fReset" class="ghost mini" type="button">Reset filters</button></p>
    </div>
-   <p class="count" id="count"></p>
+   <p class="count" id="count" role="status" aria-live="polite"></p>
    <div class="list" id="list"></div>
   </div>
  </div>
@@ -130,7 +131,7 @@
   <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
  </details>
  <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
- <p>RigScout v1.2 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
+ <p>RigScout v1.3 · vehicle data compiled and source-checked November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
  <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
 </footer>
 </main>
