@@ -1,0 +1,2089 @@
+{
+ "batch": "A1",
+ "records": [
+  {
+   "id": "exp07",
+   "setups": [
+    {
+     "years": [
+      2007,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 11800,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same 11,800/6,000 in 2007, 2008, 2009, 2010, 2012, 2013 and 2014 guides (3.31). 2011 owner guide gives 11,800/6,000 with no axle ratio. Weight-carrying hitch 6,000 lb / 600 lb tongue (2007, 2011-2014 hitch tables)."
+    },
+    {
+     "years": [
+      2010,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 11800,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "3.73 4x2 row appears in 2010, 2012, 2013, 2014 guides (not in 2007-2009). 2011 owner guide lists no axle ratio."
+    },
+    {
+     "years": [
+      2007,
+      2007
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g07",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Weight-distributing hitch 9,200/920 per 2007 guide hitch table (text extraction)."
+    },
+    {
+     "years": [
+      2008,
+      2008
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 910,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g08",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2008 owner guide (a1og08a) agrees: 15,000/9,200 optional tow pkg, axle 'All'. Integrated hitch rated 9,100 lb / 910 lb tongue weight-distributing (a1og08c), below the 9,200 vehicle rating; 2008 guide hitch page not read."
+    },
+    {
+     "years": [
+      2009,
+      2009
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g09",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2009 guide lists the 4x2 HD rating with 3.73 (no 3.31 HD row). Hitch table not read for 2009."
+    },
+    {
+     "years": [
+      2010,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same in 2010, 2012, 2013, 2014 guides; 2011 owner guide 15,000/9,200 (no axle). Hitch 9,200/920 WD from 2011-2014 tables; 2010 hitch table not read."
+    },
+    {
+     "years": [
+      2010,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2010 guide also lists 4x2 9,200 at GCWR 15,100 (second HD row, unexplained). 2009 has 3.73 too (separate row)."
+    },
+    {
+     "years": [
+      2007,
+      2009
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g09",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2007, 2008, 2009 guides; 2008 owner guide also 12,100/6,000."
+    },
+    {
+     "years": [
+      2010,
+      2011
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g10",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2010 guide (3.31 and 3.73 both 12,000/6,000); 2011 owner guide 12,000/6,000 with no axle ratio."
+    },
+    {
+     "years": [
+      2010,
+      2011
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g10",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "See 3.31 row; 2011 from owner guide (no axle)."
+    },
+    {
+     "years": [
+      2012,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2012, 2013, 2014 guides."
+    },
+    {
+     "years": [
+      2012,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2012, 2013, 2014 guides."
+    },
+    {
+     "years": [
+      2007,
+      2007
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g07",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2008,
+      2008
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9050,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 910,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g08",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2008 RV guide prints 9,050; the 2008 owner guide (a1og08a) gives 9,000 for the same 4x4 optional-package setup. Hitch WD limit 9,100/910 per owner guide."
+    },
+    {
+     "years": [
+      2009,
+      2009
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g09",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2010,
+      2010
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 8900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g10",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2010 guide also repeats 9,200/8,900 at GCWR 15,100."
+    },
+    {
+     "years": [
+      2010,
+      2010
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 8900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g10",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2011,
+      2011
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": null,
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1og11",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Owner guide 'optional trailer tow package'; no axle ratio listed. Hitch 6,000/600 WC, 9,200/920 WD (a1og11h)."
+    },
+    {
+     "years": [
+      2012,
+      2012
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 8900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g12",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2012,
+      2012
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 8900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g12",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2013,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2013 and 2014 guides identical."
+    },
+    {
+     "years": [
+      2013,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2007,
+      2008
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g08",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2007 and 2008 guides; 2008 owner guide (a1og08b) also 12,200/6,000."
+    },
+    {
+     "years": [
+      2009,
+      2009
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g09",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2009 guide puts the 4x2 standard rows on 3.31 for both Expedition and EL."
+    },
+    {
+     "years": [
+      2010,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2010, 2012, 2013, 2014 guides; 2011 owner guide 12,100/6,000 (no axle)."
+    },
+    {
+     "years": [
+      2007,
+      2009
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g09",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2007, 2008, 2009 guides; 2008 owner guide also 12,400/6,000."
+    },
+    {
+     "years": [
+      2010,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2010, 2012, 2013, 2014 guides; 2011 owner guide 12,300/6,000 (no axle)."
+    },
+    {
+     "years": [
+      2007,
+      2008
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g08",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2007 and 2008 guides print 9,000; the 2008 owner guide (a1og08b) gives 8,950."
+    },
+    {
+     "years": [
+      2009,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 8900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 890,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2009, 2010, 2012, 2013, 2014 guides; 2011 owner guide 8,900. EL hitch 6,000/600 WC and 8,900/890 WD per 2012-2014 hitch tables (2011 owner guide hitch page lists 9,200/920 without separating EL)."
+    },
+    {
+     "years": [
+      2007,
+      2008
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 8750,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g08",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2007 and 2008 guides print 8,750; the 2008 owner guide gives 8,700."
+    },
+    {
+     "years": [
+      2009,
+      2014
+     ],
+     "engine": "5.4L SOHC 3-valve V8",
+     "disp": 5.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 890,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g14",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2009-2014 guides and 2011 owner guide."
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.15",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Identical in 2015, 2016, 2017 guides."
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.15",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14900,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 9,200 lb / 920 lb weight-distributing in 2015 and 2016 tables; weight-carrying 6,600/660 (2015 text extraction) vs 6,000/600 (2016 page image); 2017 hitch page not read. Over 6,000 lb needs WD hitch; frontal area 36 sq ft without HD pkg, 60 with."
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14900,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 9,200 lb / 920 lb weight-distributing in 2015 and 2016 tables; weight-carrying 6,600/660 (2015 text extraction) vs 6,000/600 (2016 page image); 2017 hitch page not read. Over 6,000 lb needs WD hitch; frontal area 36 sq ft without HD pkg, 60 with."
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "4x4 HD is 9,200 in all three guides (2015, 2016, 2017), not 9,000. Hitch receiver: 9,200 lb / 920 lb weight-distributing in 2015 and 2016 tables; weight-carrying 6,600/660 (2015 text extraction) vs 6,000/600 (2016 page image); 2017 hitch page not read. Over 6,000 lb needs WD hitch; frontal area 36 sq ft without HD pkg, 60 with."
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (119 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2015 guide prints this 15,200 row without the HD-package footnote; 2016 and 2017 mark it as requiring the Class IV HD pkg."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "3.31 EL rows appear in 2016 and 2017 guides, not 2015."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.31",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "EL hitch 9,200/920 WD per 2015 and 2016 tables."
+    },
+    {
+     "years": [
+      2015,
+      2016
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12800,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g16",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2015 and 2016 guides."
+    },
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.73",
+     "tow": 6700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12800,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2015,
+      2016
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 920,
+     "tongue_limit_no_wd": null,
+     "source": "a1g16",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2015 and 2016 guides."
+    },
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition EL (131 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1g17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7400,
+     7400
+    ],
+    "payload_range": [
+     1851,
+     1851
+    ],
+    "curb_range": [
+     5549,
+     5549
+    ],
+    "source": "a1cars08",
+    "note": "Only one trim checked (2008 XLT 4x2: GVWR 7,400, payload 1,851, curb 5,549, GCWR 11,800). No Ford payload/GVWR table found for 2007-2017; guides point to the door-jamb label."
+   },
+   "not_found": [
+    "2009 and 2010 hitch receiver ratings (hitch page not reached)",
+    "2017 hitch receiver ratings (p.35 not read)",
+    "2008 RV guide hitch table (owner guide used instead)",
+    "2011 axle ratios (owner guide lists none)",
+    "Per-setup GVWR/payload for all 2007-2017 configurations",
+    "EL hitch ratings for 2007-2011 separate from Expedition"
+   ]
+  },
+  {
+   "id": "exp18",
+   "setups": [
+    {
+     "years": [
+      2018,
+      2018
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": null,
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": 7200,
+     "payload_max": 1757,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1cars18",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com XLT 4x2; also lists dead-weight hitch 5,000 lb. Matches the 2019 guide's 4x2 standard row."
+    },
+    {
+     "years": [
+      2018,
+      2018
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": null,
+     "tow": 5900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": 7450,
+     "payload_max": 1758,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1cars18p",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com Platinum 4x4 lists 5,900 lb (WD) / 5,000 lb dead-weight at GCWR 12,100; the 2019 Ford guide lists 6,000 at 12,100."
+    },
+    {
+     "years": [
+      2018,
+      2018
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": null,
+     "tow": 9300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1ed18",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Edmunds lists max towing 'up to 9,300 lbs' and the HD Trailer Tow Pkg option; no 2018 Ford towing-guide Expedition table found (2018 RV guide omits it)."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.15",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2019, 2020, 2021 guides identical. Ford's 2019 media spec sheet (a1media19) instead lists 6,600 / GCWR 12,300 for 4x2 and 6,500 / 12,500 for 4x4 - figures that look carried over; the towing guides are used here."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver (Class IV std): 6,000/600 weight-carrying, 9,300/930 weight-distributing (2019 table). WD hitch required over 6,000 lb; HD pkg (536) adds 3.73 e-LSD axle, brake controller, Pro Trailer Backup Assist. Media spec sheet lists HD GCWR 14,900 (conflicts)."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Guide lists two 3.31 4x4 standard rows (GCWR 12,100 and 12,300, both 6,000) without saying which build gets which."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Second 3.31 4x4 row; see above."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "FX4 Off-Road Pkg (17F)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "3.73 axle included with FX4 Off-Road Package."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver (Class IV std): 6,000/600 weight-carrying, 9,300/930 weight-distributing (2019 table). WD hitch required over 6,000 lb; HD pkg (536) adds 3.73 e-LSD axle, brake controller, Pro Trailer Backup Assist. Media spec sheet lists HD GCWR 15,200 (conflicts)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7200,
+     7450
+    ],
+    "payload_range": [
+     1757,
+     1758
+    ],
+    "curb_range": [
+     5368,
+     5692
+    ],
+    "source": "a1cars18",
+    "note": "Cars.com 2018 XLT 4x2 (GVWR 7,200, payload 1,757, curb 5,443) and Platinum 4x4 (7,450 / 1,758 / 5,692); Ford 2019 media sheet base curb 5,368 (4x2) and 5,623 (4x4), column order inferred. Cars.com payloads look templated across trims."
+   },
+   "not_found": [
+    "2018 Ford towing-guide Expedition table (2018 RV guide has none)",
+    "2018 4x4 HD rating and all 2018 axle ratios/GCWRs except Cars.com rows",
+    "2020 and 2021 hitch tables (2019 values assumed in notes only)",
+    "Per-setup GVWR/payload from Ford"
+   ]
+  },
+  {
+   "id": "expmax18",
+   "setups": [
+    {
+     "years": [
+      2018,
+      2018
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": null,
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": 7550,
+     "payload_max": 1757,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "a1cars18m",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com MAX XLT 4x4 (Platinum 4x4 page a1cars18mp identical: 6,000 WD / 5,000 dead-weight, GCWR 12,400, GVWR 7,550). Matches the 2019 guide."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2019, 2020, 2021 guides identical."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 900,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,300/630 weight-carrying, 9,000/900 weight-distributing (2019 table)."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "MAX 4x4 standard rating is 6,000, not 6,300. Media spec sheet (a1media19) lists 6,600 / GCWR 12,800 (conflicts)."
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "FX4 Off-Road Pkg (17F)",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2019,
+      2021
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 900,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g19",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,300/630 weight-carrying, 9,000/900 weight-distributing (2019 table). Media spec sheet lists HD GCWR 15,300 (conflicts)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7550,
+     7550
+    ],
+    "payload_range": [
+     1757,
+     1757
+    ],
+    "curb_range": [
+     5534,
+     5793
+    ],
+    "source": "a1cars18m",
+    "note": "Cars.com 2018 MAX XLT 4x4 and Platinum 4x4 both GVWR 7,550, payload 1,757, curb 5,793; Ford 2019 media sheet MAX base curb 5,534 (4x2) / 5,794 (4x4), column order inferred."
+   },
+   "not_found": [
+    "2018 MAX 4x2 and all 2018 HD ratings from a Ford document",
+    "Per-setup GVWR/payload from Ford"
+   ]
+  },
+  {
+   "id": "exp22",
+   "setups": [
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,000/600 weight-carrying, 9,300/930 weight-distributing (2022 guide p.45; same in 2023/2024 sheets). Frontal area 55 sq ft without HD pkg, 60 with. 2023 and 2024 Ford sheets' text extraction gives the same GCWR/trailer sequence; column assignment for those years follows the 2022 page image."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Electronic limited-slip 3.73 axle",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Footnote: included with electronic limited-slip rear axle."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,000/600 weight-carrying, 9,300/930 weight-distributing (2022 guide p.45; same in 2023/2024 sheets). Frontal area 55 sq ft without HD pkg, 60 with. 2023 and 2024 Ford sheets' text extraction gives the same GCWR/trailer sequence; column assignment for those years follows the 2022 page image."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition (122.5 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 600,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "15,500 GCWR confirmed on the 2022 page image (shared row with MAX 4x4)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7200,
+     7450
+    ],
+    "payload_range": [
+     1757,
+     1758
+    ],
+    "curb_range": [
+     5443,
+     5623
+    ],
+    "source": "a1cars22",
+    "note": "Cars.com 2022 XLT 4x4 (GVWR 7,450, payload 1,758, base curb 5,623, GCWR 12,300) and 2023 XL 4x2 (a1cars23: 7,200 / 1,757 / 5,443, GCWR 12,000). Ford sheets give no GVWR/payload."
+   },
+   "not_found": [
+    "Per-trim GVWR/payload from Ford (Timberline, Stealth not rated separately in the towing tables)"
+   ]
+  },
+  {
+   "id": "expmax22",
+   "setups": [
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,300/630 weight-carrying, 9,000/900 weight-distributing (2022 guide p.45; same in 2023/2024 sheets). 2024 text extraction attaches the HD-pkg footnote to this 12,500/6,300 row; the 2022 page image does not."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Standard (no HD tow pkg)",
+     "axle": "3.31",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "MAX 4x4 standard rating is 6,000, not 6,300."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Electronic limited-slip 3.73 axle",
+     "axle": "3.73",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12400,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": ""
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15200,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 900,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,300/630 weight-carrying, 9,000/900 weight-distributing (2022 guide p.45; same in 2023/2024 sheets)."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "3.5L EcoBoost V6",
+     "disp": 3.5,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Expedition MAX (131.6 in WB)",
+     "package": "Heavy-Duty Trailer Tow Pkg",
+     "axle": "3.73",
+     "tow": 9000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 900,
+     "tongue_limit_no_wd": 630,
+     "source": "a1g22",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Hitch receiver: 6,300/630 weight-carrying, 9,000/900 weight-distributing (2022 guide p.45; same in 2023/2024 sheets)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7300,
+     7550
+    ],
+    "payload_range": [
+     1756,
+     1757
+    ],
+    "curb_range": [
+     5544,
+     5793
+    ],
+    "source": "a1cars23m",
+    "note": "Cars.com 2023 MAX XLT 4x2 (GVWR 7,300, payload 1,756, curb 5,544, GCWR 12,500) and 2022 MAX Platinum 4x4 (a1cars22m: 7,550 / 1,757 / 5,793, GCWR 12,400)."
+   },
+   "not_found": [
+    "Per-trim GVWR/payload from Ford"
+   ]
+  }
+ ],
+ "sources": {
+  "a1g07": [
+   "Ford 2007 RV & Trailer Towing Guide (rev. Apr 2008), Expedition table p.20 (read from page image); hitch table p.25 (text extraction)",
+   "https://FifthWheelSt.com/documents/ford/2007RVTTguideApr08.pdf"
+  ],
+  "a1g08": [
+   "Ford 2008 RV & Trailer Towing Guide (rev. Apr 2008), Expedition table p.23 (read from page image)",
+   "https://FifthWheelSt.com/documents/ford/2008RVTTgdeSep08.pdf"
+  ],
+  "a1og08a": [
+   "Ford 2008 Expedition Owner Guide p.258, Expedition towing table (manualsdir transcription)",
+   "https://www.manualsdir.com/manuals/602266/ford-2008-expedition-v1.html?page=258"
+  ],
+  "a1og08b": [
+   "Ford 2008 Expedition Owner Guide p.259, Expedition EL table (manualsdir transcription)",
+   "https://www.manualsdir.com/manuals/602266/ford-2008-expedition-v1.html?page=259"
+  ],
+  "a1og08c": [
+   "Ford 2008 Expedition Owner Guide p.260, integrated hitch ratings (manualsdir transcription)",
+   "https://www.manualsdir.com/manuals/602266/ford-2008-expedition-v1.html?page=260"
+  ],
+  "a1g09": [
+   "Ford 2009 RV & Trailer Towing Guide, Expedition tables p.23 (read from page image)",
+   "https://FifthWheelSt.com/documents/ford/2009RVTrailer.pdf"
+  ],
+  "a1g10": [
+   "Ford 2010 RV & Trailer Towing Guide, Expedition/Navigator selector p.24 (read from page image)",
+   "https://FifthWheelSt.com/documents/ford/2010RVTrailer.pdf"
+  ],
+  "a1og11": [
+   "Ford 2011 Expedition Owner Guide p.232 towing table (manualsdir transcription)",
+   "https://www.manualsdir.com/manuals/602137/ford-2011-expedition.html?page=232"
+  ],
+  "a1og11h": [
+   "Ford 2011 Expedition Owner Guide p.233 hitch ratings (manualsdir transcription)",
+   "https://www.manualsdir.com/manuals/602137/ford-2011-expedition.html?page=233"
+  ],
+  "a1g12": [
+   "Ford 2012 RV & Trailer Towing Guide, Expedition/Navigator selector p.23 (read from page image); hitch table p.27 (text extraction)",
+   "https://FifthWheelSt.com/documents/ford/2012FLRVTTgdeMar1.pdf"
+  ],
+  "a1g13": [
+   "Ford 2013 RV & Trailer Towing Guide (dealer-hosted), Expedition/Navigator selector p.20 and hitch receiver table p.24 (read from page images)",
+   "https://pictures.dealer.com/kengrodyfordfleet/5a2b4f1d0a0e0acc4f6b5cafb127c062.pdf"
+  ],
+  "a1g14": [
+   "Ford 2014 RV & Trailer Towing Guide (dealer-hosted), Expedition/Navigator selector p.20 (read from page image); hitch table p.25 (text extraction)",
+   "https://pictures.dealer.com/kengrodyfordfleet/5a2a47220a0e0acc4f6b5caf2b8c40df.pdf"
+  ],
+  "a1g15": [
+   "Ford/Lincoln 2015 RV & Trailer Towing Guide, Expedition/Navigator selector p.22 (read from page image); hitch table p.28 and frontal area p.13 (text extraction)",
+   "https://img.hardworkingtrucks.com/files/base/randallreilly/all/migrated-files/hwt/2014/10/Ford_Linc_15RVTTgde_Sep30.pdf"
+  ],
+  "a1g16": [
+   "Ford/Lincoln 2016 Towing Guide (Ford Pro), Expedition/Navigator selector p.22 and hitch receiver table p.28 (read from page images)",
+   "https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/towing-guides/Ford_Linc_16RVTTowGuide.pdf"
+  ],
+  "a1g17": [
+   "Ford 2017 RV & Trailer Towing Guide (dealer-hosted), Expedition selector p.28 (read from page image)",
+   "https://pictures.dealer.com/baierlfordfd/c7e0b11e0a0e0acc1dc4d39c59d84b56.pdf"
+  ],
+  "a1cars18": [
+   "Cars.com 2018 Ford Expedition XLT 4x2 specs",
+   "https://www.cars.com/research/ford-expedition-2018/specs/394894"
+  ],
+  "a1cars18p": [
+   "Cars.com 2018 Ford Expedition Platinum 4x4 specs",
+   "https://www.cars.com/research/ford-expedition-2018/specs/394900/"
+  ],
+  "a1cars18m": [
+   "Cars.com 2018 Ford Expedition MAX XLT 4x4 specs",
+   "https://www.cars.com/research/ford-expedition_max-2018/specs/394906/"
+  ],
+  "a1cars18mp": [
+   "Cars.com 2018 Ford Expedition MAX Platinum 4x4 specs",
+   "https://www.cars.com/research/ford-expedition_max-2018/specs/394908/"
+  ],
+  "a1ed18": [
+   "Edmunds 2018 Ford Expedition features & specs (XLT 4x2: max towing up to 9,300 lb; HD Trailer Tow Pkg listed)",
+   "https://www.edmunds.com/ford/expedition/2018/features-specs"
+  ],
+  "a1g19": [
+   "Ford 2019 RV & Trailer Towing Guide (Ford Pro), SUVs selector p.32 and hitch receiver table p.38 (read from page images)",
+   "https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/towing-guides/2019_Ford_RVandTrailerTowingGuide.pdf"
+  ],
+  "a1g20": [
+   "Ford 2020 RV & Trailer Towing Guide, Expedition selector p.33 (read from page image)",
+   "https://blueovaltrucks.com/tech/pdf_documents/2020_ford_towing_guide.pdf"
+  ],
+  "a1g21": [
+   "Ford 2021 RV & Trailer Towing Guide, Expedition selector p.36 (read from page image)",
+   "https://blueovaltrucks.com/tech/pdf_documents/2021_ford_towing_guide.pdf"
+  ],
+  "a1media19": [
+   "Ford Media 2019 Expedition technical specifications (text extraction; column order inferred)",
+   "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2019/expedition/2019-expedition.pdf"
+  ],
+  "a1g22": [
+   "Ford 2022 RV & Trailer Towing Guide, Expedition selector p.40 and hitch receiver table p.45 (read from page images)",
+   "https://fifthwheelst.com/documents/ford/2022_RV_Trailer_Towing_Guide.pdf"
+  ],
+  "a1x23": [
+   "Ford 2023 Expedition towing info sheet: selector, hitch receiver table, Option 536 contents, frontal area (text extraction)",
+   "https://www.vdm.ford.com/content/dam/brand_ford/en_us/brand/towing/pdf/2023_Ford%20Expedition_Towing%20Info_Dec16.pdf"
+  ],
+  "a1x24": [
+   "Ford 2024 Expedition Towing Guide: selector, hitch receiver table, Option 536 contents, frontal area (text extraction)",
+   "https://www.vdm.ford.com/content/dam/brand_ford/en_us/brand/towing/pdf/2024-Ford-Expedition-Towing-Guide.pdf"
+  ],
+  "a1cars08": [
+   "Cars.com 2008 Ford Expedition XLT 2WD specs",
+   "https://www.cars.com/research/ford-expedition-2008/specs/"
+  ],
+  "a1cars22": [
+   "Cars.com 2022 Ford Expedition XLT 4x4 specs",
+   "https://www.cars.com/research/ford-expedition-2022/specs/423618/"
+  ],
+  "a1cars23": [
+   "Cars.com 2023 Ford Expedition XL 4x2 specs",
+   "https://www.cars.com/research/ford-expedition-2023/specs"
+  ],
+  "a1cars22m": [
+   "Cars.com 2022 Ford Expedition MAX Platinum 4x4 specs",
+   "https://www.cars.com/research/ford-expedition_max-2022/specs/424369/"
+  ],
+  "a1cars23m": [
+   "Cars.com 2023 Ford Expedition MAX XLT 4x2 specs",
+   "https://www.cars.com/research/ford-expedition_max-2023/specs/432511"
+  ]
+ }
+}

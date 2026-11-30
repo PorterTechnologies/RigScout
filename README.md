@@ -53,6 +53,8 @@ src/index.html      page markup (template with build placeholders)
 src/styles.css
 src/js/             app code, concatenated in name order into one strict-mode script
 fonts/              Barlow, latin subset (SIL OFL 1.1, from Fontsource)
+data/research/      every published rating found per vehicle, with sources (JSON)
+tools/gen_ratings.py  turns data/research into src/js/02b_ratings.js
 build.py
 tests/unit/          Node unit tests and the loader that runs src/js in a VM
 tests/test_build.py
@@ -67,10 +69,11 @@ Each pull request runs every test. Each push to `main` runs [publish.yml](.githu
 
 ## Vehicle and trailer data
 
-- **Vehicles** live in `src/js/02_vehicles.js`: one record per generation and one config per engine, drive and tow package. Each record lists its sources and a confidence tag per number group (verified, partly verified, owner-reported, unverified).
+- **Vehicles** live in `src/js/02_vehicles.js`: one record per generation and one config per engine, drive and tow package. Each record lists its sources and a confidence tag per number group (verified, partly verified, owner-reported, unverified). These headline setups pick each vehicle's best match on the card.
+- **Per-trim ratings** live in `data/research/*.json`: 1,559 published ratings across the 36 vehicles, one per year range, engine, drive, cab and box, package and axle, with conventional, fifth-wheel and gooseneck tow ratings, GCWR, GVWR, max payload and hitch tongue limits wherever the maker printed them, each with its source. `python tools/gen_ratings.py` regenerates `src/js/02b_ratings.js` from them (never edit that file by hand); the page shows every row under "Every setup, notes & sources" with a verdict for your rig and year and engine filters. A maker's figure that agrees across sources is tagged verified; one that differs between years or guides, or that came from a dealer or review site, is tagged partly verified.
 - **Trailers** live in `src/js/03_trailers.js`. Each catalog entry is one floorplan in one model year, with its source page. Trailer weights shift every model year, and sources disagree even within one year, so the trailer's own labels always win.
 
-In November 2026 the payload and tow figures that had no source were checked against factory towing guides, owner's manuals and spec pages, and each record now cites what was read. Where sources disagreed, the lower figure is used. Anything still without a published source is flagged as unconfirmed in the app, on the card and the scale ticket, with what to read on the vehicle instead.
+In November 2026 the payload and tow figures that had no source were checked against factory towing guides, owner's manuals and spec pages, and each record now cites what was read. Where sources disagreed, the lower figure is used. Anything without a published source is flagged as unconfirmed in the app, on the card and the scale ticket, with what to read on the vehicle instead; as of this pass no tow or payload figure is left unconfirmed.
 
 If you spot a wrong number, open an issue and include a source. A factory spec page is best.
 

@@ -1,0 +1,1587 @@
+{
+ "batch": "E1",
+ "records": [
+  {
+   "id": "wag22",
+   "setups": [
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Series III",
+     "package": "",
+     "axle": "3.21",
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13700,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 740,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table). Jeep's 2022 table has no Series I 4x2 row."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Series III",
+     "package": "3.92 axle (max tow)",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 60 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Series II",
+     "package": "",
+     "axle": "3.21",
+     "tow": 8790,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 879,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table). Note this 3.21 row's GCWR is 15,000 (higher than other 3.21 rows) as printed."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Series II",
+     "package": "3.92 axle (max tow)",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 60 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series I",
+     "package": "",
+     "axle": "3.21",
+     "tow": 7180,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13700,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 718,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series I",
+     "package": "3.92 axle (max tow)",
+     "axle": "3.92",
+     "tow": 8480,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 848,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series II",
+     "package": "",
+     "axle": "3.21",
+     "tow": 7170,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13700,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 717,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series II",
+     "package": "3.92 axle (max tow)",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 60 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series III",
+     "package": "",
+     "axle": "3.21",
+     "tow": 7170,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13700,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 717,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series III",
+     "package": "3.92 axle (max tow)",
+     "axle": "3.92",
+     "tow": 8470,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 847,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. The table rates 5.7L by trim and axle only; the 3.92 axle is the max-tow setup (no package name in the table)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Series II / Series III (also Carbide)",
+     "package": "",
+     "axle": null,
+     "tow": 6130,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 613,
+     "tongue_limit_no_wd": 500,
+     "source": "e1cars23wag",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com trim pages: weight-distributing hitch figure; dead-weight hitch 5,000 lb / 500 lb tongue. iSeeCars 2023 gives the same standard figures and GCWR 12,300. Axle not listed (Jeep's 2024 handbook shows 3.55 for this standard setup)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series II / Series III (also Carbide)",
+     "package": "",
+     "axle": null,
+     "tow": 5980,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 598,
+     "tongue_limit_no_wd": 500,
+     "source": "e1cars23wag",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com trim pages: weight-distributing hitch figure; dead-weight hitch 5,000 lb / 500 lb tongue. iSeeCars 2023 gives the same standard figures and GCWR 12,300. Axle not listed (Jeep's 2024 handbook shows 3.55 for this standard setup)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2/4x4",
+     "config": "Series II / Series III",
+     "package": "HD Trailer Tow Pkg (3.92 axle)",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1kbb23wag",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "KBB, Edmunds and iSeeCars all give 'up to 10,000 lb' for the 2023 3.0L, without a 4x2/4x4 split or GCWR. Cars.com lists the HD Trailer Tow Package with 3.92 axle ($1,270-$1,770). 2024 handbook: 10,000 lb for both 4x2 and 4x4 at 123-in wheelbase."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "5.7L V8 eTorque",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "base Wagoneer 4x4 (5.7L; production ended 04/23 per Edmunds)",
+     "package": "max tow",
+     "axle": null,
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1kbb23wag",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "KBB lists the 2023 5.7L 4WD at 10,000 lb max; no Jeep table for 2023 was found to confirm trim/axle splits (2022 Jeep table gives 10,000 only for Series II 3.92 4x4)."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "123-in wheelbase (Wagoneer, not L)",
+     "package": "",
+     "axle": "3.55",
+     "tow": 6120,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 612,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook lists frontal area 40 sq ft. Same table: Wagoneer L (130-in) 3.0L SO 4x2 5,870 / 4x4 5,640 / 4x2 Max Tow 10,000 / 4x4 Max Tow 9,850."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "123-in wheelbase (Wagoneer, not L)",
+     "package": "",
+     "axle": "3.55",
+     "tow": 5890,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 589,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook lists frontal area 40 sq ft. Same table: Wagoneer L (130-in) 3.0L SO 4x2 5,870 / 4x4 5,640 / 4x2 Max Tow 10,000 / 4x4 Max Tow 9,850."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo (Standard Output, 420 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2/4x4",
+     "config": "123-in wheelbase (Wagoneer, not L)",
+     "package": "Max Tow",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook lists frontal area 60 sq ft. Same table: Wagoneer L (130-in) 3.0L SO 4x2 5,870 / 4x4 5,640 / 4x2 Max Tow 10,000 / 4x4 Max Tow 9,850."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7300,
+     7700
+    ],
+    "payload_range": [
+     1490,
+     1610
+    ],
+    "curb_range": [
+     5825,
+     6230
+    ],
+    "source": "e1isc22wag"
+   },
+   "not_found": [
+    "Official Jeep 2023 Wagoneer towing table (owner's manual not readable; 2023 rows are from Cars.com/KBB/iSeeCars)",
+    "2023 5.7L standard (non-max-tow) and per-trim max-tow figures",
+    "2023 3.0L max-tow GCWR and tongue weight",
+    "2022 Series I 4x2 (not in Jeep's table)",
+    "Receiver/hitch class limits and payload by setup from Jeep documents"
+   ]
+  },
+  {
+   "id": "gw22",
+   "setups": [
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "",
+     "axle": null,
+     "tow": 8450,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 845,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. Axle not listed for 6.4L. Jeep's table has 4x2 rows for the 6.4L, but KBB and iSeeCars list only 4WD 2022 Grand Wagoneer trims."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Tow",
+     "axle": null,
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 60 sq ft. Axle not listed for 6.4L. Jeep's table has 4x2 rows for the 6.4L, but KBB and iSeeCars list only 4WD 2022 Grand Wagoneer trims."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "",
+     "axle": null,
+     "tow": 8260,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 826,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. Axle not listed for 6.4L."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Tow",
+     "axle": null,
+     "tow": 9860,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 986,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22tt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. Axle not listed for 6.4L."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "",
+     "axle": null,
+     "tow": 5850,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 585,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22sup",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. From Jeep's 2022 Grand Wagoneer/Wagoneer 3.0L Engine Supplement (same rows appear as '3.0L High Output' in Jeep's 2022 HTML towing page). The supplement does not say which model; HO is the Grand Wagoneer engine. Whether any MY2022 vehicle shipped with the 3.0L is not confirmed."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Tow",
+     "axle": null,
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22sup",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 60 sq ft. From Jeep's 2022 Grand Wagoneer/Wagoneer 3.0L Engine Supplement (same rows appear as '3.0L High Output' in Jeep's 2022 HTML towing page). The supplement does not say which model; HO is the Grand Wagoneer engine. Whether any MY2022 vehicle shipped with the 3.0L is not confirmed."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "",
+     "axle": null,
+     "tow": 5630,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 563,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22sup",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 40 sq ft. From Jeep's 2022 Grand Wagoneer/Wagoneer 3.0L Engine Supplement (same rows appear as '3.0L High Output' in Jeep's 2022 HTML towing page). The supplement does not say which model; HO is the Grand Wagoneer engine. Whether any MY2022 vehicle shipped with the 3.0L is not confirmed."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Tow",
+     "axle": null,
+     "tow": 9840,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 984,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep22sup",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep's 2022 table lists frontal area 55 sq ft. From Jeep's 2022 Grand Wagoneer/Wagoneer 3.0L Engine Supplement (same rows appear as '3.0L High Output' in Jeep's 2022 HTML towing page). The supplement does not say which model; HO is the Grand Wagoneer engine. Whether any MY2022 vehicle shipped with the 3.0L is not confirmed."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "base 4x4 (Series I)",
+     "package": "",
+     "axle": null,
+     "tow": 8370,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 837,
+     "tongue_limit_no_wd": 500,
+     "source": "e1cars23gw",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com: weight-distributing hitch figure; dead-weight hitch 5,000 lb / 500 lb. iSeeCars agrees (8,370, GCWR 15,000)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "6.4L V8",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "base 4x4 (Series I)",
+     "package": "HD Trailer Tow Pkg (max tow)",
+     "axle": null,
+     "tow": 9930,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1isc23gw",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "iSeeCars max towing 9,930 (its GCWR column shows 15,000 for this trim, which looks like the standard rating). KBB lists 9,850 for the 2023 6.4L. Conflicting secondaries; no Jeep 2023 table found."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series II / Series III / Obsidian",
+     "package": "",
+     "axle": null,
+     "tow": 5620,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12300,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 562,
+     "tongue_limit_no_wd": 500,
+     "source": "e1cars23gw2",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com Series II 4x4: weight-distributing hitch figure; dead-weight 5,000 / 500. iSeeCars agrees (5,620, GCWR 12,300)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Series II / Series III / Obsidian",
+     "package": "HD Trailer Tow Pkg (max tow)",
+     "axle": null,
+     "tow": 9880,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1isc23gw",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "iSeeCars max towing 9,880; KBB says 10,000 and Edmunds 'up to 9,800'. Conflicting secondaries; no Jeep 2023 table found."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "123-in wheelbase (Grand Wagoneer, not L)",
+     "package": "",
+     "axle": "3.92",
+     "tow": 8410,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 841,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook, frontal area 55 sq ft. The table lists only 3.0L engines for 2024. Grand Wagoneer L (130-in): 4x2 8,210 / 4x4 7,930 (GCWR 12,300) / 4x2 Max Tow 9,670 / 4x4 Max Tow 9,450."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "123-in wheelbase (Grand Wagoneer, not L)",
+     "package": "",
+     "axle": "3.92",
+     "tow": 8200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 820,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook, frontal area 55 sq ft. The table lists only 3.0L engines for 2024. Grand Wagoneer L (130-in): 4x2 8,210 / 4x4 7,930 (GCWR 12,300) / 4x2 Max Tow 9,670 / 4x4 Max Tow 9,450."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "123-in wheelbase (Grand Wagoneer, not L)",
+     "package": "Max Tow",
+     "axle": "3.92",
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook, frontal area 60 sq ft. The table lists only 3.0L engines for 2024. Grand Wagoneer L (130-in): 4x2 8,210 / 4x4 7,930 (GCWR 12,300) / 4x2 Max Tow 9,670 / 4x4 Max Tow 9,450."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.0L Hurricane I6 twin-turbo High Output (510 hp)",
+     "disp": 3.0,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "123-in wheelbase (Grand Wagoneer, not L)",
+     "package": "Max Tow",
+     "axle": "3.92",
+     "tow": 9810,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 981,
+     "tongue_limit_no_wd": null,
+     "source": "e1jeep24oh",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Jeep 2024 handbook, frontal area 55 sq ft. The table lists only 3.0L engines for 2024. Grand Wagoneer L (130-in): 4x2 8,210 / 4x4 7,930 (GCWR 12,300) / 4x2 Max Tow 9,670 / 4x4 Max Tow 9,450."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7700,
+     7700
+    ],
+    "payload_range": [
+     1360,
+     1470
+    ],
+    "curb_range": [
+     6340,
+     6431
+    ],
+    "source": "e1isc22gw"
+   },
+   "not_found": [
+    "Official Jeep 2023 Grand Wagoneer towing table (2023 rows are secondary and conflict on max tow: 9,850/9,880/9,930/10,000)",
+    "2023 max-tow GCWR for 3.0L HO",
+    "GVWR from a Jeep document (spec sites give 7,700 lb, which is below curb + payload for Series I: 6,340 + 1,450 = 7,790)",
+    "Receiver/hitch limits"
+   ]
+  },
+  {
+   "id": "durango14",
+   "setups": [
+    {
+     "years": [
+      2014,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 6200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 11600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 620,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur14ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Frontal area 40 sq ft. 2014 guide: weight-distributing hitch mandatory at 3,500 lb GTW or more; vehicles without the factory trailer tow package limited to 3,500 lb (350 lb tongue); rear GAWR 3,900 lb. Same 3.6/5.7 figures in the 2015 user guide, 2018 and 2021 owner's manuals and 2024 handbook; 2016-17, 2019-20, 2022-23 manuals not seen individually (bracketed by identical tables)."
+    },
+    {
+     "years": [
+      2014,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 6200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 11600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 620,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur14ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Frontal area 40 sq ft. 2014 guide: weight-distributing hitch mandatory at 3,500 lb GTW or more; vehicles without the factory trailer tow package limited to 3,500 lb (350 lb tongue); rear GAWR 3,900 lb. Same 3.6/5.7 figures in the 2015 user guide, 2018 and 2021 owner's manuals and 2024 handbook; 2016-17, 2019-20, 2022-23 manuals not seen individually (bracketed by identical tables)."
+    },
+    {
+     "years": [
+      2014,
+      2024
+     ],
+     "engine": "5.7L HEMI V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 740,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur14ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Frontal area 60 sq ft. 2014 guide: weight-distributing hitch mandatory at 3,500 lb GTW or more; vehicles without the factory trailer tow package limited to 3,500 lb (350 lb tongue); rear GAWR 3,900 lb. Same 3.6/5.7 figures in the 2015 user guide, 2018 and 2021 owner's manuals and 2024 handbook; 2016-17, 2019-20, 2022-23 manuals not seen individually (bracketed by identical tables)."
+    },
+    {
+     "years": [
+      2014,
+      2024
+     ],
+     "engine": "5.7L HEMI V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 7200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13100,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 720,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur14ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Frontal area 60 sq ft. Dodge's 2023 towing web page says 'tow up to 7,400' for R/T and Citadel V8 AWD, contradicting the owner's manuals' 7,200. 2014 guide: weight-distributing hitch mandatory at 3,500 lb GTW or more; vehicles without the factory trailer tow package limited to 3,500 lb (350 lb tongue); rear GAWR 3,900 lb. Same 3.6/5.7 figures in the 2015 user guide, 2018 and 2021 owner's manuals and 2024 handbook; 2016-17, 2019-20, 2022-23 manuals not seen individually (bracketed by identical tables)."
+    },
+    {
+     "years": [
+      2015,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "",
+     "package": "Light Duty Cooling (no tow group)",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8900,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 350,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur15ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Light Duty Cooling row first appears in the 2015 user guide (clearly tabulated there); the same row is in the 2018/2021 manuals and 2024 handbook. 2014 guide instead says any vehicle without the factory tow package is limited to 3,500 lb / 350 lb."
+    },
+    {
+     "years": [
+      2015,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "",
+     "package": "Light Duty Cooling (no tow group)",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8900,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 350,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur15ug",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Light Duty Cooling row first appears in the 2015 user guide (clearly tabulated there); the same row is in the 2018/2021 manuals and 2024 handbook. 2014 guide instead says any vehicle without the factory tow package is limited to 3,500 lb / 350 lb."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.7L HEMI V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "R/T",
+     "package": "Tow N Go Pkg",
+     "axle": null,
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur21om",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021 manual and 2024 handbook text extraction separated columns; rows mapped by order (counts match). Stellantis 2021 fact sheet: Tow N Go new for 2021, R/T AWD only. Frontal area 60 sq ft."
+    },
+    {
+     "years": [
+      2018,
+      2018
+     ],
+     "engine": "6.4L HEMI V8 (SRT)",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "SRT",
+     "package": "",
+     "axle": "3.70",
+     "tow": 8600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6500,
+     "payload_max": 1350,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur18srt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "FCA 2018 Durango SRT spec sheet: 'maximum trailer weight 8,600 lb (3,901 kg)', GVWR 6,500, curb 5,510, payload 1,350, axle 3.70. Edmunds 2018 SRT says 8,700 lb. Note Dodge's later SRT guides print '8,700 lb (3,901 kg)', but 3,901 kg = 8,600 lb."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "6.4L HEMI V8 (SRT 392)",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "SRT 392",
+     "package": "",
+     "axle": null,
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur21srt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "SRT Performance Features Guide table, frontal area 55 sq ft. Metric printed as 3,901 kg (=8,600 lb)."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "6.2L supercharged HEMI V8 (SRT Hellcat)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "SRT Hellcat",
+     "package": "",
+     "axle": null,
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur21srt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "SRT Performance Features Guide table, frontal area 55 sq ft."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "6.4L HEMI V8 (SRT 392)",
+     "disp": 6.4,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "SRT 392",
+     "package": "",
+     "axle": null,
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur23srt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "SRT Performance Features Guide table, frontal area 55 sq ft. Metric printed as 3,901 kg (=8,600 lb)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "6.2L supercharged HEMI V8 (SRT Hellcat)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "SRT Hellcat",
+     "package": "",
+     "axle": null,
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": null,
+     "source": "e1dur23srt",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "SRT Performance Features Guide table, frontal area 55 sq ft."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     6500,
+     7100
+    ],
+    "payload_range": [
+     1280,
+     1640
+    ],
+    "curb_range": [
+     4689,
+     5710
+    ],
+    "source": "e1isc21dur"
+   },
+   "not_found": [
+    "2025 owner's manual table (PDF text not readable past p. ~40)",
+    "SRT 392 ratings for 2019, 2020, 2022, 2024, 2025 (no SRT guide read for those years)",
+    "Hellcat 2024-2025 SRT guide",
+    "Axle ratios for non-SRT setups (not listed in Dodge tables)",
+    "Receiver limits"
+   ]
+  },
+  {
+   "id": "pac17",
+   "setups": [
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": 6005,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac17um",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "Fold-in-Floor seating reduces max GTW by 100 lb (to 3,500). Rows mapped by order in extracted text. Chrysler's 2017 fleet spec sheet confirms 3,600 lb and GVWR 6,005 (gas); hybrid not recommended for towing."
+    },
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "",
+     "package": "None (no factory tow package)",
+     "axle": null,
+     "tow": 1500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 6500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 149,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac17um",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "Printed 1,500 lb (680 kg); 149 lb (67 kg) tongue. Rows mapped by order."
+    },
+    {
+     "years": [
+      2022,
+      2022
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "Touring (Fleet) / Limited / Pinnacle",
+     "package": "Trailer Tow Group",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6300,
+     "payload_max": 1417,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e1ed22pac",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Edmunds 2022 Touring Fleet AWD: 3,600 lb, GVWR 6,300, curb 4,883. iSeeCars 2022 AWD: payload 1,417, GVWR 6,300; FWD: payload 1,534, GVWR 6,055, curb 4,521."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "Touring L",
+     "package": "Road Tripper / Trailer Tow",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "Touring L",
+     "package": "Road Tripper / Trailer Tow",
+     "axle": null,
+     "tow": 3550,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "Limited",
+     "package": "Trailer Tow",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "Limited",
+     "package": "Trailer Tow",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "Pinnacle",
+     "package": "Trailer Tow",
+     "axle": null,
+     "tow": 3550,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "Pinnacle",
+     "package": "Trailer Tow",
+     "axle": null,
+     "tow": 3600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 8600,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 360,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2024 Owner Handbook p. 86 (ManualsLib copy); extracted text lost layout, rows mapped by order. 3,550 rows (Touring L AWD, Pinnacle FWD) should be checked against the printed page; frontal area 40 sq ft. Hybrid: towing not permitted."
+    },
+    {
+     "years": [
+      2024,
+      2024
+     ],
+     "engine": "3.6L Pentastar V6",
+     "disp": 3.6,
+     "fuel": "gas",
+     "drive": "FWD/AWD",
+     "config": "Vehicles using an aftermarket trailer hitch",
+     "package": "None",
+     "axle": null,
+     "tow": 1200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 6500,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 149,
+     "tongue_limit_no_wd": null,
+     "source": "e1pac24oh",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "Printed '1,200 lb (680 kg)'; 680 kg = 1,500 lb (the 2017 figure), so the lb/kg pair is inconsistent; check the printed page."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     6005,
+     6300
+    ],
+    "payload_range": [
+     1417,
+     1534
+    ],
+    "curb_range": [
+     4330,
+     4883
+    ],
+    "source": "e1isc22pac"
+   },
+   "not_found": [
+    "Owner's manual towing tables for 2018-2023 and 2025 (PDF text not readable; manuals elsewhere not found)",
+    "First model year of AWD gas Pacifica with a published tow table (2022 confirmed via Edmunds; 2024 via handbook)",
+    "GCWR/tongue for AWD before 2024"
+   ]
+  }
+ ],
+ "sources": {
+  "e1jeep22tt": [
+   "Jeep (Mopar owner info), 2022 Wagoneer/Grand Wagoneer 'Trailer Towing Weights (Maximum Trailer Weight Ratings)' HTML page (includes 3.0L High Output, 5.7L by Series/axle, 6.4L rows)",
+   "https://vehicleinfo.mopar.com/assets/publications/en-us/Wagoneer/2022/Wagoneer/HTML-TG/GUID-4ACFA3BD-3197-406F-B006-084C42D97C00.html"
+  ],
+  "e1jeep22sup": [
+   "Jeep 2022 Grand Wagoneer/Wagoneer 3.0L Engine Supplement, trailer towing weights, p. 3",
+   "https://msmownerassets.z13.web.core.windows.net/assets/publications/en-us/Wagoneer/2022/Wagoneer/P132589_22_WS_SU_EN_US_Digital.pdf"
+  ],
+  "e1jeep24oh": [
+   "Jeep 2024 Grand Wagoneer/Wagoneer Owner Handbook, Trailer Towing Weights, pp. 59-60",
+   "https://vehicleinfo.mopar.com/assets/publications/en-us/Wagoneer/2024/Grand_Wagoneer/102112_24_WS_OH_EN_USC_DIGITAL_E2_V1.pdf"
+  ],
+  "e1cars23wag": [
+   "Cars.com 2023 Jeep Wagoneer Series II 4x2 / 4x4 and Series III 4x2 / 4x4 spec pages (Series II 4x4 page cited)",
+   "https://www.cars.com/research/jeep-wagoneer-2023/specs/428862"
+  ],
+  "e1kbb23wag": [
+   "Kelley Blue Book, 2023 Jeep Wagoneer specs",
+   "https://www.kbb.com/jeep/wagoneer/2023/specs"
+  ],
+  "e1isc22wag": [
+   "iSeeCars 2022 Jeep Wagoneer specs (GVWR, payload, curb by trim); 2023 page gives 7,300-7,650 GVWR, 1,490-1,610 payload",
+   "https://www.iseecars.com/car/2022-jeep-wagoneer-specs"
+  ],
+  "e1cars23gw": [
+   "Cars.com 2023 Jeep Grand Wagoneer 4x4 (6.4L) specs",
+   "https://www.cars.com/research/jeep-grand_wagoneer-2023/specs"
+  ],
+  "e1cars23gw2": [
+   "Cars.com 2023 Jeep Grand Wagoneer Series II 4x4 (3.0L HO) specs",
+   "https://www.cars.com/research/jeep-grand_wagoneer-2023/specs/428780"
+  ],
+  "e1isc23gw": [
+   "iSeeCars 2023 Jeep Grand Wagoneer specs by trim",
+   "https://www.iseecars.com/car/2023-jeep-grand_wagoneer-specs"
+  ],
+  "e1isc22gw": [
+   "iSeeCars 2022 Jeep Grand Wagoneer specs by trim (GVWR 7,700, GCWR 15,000, std 8,260 / max 9,850)",
+   "https://www.iseecars.com/car/2022-jeep-grand_wagoneer-specs"
+  ],
+  "e1dur14ug": [
+   "2014 Dodge Durango User Guide, Trailer Towing Weights, p. 122 (ManualOwl copy)",
+   "https://www.manualowl.com/am/Dodge/2014-Durango/Manual/7971?page=122"
+  ],
+  "e1dur15ug": [
+   "2015 Dodge Durango User Guide, Trailer Towing Weights, p. 154 (ManualOwl copy)",
+   "https://www.manualowl.com/am/Dodge/2015-Durango/Manual/8421?page=156"
+  ],
+  "e1dur18om": [
+   "2018 Dodge Durango Owner's Manual, Trailer Towing Weights, p. 350 (ManualsLib copy)",
+   "https://www.manualslib.com/manual/1303247/Dodge-Durango-2018.html?page=352"
+  ],
+  "e1dur21om": [
+   "2021 Dodge Durango Owner's Manual, Trailer Towing Weights, p. 158 (ManualsLib copy); same rows in 2024 Owner's Handbook p. 56 https://www.manualslib.com/manual/4195219/Dodge-Durango-2024.html?page=56",
+   "https://www.manualslib.com/manual/2008295/Dodge-Durango-2021.html?page=160"
+  ],
+  "e1dur18srt": [
+   "FCA 2018 Dodge Durango SRT specifications sheet (Chrysler media)",
+   "https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/attachments/2018_DG_Durango_SRT_SP6d8n5alg2anql4va7gnajjcq8e.pdf"
+  ],
+  "e1dur21srt": [
+   "2021 Dodge Durango Performance Features Guide (SRT supplement), trailer towing weights, p. 23",
+   "https://msmownerassets.z13.web.core.windows.net/assets/publications/en-us/Dodge/2021/Durango/P111948_21_WD_S_SU_EN_USC_t_DIGITAL.pdf"
+  ],
+  "e1dur23srt": [
+   "2023 Dodge Durango Performance Features Guide (SRT supplement), trailer towing weights, p. 21",
+   "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2023/Durango/P133116_23_WD_S_SU_EN_USC_DIGITAL.pdf"
+  ],
+  "e1dur21fs": [
+   "Stellantis 2021 Dodge Durango / Durango SRT fact sheet (Tow N Go new for 2021, R/T AWD; 8,700 lb)",
+   "https://embargoed.stellantisnorthamerica.com/newsrelease.do?id=22104"
+  ],
+  "e1dodge23": [
+   "Dodge, 2023 Durango Towing & Capability page",
+   "https://dodge.com/durango/towing.html"
+  ],
+  "e1isc21dur": [
+   "iSeeCars 2021 Dodge Durango specs by trim (GVWR 6,500 V6 / 7,100 V8; payload 1,280-1,640; curb 4,689-5,710)",
+   "https://www.iseecars.com/car/2021-dodge-durango-specs"
+  ],
+  "e1pac17um": [
+   "2017 Chrysler Pacifica User Manual, Trailer Towing Weights, p. 173 (ManualsLib copy)",
+   "https://www.manualslib.com/manual/1138662/Chrysler-2017-Pacifica.html?page=173"
+  ],
+  "e1pac17fl": [
+   "Chrysler (FCA Fleet) 2017 Pacifica Specifications",
+   "https://www.chrysler.com/content/dam/fca-fleet/na/fleet/en_us/chrysler/2017/pacifica/vlp/docs/Pacifica_Specifications.pdf"
+  ],
+  "e1ed22pac": [
+   "Edmunds 2022 Chrysler Pacifica Touring Fleet (AWD) features & specs",
+   "https://www.edmunds.com/chrysler/pacifica/2022/st-401905900/features-specs/"
+  ],
+  "e1isc22pac": [
+   "iSeeCars 2022 Chrysler Pacifica specs by trim",
+   "https://www.iseecars.com/car/2022-chrysler-pacifica-specs"
+  ],
+  "e1pac24oh": [
+   "2024 Chrysler Pacifica Owner Handbook, Trailer Towing Weights, p. 86 (ManualsLib copy)",
+   "https://www.manualslib.com/manual/3580196/Chrysler-Pacifica-2024.html?page=86"
+  ]
+ }
+}

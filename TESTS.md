@@ -1,6 +1,6 @@
 # RigScout test cases
 
-121 test cases: 89 unit tests in Node, 8 build-output tests, 19 browser tests and 5 theme tests. Most browser tests and all theme tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 144 checks.
+135 test cases: 102 unit tests in Node, 8 build-output tests, 20 browser tests and 5 theme tests. Most browser tests and all theme tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 159 checks.
 
 | Suite | Runs where | Command |
 |---|---|---|
@@ -9,9 +9,9 @@
 | Browser (P) | Python + Playwright Chromium; served from `/vibecoded/RigScout/` | `pytest -q tests/test_ui.py` |
 | Theme (T) | Same as Browser; `SHOTS_DIR=shots` also saves light and dark screenshots | `pytest -q tests/test_theme.py` |
 
-The unit tests load `src/js/01`–`07` into a fresh VM context the same strict-mode, single-scope way `build.py` bundles them (`tests/unit/load.mjs`), so they test the shipped code, not a copy. `08_init.js` only wires the page and is covered by the browser tests. Every browser test also fails on any page error, console error or warning, CSP violation, or request that leaves the page's own origin.
+The unit tests load `src/js/01`–`07` (including the generated `02b_ratings.js`) into a fresh VM context the same strict-mode, single-scope way `build.py` bundles them (`tests/unit/load.mjs`), so they test the shipped code, not a copy. `08_init.js` only wires the page and is covered by the browser tests. Every browser test also fails on any page error, console error or warning, CSP violation, or request that leaves the page's own origin.
 
-Every pull request runs all three suites in GitHub Actions before anything can publish.
+Every pull request runs all three suites in GitHub Actions before anything can publish, and CI fails if `src/js/02b_ratings.js` no longer matches `data/research/` (`python tools/gen_ratings.py --check`).
 
 ## Test cases
 
@@ -49,6 +49,14 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **D17** The 2007–17 Expedition matches Ford’s 2008 owner guide
 - **D18** Saved-vehicle keys stay valid: every record still has its first setup
 - **D19** `unconfirmed()` reports exactly the figures tagged unverified
+- **D20** Every vehicle has its published per-trim ratings, and every rating belongs to a vehicle · new
+- **D21** Rating years sit inside the vehicle’s own years and run forward · new
+- **D22** Every rating names an engine, a drive, a source that exists and a known confidence · new
+- **D23** Every rating has a tow or fifth-wheel figure, and every figure is a plausible weight · new
+- **D24** GCWR always exceeds the trailer rating, and GVWR always exceeds max payload · new
+- **D25** Hitch tongue limits stay between 5% and 30% of the conventional rating · new
+- **D26** Fifth-wheel and gooseneck ratings appear only on pickups · new
+- **D27** Each headline setup sits at or below a published rating for the same engine and drive · new
 
 ### Tow math (`tests/unit/engine.test.mjs`)
 
@@ -68,6 +76,7 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **E14** Tongue advice flags a bumper-pull under 10% or over 15%
 - **E15** The verdict is the worst reason and better() ranks fit, tight, over
 - **E16** A heavier trailer never improves the outcome
+- **E17** A fifth-wheel trailer is scored against the fifth-wheel rating when one is published · new
 
 ### Filters, sorting, saved state (`tests/unit/filters.test.mjs`)
 
@@ -116,7 +125,7 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 
 ### Rendered cards, ticket, specs and links (`tests/unit/render.test.mjs`)
 
-- **R01** Cards flag an unconfirmed payload and leave sourced ones alone
+- **R01** Cards flag an unconfirmed payload and leave sourced ones alone (on a copy marked unconfirmed, since none is left)
 - **R02** A setup with an unverified tow rating says so, even when the record is verified
 - **R03** Door-sticker payload and tow figures replace the unconfirmed warning on the ticket
 - **R04** The ticket carries the tongue-weight advice for a light tongue
@@ -124,6 +133,10 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **R06** Listing links carry ZIP, radius, price and miles, and drop a bad ZIP or Craigslist site
 - **R07** Every card shows confidence tags and a verdict
 - **R08** Seat text explains captain’s chairs and the front bench
+- **R09** The specs panel lists every published rating with a verdict, figures and its source · new
+- **R10** The year and engine filters narrow the ratings and say when nothing matches · new
+- **R11** A rating row scores the rig with its own tow, GCWR, tongue and printed payload · new
+- **R12** Rating text and source titles are escaped before they reach the page · new
 
 ### Build output (`tests/test_build.py`, no browser)
 
@@ -151,7 +164,8 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **P11** `test_accessibility_basics` (phone and desktop) · new
 - **P12** `test_routes_and_unknown_hash` (phone and desktop) · new
 - **P13** `test_tongue_weight_advice` (phone and desktop) · new
-- **P14** `test_unconfirmed_specs_are_flagged` (phone and desktop) · new
+- **P14** `test_no_card_carries_an_unconfirmed_flag` (phone and desktop) · new
+- **P20** `test_published_ratings_table_filters_by_year_and_engine` (phone and desktop) · new
 - **P15** `test_negative_weights_do_not_help` (phone and desktop) · new
 - **P16** `test_corrupt_saved_state_starts_fresh` (phone and desktop) · new
 - **P17** `test_saved_vehicle_without_sticker_numbers_opens` (phone and desktop) · new

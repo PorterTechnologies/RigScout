@@ -129,10 +129,10 @@ test('D16 trailer sizes and floorplans are consistent and sourced', () => {
   }
 });
 
-test('D17 the 2007–17 Expedition matches Ford’s 2008 owner guide', () => {
+test('D17 the 2007–17 Expedition matches Ford’s guides, lower year where they differ', () => {
   const r = a.byId.exp07, at = i => r.cfg[i];
   assert.deepEqual([at(0).t, at(0).g, at(0).tg], [9200, 15000, 910]);
-  assert.deepEqual([at(1).t, at(1).g, at(1).tg], [9000, 15000, 910]);
+  assert.deepEqual([at(1).t, at(1).g, at(1).tg], [8900, 15000, 910]); // 2010/2012 guides: 8,900
   assert.deepEqual([at(2).t, at(2).g], [6000, 11800]);
   assert.equal(r.conf.tow, 'v');
   assert.ok(r.src.includes('aman08'));
@@ -152,4 +152,70 @@ test('D19 unconfirmed() reports exactly the figures tagged unverified', () => {
     assert.equal(u.includes('tow rating'), (c.c || r.conf.tow) === 'r', id);
     assert.equal(u.includes('payload'), r.conf.pay === 'r', id);
   });
+});
+
+// ---- Per-trim published ratings (02b_ratings.js, generated from data/research) ----
+const rows = () => Object.entries(a.RT).flatMap(([id, L]) => L.map((x, i) => [a.byId[id], x, `${id} rating ${i}`]));
+
+test('D20 every vehicle has its published ratings, and every rating belongs to a vehicle', () => {
+  for (const r of a.DB) assert.ok((a.RT[r.id] || []).length >= 2, `${r.id} has no ratings`);
+  for (const id of Object.keys(a.RT)) assert.ok(a.byId[id], `ratings for unknown vehicle ${id}`);
+  assert.ok(rows().length >= 1500, `only ${rows().length} ratings`);
+});
+
+test('D21 rating years sit inside the vehicle’s own years and run forward', () => {
+  for (const [r, x, at] of rows()) {
+    assert.ok(x.y[0] <= x.y[1], at);
+    assert.ok(x.y[0] >= r.y[0] - 1 && x.y[1] <= r.y[1] + 1, `${at} ${x.y} vs ${r.y}`);
+  }
+});
+
+test('D22 every rating names an engine, a drive, a source that exists and a known confidence', () => {
+  for (const [, x, at] of rows()) {
+    assert.ok(x.e && x.d, at);
+    assert.ok(a.SRC[x.s], `${at} cites ${x.s}`);
+    assert.match(a.SRC[x.s][1], /^https:\/\//, at);
+    assert.ok(['v', 'm'].includes(x.c), at);
+  }
+});
+
+test('D23 every rating has a tow or fifth-wheel figure, and every figure is a plausible weight', () => {
+  for (const [, x, at] of rows()) {
+    assert.ok(x.t > 0 || x.fw > 0 || x.gn > 0, at);
+    for (const k of ['t', 'fw', 'gn', 'g', 'gv', 'pm', 'tg', 'tgn']) {
+      assert.ok(Number.isInteger(x[k]) && x[k] >= 0 && x[k] <= 40000, `${at} ${k}=${x[k]}`);
+    }
+  }
+});
+
+test('D24 GCWR always exceeds the trailer rating, and GVWR always exceeds max payload', () => {
+  for (const [, x, at] of rows()) {
+    if (x.g) assert.ok(x.g > Math.max(x.t, x.fw, x.gn), `${at} GCWR ${x.g}`);
+    if (x.gv && x.pm) assert.ok(x.gv > x.pm, `${at} GVWR ${x.gv} payload ${x.pm}`);
+  }
+});
+
+test('D25 hitch tongue limits stay between 5% and 30% of the conventional rating', () => {
+  for (const [, x, at] of rows()) {
+    if (x.tg && x.t) assert.ok(x.tg >= x.t * 0.05 && x.tg <= x.t * 0.30, `${at} ${x.tg}/${x.t}`);
+    if (x.tg && x.tgn) assert.ok(x.tgn <= x.tg, `${at} no-WD ${x.tgn} over WD ${x.tg}`);
+  }
+});
+
+test('D26 fifth-wheel and gooseneck ratings appear only on pickups', () => {
+  for (const [r, x, at] of rows()) if (x.fw || x.gn) assert.ok(a.isTruck(r), at);
+});
+
+test('D27 each headline setup sits at or below a published rating for the same engine and drive', () => {
+  // The headline setups take the lower year where guides differ, so none may beat every published row.
+  const eng = s => (String(s).match(/\d\.\d/) || [''])[0];
+  const drv = s => String(s).toLowerCase().replace('2wd', '4x2').replace('4wd', '4x4');
+  for (const id of ['exp07', 'exp18', 'tahoe15', 'sub21', 'f150_21', 'silv19', 'pac17', 'wag22']) {
+    const r = a.byId[id];
+    for (const c of r.cfg) {
+      const same = a.RT[id].filter(x => eng(x.e) === eng(c.e) && drv(c.d).split('/').some(d => drv(x.d).includes(d)) && x.t);
+      if (!same.length) continue;
+      assert.ok(c.t <= Math.max(...same.map(x => x.t)), `${id} ${c.e} ${c.d} ${c.t}`);
+    }
+  }
 });

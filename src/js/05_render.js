@@ -108,10 +108,35 @@ function specsHTML(r){
  const rows=r.cfg.map((c,i)=>{const e=ev(r,c,S.P);return `<tr><td>${esc(c.e)}${c.c?' '+cfTag(c.c):''}</td><td>${c.d}</td><td>${esc(c.p||'—')}</td><td class="n">${c.a||'—'}</td><td class="n">${n(c.t)}</td><td class="n">${c.g?n(c.g):'—'}</td><td class="n">${n(e.cap)}</td><td><span class="vd ${e.v}">${VL[e.v]}</span></td><td><button class="mini" data-act="sel" data-k="${key(r,i)}">Rig</button></td></tr>`}).join('');
  return `<div class="scroll"><table><thead><tr><th>Engine</th><th>Drive</th><th>Package</th><th class="n">Axle</th><th class="n">Tow</th><th class="n">GCWR</th><th class="n">Payload</th><th>Verdict</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
  ${r.note?`<p>${r.note}</p>`:''}
+ ${ratingsHTML(r)}
  ${r.iss&&r.iss.length?`<h4>Known issues</h4><ul>${r.iss.map(([t,cf])=>`<li>${t} ${cfTag(cf)}</li>`).join('')}</ul>`:''}
  <h4>Confirming the axle ratio and package</h4><p>${AX[r.ax]||''}</p>
  <h4>Data confidence</h4><p>Tow ${cfTag(r.conf.tow)} · Payload ${cfTag(r.conf.pay)} · Dimensions ${cfTag(r.conf.dims)}</p>
  ${r.src&&r.src.length?`<h4>Sources</h4><ul class="src">${r.src.map(s=>SRC[s]?`<li><a href="${SRC[s][1]}">${SRC[s][0]}</a></li>`:'').join('')}</ul>`:'<p class="dim">No source checked yet for this one — treat every number as a starting point.</p>'}`;
+}
+// Every published rating found for the vehicle (02b_ratings.js), each scored against the rig.
+// A row becomes a setup for ev(): its own tow, fifth-wheel/gooseneck, GCWR and tongue limit, and
+// its printed max payload where there is one (the typical-trim figure never exceeds it). A tongue
+// limit above 15% of the tow rating is the receiver's own rating, so the verdict caps it at 15%.
+const rtCfg=(r,x)=>({e:x.e,d:x.d,p:x.pk,a:x.a,t:x.t,fw:x.fw||x.gn||0,g:x.g||null,tg:(x.tg||x.tgn)&&x.t?Math.min(x.tg||x.tgn,Math.round(x.t*0.15)):x.tg||x.tgn||0,c:x.c,
+ pay:x.pm?{t:Math.min(r.pay.t,x.pm),m:x.pm}:null});
+const ratingList=(r,yr,en)=>(RT[r.id]||[]).filter(x=>(!yr||(x.y[0]<=yr&&yr<=x.y[1]))&&(!en||x.e===en));
+function ratingRows(r,L){
+ if(!L.length)return '<tr><td colspan="10" class="dim">No published rating matches that year and engine.</td></tr>';
+ return L.map(x=>{const c=rtCfg(r,x),fwT=S.P.type==='fw',has=fwT?(c.fw||c.t):c.t,e=has?ev(r,c,S.P):null,s=SRC[x.s];
+  const yrs=x.y[0]===x.y[1]?x.y[0]:x.y[0]+'–'+x.y[1];
+  const fw=x.fw&&x.gn&&x.fw!==x.gn?`${n(x.fw)} / ${n(x.gn)}`:(x.fw||x.gn)?n(x.fw||x.gn):'—';
+  const tg=x.tg?n(x.tg)+(x.tgn&&x.tgn!==x.tg?` <span class="dim">(${n(x.tgn)} no WD)</span>`:''):x.tgn?`${n(x.tgn)} <span class="dim">no WD</span>`:'—';
+  return `<tr><td>${yrs}</td><td><b>${esc(x.e)}</b> · ${esc(x.d)}${x.a?' · '+esc(x.a)+' axle':''}<br>${esc(x.cf)}${x.pk?' · '+esc(x.pk):''}${x.nt?`<br><small class="dim">${esc(x.nt)}</small>`:''}</td><td class="n">${x.t?n(x.t):'—'}</td><td class="n">${fw}</td><td class="n">${x.g?n(x.g):'—'}</td><td class="n">${x.gv?n(x.gv):'—'}</td><td class="n">${x.pm?n(x.pm):'—'}</td><td class="n">${tg}</td><td>${e?`<span class="vd ${e.v}">${VL[e.v]}</span>`:'—'}</td><td>${s?`<a href="${esc(s[1])}">${esc(s[0])}</a> `:''}${cfTag(x.c)}</td></tr>`}).join('');
+}
+function ratingsHTML(r){
+ const L=RT[r.id];if(!L||!L.length)return '<p class="dim">No per-trim ratings on file for this one yet.</p>';
+ const yrs=[];for(let y=r.y[0];y<=r.y[1];y++)if(L.some(x=>x.y[0]<=y&&y<=x.y[1]))yrs.push(y);
+ const sel=(k,lab,o)=>`<label class="f">${lab} <select data-rf="${k}"><option value="">All</option>${o.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
+ return `<h4>Every published rating <span class="dim">(${L.length})</span></h4>
+ <p class="dim">One row per year range, engine, drive, cab and box, package and axle, from the source named. Tongue is the hitch limit with weight distribution. The verdict scores your rig against that row's own figures.</p>
+ <div class="rt" data-id="${r.id}"><div class="rtf">${sel('y','Year',yrs)}${sel('e','Engine',[...new Set(L.map(x=>x.e))])}<span class="rtc dim" aria-live="polite">${L.length} of ${L.length}</span></div>
+ <div class="scroll"><table><thead><tr><th>Years</th><th>Setup</th><th class="n">Tow</th><th class="n">5th wheel / gooseneck</th><th class="n">GCWR</th><th class="n">GVWR</th><th class="n">Max payload</th><th class="n">Tongue</th><th>Verdict</th><th>Source</th></tr></thead><tbody>${ratingRows(r,L)}</tbody></table></div></div>`;
 }
 const slugC=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
 const slugA=s=>s.toLowerCase().replace(/\bf-(\d{3})\b/,'f$1').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');

@@ -83,6 +83,8 @@ document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[
  else if(a==='del'){if(b.dataset.armed){S.saved=S.saved.filter(x=>x.id!==b.dataset.id);save();renderSaved()}else{b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
 });
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||!d.dataset.lz)return;const r=byId[d.dataset.id];if(r)$('.lz',d).innerHTML=d.dataset.lz==='links'?linksHTML(r):specsHTML(r)},true);
+$('#list').addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.rf)return;const box=t.closest('.rt'),r=box&&byId[box.dataset.id];if(!r)return;
+ const L=ratingList(r,+$('[data-rf="y"]',box).value||0,$('[data-rf="e"]',box).value);$('tbody',box).innerHTML=ratingRows(r,L);$('.rtc',box).textContent=`${L.length} of ${(RT[r.id]||[]).length}`});
 $('#rigedit').addEventListener('input',e=>{const t=e.target;if(t.closest('[data-own]'))return;
  if(t.dataset.o){const o=S.P.occ[+t.dataset.i];if(!o)return;if(t.dataset.o==='n')o.n=t.value.slice(0,20);else if(t.dataset.o==='w')o.w=num(t.value);else if(t.dataset.o==='kid')o.kid=t.checked?1:0}
  else readRig();save();schedule()});
