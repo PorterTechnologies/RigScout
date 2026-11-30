@@ -356,3 +356,131 @@ def test_lookup_offline_falls_back(watched):
     assert 'NHTSA full decode' in page.inner_text('#vinOut')
     watched.problems = [p for p in watched.problems if 'Failed to load resource' not in p]
     watched.assert_clean()
+
+
+# ----- Added Nov 2026: subpath, accessibility, new checks and error states -----
+
+def test_subpath_without_trailing_slash(watched):
+    page = watched.open(watched.base.rstrip('/'))
+    assert page.url.endswith('/vibecoded/RigScout/'), page.url
+    assert re.match(r'^\d+ of \d+ rigs', page.text_content('#headline'))
+    loaded = page.evaluate("""document.fonts.ready.then(() => [...document.fonts]
+        .filter(f => f.status === 'loaded').length)""")
+    assert loaded >= 2
+    watched.assert_clean()
+
+
+def test_accessibility_basics(watched):
+    page = watched.open(watched.base)
+    page.evaluate("document.querySelector('#rigedit').open = true")
+    settle(page)
+    unnamed = page.evaluate("""() => [...document.querySelectorAll('input, select, textarea, button')]
+        .filter(e => e.offsetParent !== null)
+        .filter(e => !((e.getAttribute('aria-label') || '') + [...(e.labels || [])].map(l => l.textContent).join('')
+                       + (e.tagName === 'BUTTON' ? e.textContent : '')).trim())
+        .map(e => e.outerHTML.slice(0, 90))""")
+    assert not unnamed, unnamed
+    assert page.evaluate('document.documentElement.lang') == 'en'
+    assert page.locator('h1').count() == 1
+    assert page.get_attribute('#count', 'aria-live') == 'polite'
+    label = page.get_attribute('#rigsvg', 'aria-label')
+    assert re.match(r'^\d{4}–\d{4} .+: (Fits|Tight|Over)\. Payload [\d,]+ of [\d,]+ lb', label), label
+    assert page.get_attribute('#tabs a[data-v=rigs]', 'aria-current') == 'page'
+    watched.assert_clean()
+
+
+def test_routes_and_unknown_hash(watched):
+    page = watched.open(watched.base + '#compare')
+    assert page.get_attribute('#tabs a[data-v=compare]', 'aria-current') == 'page'
+    assert page.locator('#v-compare').is_visible() and page.locator('#v-rigs').is_hidden()
+    page.goto(watched.base + '#nonsense')
+    settle(page)
+    assert page.locator('#v-rigs').is_visible()
+    watched.assert_clean()
+
+
+def test_tongue_weight_advice(watched):
+    page = watched.open(watched.base)
+    page.evaluate("document.querySelector('#rigedit').open = true")
+    assert page.text_content('#twWarn') == ''
+    set_value(page, '#twPct', '8')
+    assert 'under the 10% minimum' in page.text_content('#twWarn')
+    assert 'expect sway' in page.inner_text('#ticket')
+    set_value(page, '#twPct', '12')
+    assert page.text_content('#twWarn') == ''
+    set_value(page, '#twLb', '1400')
+    assert 'over the usual 15%' in page.text_content('#twWarn')
+    set_value(page, '#ttype', 'fw')
+    assert page.text_content('#twWarn') == ''
+    watched.assert_clean()
+
+
+def test_unconfirmed_specs_are_flagged(watched):
+    page = watched.open(watched.base)
+    click(page, 'button[data-act=all]')
+    notes = page.locator('#list .unconf')
+    assert notes.count() >= 3
+    assert 'Unconfirmed payload' in page.inner_text('#list')
+    assert 'door-jamb Tire and Loading label' in notes.first.inner_text()
+    watched.assert_clean()
+
+
+def test_negative_weights_do_not_help(watched):
+    page = watched.open(watched.base)
+    page.evaluate("document.querySelector('#rigedit').open = true")
+    set_value(page, '#cargo', '0')
+    zero = counts(page)
+    set_value(page, '#cargo', '-5000')
+    assert counts(page) == zero
+    watched.assert_clean()
+
+
+def test_corrupt_saved_state_starts_fresh(watched):
+    page = watched.page
+    page.add_init_script("localStorage.setItem('rigscout.v1', '{not json')")
+    watched.open(watched.base)
+    assert re.match(r'^\d+ of \d+ rigs? carr', page.text_content('#headline'))
+    assert page.text_content('#savedN') == ''
+    watched.assert_clean()
+
+
+def test_saved_vehicle_without_sticker_numbers_opens(watched):
+    page = watched.page
+    state = {'saved': [{'id': 'sold1', 'ts': 1, 'k': 'exp07:0', 'label': '2008 Ford Expedition', 'vin': None}]}
+    page.add_init_script(f"localStorage.setItem('rigscout.v1', {json.dumps(json.dumps(state))})")
+    watched.open(watched.base + '#saved')
+    page.wait_for_selector('#savedList button[data-act=lotload]')
+    click(page, '#savedList button[data-act=lotload]')
+    page.wait_for_function("location.hash === '#lot'")
+    rec = page.eval_on_selector('#lotRec', 'e => e.options[e.selectedIndex].text')
+    assert 'Expedition' in rec, rec
+    assert page.input_value('#stPay') == ''
+    watched.assert_clean()
+
+
+def test_lookup_server_error_is_explained(watched):
+    page = watched.page
+    page.route(VPIC, lambda r: r.fulfill(status=500, body='oops', headers={'Access-Control-Allow-Origin': '*'}))
+    watched.open(watched.base + '#lot')
+    page.fill('#vin', vin('1FMJU1JT?KEA12345'))
+    click(page, '#vinLook')
+    page.wait_for_function("document.querySelector('#vinNet').innerText.includes('NHTSA answered 500')")
+    assert page.is_enabled('#vinLook')
+    watched.problems = [p for p in watched.problems if 'Failed to load resource' not in p]
+    watched.assert_clean()
+
+
+def test_vin_input_errors(watched):
+    page = watched.open(watched.base + '#lot')
+    page.fill('#vin', '1FMJU1JT')
+    settle(page)
+    assert '8 of 17 characters' in page.inner_text('#vinOut')
+    page.fill('#vin', '1FMJU1JTOKEA12345')
+    settle(page)
+    assert 'never use I, O or Q' in page.inner_text('#vinOut')
+    click(page, '#vinLook')
+    assert 'never use I, O or Q' in page.inner_text('#vinNet')
+    page.fill('#vin', '')
+    click(page, '#vinLook')
+    assert 'Type or paste the VIN first' in page.inner_text('#vinNet')
+    watched.assert_clean()

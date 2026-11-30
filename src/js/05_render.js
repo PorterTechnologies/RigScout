@@ -58,6 +58,7 @@ function drawRig(){
  </g>${wheel(w1,wr)}${wheel(w2,wr)}
  <text x="${tvx}" y="${Math.max(16,tvy-12)}" fill="${COL[ps]}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="15">${nar?`Payload ${n(e.used)}/${n(e.cap)}`:`Payload ${n(e.used)} of ${n(e.cap)} lb`}</text>`;
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=out;
+ s.setAttribute('aria-label',`${title(r)}: ${VL[e.v]}. Payload ${n(e.used)} of ${n(e.cap)} lb${e.T?`, trailer ${pct(e.towPct)} of the ${n(e.t)} lb tow rating`:', no trailer'}.`);
 }
 
 // ===== Scale ticket =====
@@ -73,7 +74,8 @@ function ticketHTML(e,stk){
  ${e.T?row('Trailer ÷ tow rating',`${n(e.T)} ÷ ${n(e.t)} = <b class="${lvl(e.towPct,th)}">${pct(e.towPct)}</b>`):''}
  ${e.T&&!e.fw?row(`Hitch tongue limit${e.tgAssumed?` (${num(P.tgPct)}% of rating)`:''}`,`${n(e.tw)} vs <b class="${lvl(e.tw/e.tgLim)}">${n(e.tgLim)}</b>`):''}
  ${e.T&&e.gcw!=null?row('Combined weight',e.g?`${n(e.gcw)} vs <b class="${lvl(e.gcw/e.g)}">${n(e.g)}</b> GCWR`:`${n(e.gcw)} (GCWR not on file)`):''}
- <ul class="why" style="margin-top:8px">${e.reasons.length?e.reasons.map(x=>`<li class="s${x.s}">${esc(x.m)}</li>`).join(''):'<li>Inside every rating with your numbers</li>'}</ul>`;
+ <ul class="why" style="margin-top:8px">${e.reasons.length?e.reasons.map(x=>`<li class="s${x.s}">${esc(x.m)}</li>`).join(''):'<li>Inside every rating with your numbers</li>'}${(ta=>ta?`<li class="s1">${esc(ta.m)}</li>`:'')(e.T&&!e.fw?tongueAdvice(P):null)}</ul>
+ ${stk&&stk.pay&&stk.t?'':unconfHTML(r,c)}`;
 }
 function renderTicket(){const el=$('#ticket');if(!CUR){el.innerHTML='<p class="dim">No vehicle matches your filters.</p>';return}
  el.innerHTML=ticketHTML(CUR)+`<p class="tk-note">Averages by trim. The stickers on the actual vehicle overrule them — check those in <a href="#lot">At the lot</a>.</p>`}
@@ -95,7 +97,7 @@ function cardHTML(x){
  <div class="cg"><div class="plac"><small>Occupants + cargo should never exceed</small><strong>${n(e.cap)} lb</strong><em>${S.P.best?'best-case trim':'typical trim'} · up to ${n(pay.m)}</em></div>
   <div class="meters">${meter('Payload used',e.used,e.cap,null)}${e.T?meter('Trailer vs tow rating',e.T,e.t,num(S.P.thresh)/100):''}${e.T&&!e.fw?meter('Tongue vs hitch limit',e.tw,e.tgLim,null):''}</div></div>
  <ul class="why">${e.reasons.slice(0,3).map(z=>`<li class="s${z.s}">${esc(z.m)}</li>`).join('')||'<li>Inside every rating with your numbers</li>'}</ul>
- <div class="cfl">Data: tow ${cfTag(c.c||r.conf.tow)} payload ${cfTag(r.conf.pay)} dimensions ${cfTag(r.conf.dims)}</div>
+ <div class="cfl">Data: tow ${cfTag(c.c||r.conf.tow)} payload ${cfTag(r.conf.pay)} dimensions ${cfTag(r.conf.dims)}</div>${unconfHTML(r,c)}
  <div class="stats">${st('Tow rating',n(c.t))}${st('GCWR',c.g?n(c.g):'—')}${st('Curb (lb)',r.curb?`${n(r.curb[0])}–${n(r.curb[1])}`:'—')}${st('Seats',seatTxt(r))}${st('Captain’s chairs',r.cap?'Available':'No')}${st('3rd-row legroom',r.leg3?r.leg3+' in':'—')}${st('Cargo 3rd / 2nd / max',cargoTxt(r))}${st('Wheelbase',r.wb?r.wb+' in':'—')}${st('MPG city / hwy',mpgTxt(r,c))}${st('Tank',r.tank?r.tank+' gal'+(rg?` · ≈${n(rg)} mi towing`:''):'—')}</div>
  <div class="acts"><button data-act="sel" data-k="${k}"${on?' aria-pressed="true"':''}>${on?'On the rig':'Show on rig'}</button><button data-act="pin" data-k="${k}" aria-pressed="${pinned}">${pinned?'Pinned':'Compare'}</button></div>
  <details class="more" data-lz="links" data-id="${r.id}"><summary>Find listings</summary><div class="lz"></div></details>

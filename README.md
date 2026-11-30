@@ -15,7 +15,8 @@ Listing sites filter by price and mileage. None of them filter by payload, tongu
   - GCWR
   - seating, with kids under 13 in back rows
 
-  Every miss says why. Every number group carries a confidence tag and its sources.
+  Every miss says why. Every number group carries a confidence tag and its sources, and a figure with no published source behind it is flagged as unconfirmed on the card and the ticket.
+- **Tongue weight.** Warns when a bumper-pull's tongue falls outside 10–15% of the loaded trailer (too light sways, too heavy overloads the hitch and rear axle), from the slider or a measured weight.
 - **Your trailer.** Pick a typical size (from a pop-up to a 40-ft fifth wheel) or one of ten popular family floorplans, each with factory specs for one model year. You can also look the trailer up by VIN, or enter the numbers from its own labels (GVWR, dry weight, hitch weight). Loaded weight defaults to the GVWR, the most the trailer can weigh.
 - **At the lot.** Looks up a VIN with NHTSA's public decoder and loads the matching setup. It also checks the check digit, model year and maker offline, and links to open recalls, NICB and window-sticker lookups. You can paste a listing or the NHTSA decode text, or type in the door-sticker numbers to re-run the math on the real vehicle.
 - **Compare and Saved.** Pin up to three setups side by side. A saved vehicle is re-checked every time you change your rig.
@@ -37,12 +38,13 @@ python build.py --target artifact   # dist-artifact/index.html, fonts inlined, n
 ```
 
 ```
+node --test 'tests/unit/*.test.mjs'    # unit tests: Node 22+, nothing to install
 pip install -r requirements-dev.txt
 python -m playwright install chromium
-pytest -q
+pytest -q                              # build-output and browser tests
 ```
 
-The tests serve the build from `/vibecoded/RigScout/` at phone and desktop sizes, with NHTSA answers faked so they run offline. A test fails on any page error, console error, CSP violation or off-origin request.
+The unit tests run the app's own code (everything but the page wiring) in Node: tow math, data integrity for every vehicle and trailer, VIN and listing parsing, filters, saved state, NHTSA error handling and rendered HTML. The browser tests serve the build from `/vibecoded/RigScout/` at phone and desktop sizes, with NHTSA answers faked so they run offline. A browser test fails on any page error, console error, CSP violation or off-origin request. Every test case is listed in [TESTS.md](TESTS.md).
 
 ## Layout
 
@@ -52,18 +54,23 @@ src/styles.css
 src/js/             app code, concatenated in name order into one strict-mode script
 fonts/              Barlow, latin subset (SIL OFL 1.1, from Fontsource)
 build.py
+tests/unit/          Node unit tests and the loader that runs src/js in a VM
+tests/test_build.py
 tests/test_ui.py
+TESTS.md            every test case
 .github/workflows/publish.yml
 ```
 
 ## How it deploys
 
-Each push to `main` runs [publish.yml](.github/workflows/publish.yml): build, test, then commit `dist/` to the `site` branch. WordPress.com GitHub Deployments watches `site` and copies it to `/vibecoded/RigScout` on portertech.llc. A change that fails the tests never reaches the site.
+Each pull request runs every test. Each push to `main` runs [publish.yml](.github/workflows/publish.yml): unit tests on the current Node LTS, build, browser tests, then commit `dist/` to the `site` branch. WordPress.com GitHub Deployments watches `site` and copies it to `/vibecoded/RigScout` on portertech.llc. A change that fails the tests never reaches the site.
 
 ## Vehicle and trailer data
 
 - **Vehicles** live in `src/js/02_vehicles.js`: one record per generation and one config per engine, drive and tow package. Each record lists its sources and a confidence tag per number group (verified, partly verified, owner-reported, unverified).
 - **Trailers** live in `src/js/03_trailers.js`. Each catalog entry is one floorplan in one model year, with its source page. Trailer weights shift every model year, and sources disagree even within one year, so the trailer's own labels always win.
+
+In November 2026 the payload and tow figures that had no source were checked against factory towing guides, owner's manuals and spec pages, and each record now cites what was read. Where sources disagreed, the lower figure is used. Anything still without a published source is flagged as unconfirmed in the app, on the card and the scale ticket, with what to read on the vehicle instead.
 
 If you spot a wrong number, open an issue and include a source. A factory spec page is best.
 
