@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build 325a79f1b818 -->
+<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build a9e7c03093de -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5mHjMMBJb6wHwbqFME1O+/t7Gdq8fc4958rmSDpku8M='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https://vpic.nhtsa.dot.gov; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DTa9nmHDTCbZIwW+ZHvLuYyhNlwH4HEPMYRMtxtXcD0='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https://vpic.nhtsa.dot.gov; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>RigScout · family tow-vehicle finder</title>
 <meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
-<meta name="theme-color" content="#101316">
+<meta name="theme-color" content="#0e0e0e">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3c437'/%3E%3Cpath d='M5 19h15v5H5z' fill='%2316130a'/%3E%3Cpath d='M19 15h4v9h-4z' fill='%2316130a'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%2316130a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,20 +20,83 @@
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Porter Tech theme kit v1 · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+   Source of truth: https://github.com/PorterTechnologies/vibecoded/tree/main/theme (each app keeps a copy).
+   COLOUR  sampled from the Porter Tech knight logo: green #195128, gold #db9227 (hi #f7ca63, lo #a7762a), black #0e0e0e.
+   THEME   dark is the default; light applies when the system prefers it, unless the visitor picked
+           a theme with the toggle (html[data-theme]). Every text token meets WCAG AA (4.5:1) on
+           --pt-bg, --pt-surface and --pt-surface-2; tests/contrast.test.mjs checks it.
+   BAR     .pt-bar is the black-and-gold brand bar. It always uses the dark tokens, in both themes. */
+:root{
+ --pt-green:#195128;--pt-gold:#db9227;--pt-gold-hi:#f7ca63;--pt-gold-lo:#a7762a;--pt-black:#0e0e0e;--pt-paper:#e6e6e6;
+ --pt-gold-grad:linear-gradient(90deg,#a7762a,#db9227 35%,#f7ca63 60%,#db9227 85%,#a7762a);
+ --pt-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --pt-radius:14px;
+}
+:root,.pt-bar{
+ color-scheme:dark;
+ --pt-bg:#0b0d0b;--pt-surface:#131814;--pt-surface-2:#1b221d;--pt-line:#2c362f;
+ --pt-text:#eeece6;--pt-text-2:#bfc3ba;--pt-text-3:#9aa096;
+ --pt-link:#f7ca63;--pt-focus:#f7ca63;--pt-accent:#db9227;--pt-accent-text:#f7ca63;--pt-green-text:#7fc795;
+ --pt-btn:#db9227;--pt-btn-ink:#0e0e0e;--pt-btn-2:#1b221d;--pt-btn-2-ink:#eeece6;
+ --pt-soft:rgba(219,146,39,.14);--pt-shadow:0 10px 30px rgba(0,0,0,.45);
+ --pt-ok:#6cc08a;--pt-warn:#f0b53c;--pt-bad:#f2766a;--pt-info:#8fb4ff;
+ --pt-overlay:rgba(11,13,11,.92);
+}
+:root[data-theme=light]{
+ color-scheme:light;
+ --pt-bg:#f5f3ec;--pt-surface:#ffffff;--pt-surface-2:#ebe9e1;--pt-line:#d6d2c6;
+ --pt-text:#131613;--pt-text-2:#3f463f;--pt-text-3:#565d56;
+ --pt-link:#195128;--pt-focus:#195128;--pt-accent:#195128;--pt-accent-text:#8a5a10;--pt-green-text:#195128;
+ --pt-btn:#195128;--pt-btn-ink:#ffffff;--pt-btn-2:#ebe9e1;--pt-btn-2-ink:#131613;
+ --pt-soft:rgba(25,81,40,.09);--pt-shadow:0 10px 30px rgba(20,30,20,.14);
+ --pt-ok:#1e6b36;--pt-warn:#865700;--pt-bad:#b3261e;--pt-info:#1f5bb5;
+ --pt-overlay:rgba(245,243,236,.94);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+ color-scheme:light;
+ --pt-bg:#f5f3ec;--pt-surface:#ffffff;--pt-surface-2:#ebe9e1;--pt-line:#d6d2c6;
+ --pt-text:#131613;--pt-text-2:#3f463f;--pt-text-3:#565d56;
+ --pt-link:#195128;--pt-focus:#195128;--pt-accent:#195128;--pt-accent-text:#8a5a10;--pt-green-text:#195128;
+ --pt-btn:#195128;--pt-btn-ink:#ffffff;--pt-btn-2:#ebe9e1;--pt-btn-2-ink:#131613;
+ --pt-soft:rgba(25,81,40,.09);--pt-shadow:0 10px 30px rgba(20,30,20,.14);
+ --pt-ok:#1e6b36;--pt-warn:#865700;--pt-bad:#b3261e;--pt-info:#1f5bb5;
+ --pt-overlay:rgba(245,243,236,.94);
+}}
+
+/* Brand bar: black ground, gold rule, the knight mark linking home to the app directory. */
+.pt-bar{background:var(--pt-black);color:var(--pt-text);border-bottom:2px solid transparent;border-image:var(--pt-gold-grad) 1}
+.pt-home{display:inline-flex;align-items:center;flex:none;border-radius:9px;text-decoration:none}
+.pt-mark{display:block;width:44px;height:32px;border-radius:7px;background:var(--pt-paper) url("data:image/png;base64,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") center/contain no-repeat;box-shadow:0 0 0 1px rgba(247,202,99,.55)}
+.pt-home:focus-visible,.pt-toggle:focus-visible{outline:2px solid var(--pt-gold-hi);outline-offset:2px}
+
+/* Theme toggle: shows the theme you'd switch to. */
+.pt-toggle{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(247,202,99,.45);border-radius:50%;background:transparent;color:var(--pt-gold-hi);cursor:pointer;line-height:0}
+.pt-toggle:hover{background:rgba(247,202,99,.12)}
+.pt-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-toggle .pt-sun{display:none}
+.pt-toggle[data-next=light] .pt-sun{display:block}.pt-toggle[data-next=light] .pt-moon{display:none}
+@media (prefers-reduced-motion:no-preference){html.pt-anim,html.pt-anim *{transition:background-color .2s ease,border-color .2s ease,color .2s ease}}
 /* RigScout styles · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later */
 /* VOICE   shop-floor plain: numbers first, the math printed like a scale ticket
    IDEA    the yellow door-jamb Tire & Loading placard, one per vehicle
    PICTURE live side view of your rig: the tow vehicle fills and squats with payload, the trailer fills to its share of the rating
-   COLOUR+TYPE asphalt-night ground, steel panels, placard-yellow fields in black ink; Barlow Condensed signage over Barlow text
+   COLOUR+TYPE Porter Tech theme kit (pt-theme.css) ground and panels in light or dark, placard-yellow fields in black ink;
+               the rig picture stays a night scene in both themes. Barlow Condensed signage over Barlow text
    LAYOUT  rig + ticket first, results beside it on wide screens, stacked on phones with a bottom tab bar */
-:root{color-scheme:dark;--bg:#101316;--bg2:#161a1e;--panel:#1a1f24;--panel2:#232a31;--line:#2f3840;--ink:#eceff1;--mute:#a7b1ba;--dim:#808b95;--plac:#f3c437;--plink:#16130a;--ok:#62c79f;--warn:#f2ab3c;--bad:#f2675a;--steel:#3b454e;--steelhi:#8b98a3;--rv:#dfe3e6;--glass:#22303a}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* Colours come from the Porter Tech theme kit. Declared on .pt-bar too, so the always-dark brand bar (and the
+   phone tab bar inside it) resolves them to dark tokens in both themes. --plact is placard yellow used as text. */
+:root,.pt-bar{--bg:var(--pt-bg);--bg2:var(--pt-bg);--panel:var(--pt-surface);--panel2:var(--pt-surface-2);--line:var(--pt-line);--ink:var(--pt-text);--mute:var(--pt-text-2);--dim:var(--pt-text-3);--ok:var(--pt-ok);--warn:var(--pt-warn);--bad:var(--pt-bad);--plac:#f3c437;--plink:#16130a;--plact:#f3c437;--cfm:#cfd97a;--cfrep:#9ec3f2;--track:#2a3239;--steel:#3b454e;--steelhi:#8b98a3;--rv:#dfe3e6;--glass:#22303a}
+:root[data-theme=light]{--plact:var(--pt-accent-text);--cfm:#5f6612;--cfrep:var(--pt-info);--track:#d6d2c6}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--plact:var(--pt-accent-text);--cfm:#5f6612;--cfrep:var(--pt-info);--track:#d6d2c6}}
+/* The rig picture is a night scene in both themes, so its status colours stay the dark ones. */
+.fig{--ok:#6cc08a;--warn:#f0b53c;--bad:#f2766a;--line:#2f3840}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
 @media(min-width:761px){body{padding-bottom:36px}}
-a{color:var(--plac);text-underline-offset:2px}
+a{color:var(--plact);text-underline-offset:2px}
 h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.1;margin:0}
 h2{font-size:34px;font-weight:700;margin-bottom:6px}
 h3{font-size:22px;font-weight:700}
@@ -42,7 +106,7 @@ p{margin:6px 0}
 .dim{color:var(--dim)}.meta{color:var(--mute);font-size:14px}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .num,.v,td.n{font-variant-numeric:tabular-nums}
-header.top{position:sticky;top:0;z-index:20;background:rgba(16,19,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20}
 .topin{display:flex;align-items:center;gap:16px;height:56px}
 .brand{font:700 23px/1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .brand i{width:24px;height:15px;background:var(--plac);border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
@@ -52,7 +116,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 nav.tabs b{font:600 12px Barlow,sans-serif;background:var(--plac);color:var(--plink);border-radius:9px;padding:0 6px;min-width:18px;text-align:center}
 nav.tabs b:empty{display:none}
 .cfl{font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-@media(max-width:760px){header.top{backdrop-filter:none;background:var(--bg)}nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#141a1f;border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:30}nav.tabs a{flex:1;justify-content:center;padding:0 4px;font-size:16px}}
+@media(max-width:760px){.topin .pt-toggle{margin-left:auto}nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--pt-black);border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:30}nav.tabs a{flex:1;justify-content:center;padding:0 4px;font-size:16px}}
 .view[hidden]{display:none}
 .lead{padding:22px 0 14px}
 h1{font:700 clamp(30px,5.4vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px;text-wrap:balance;max-width:26ch}
@@ -63,26 +127,26 @@ h1{font:700 clamp(30px,5.4vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0
 .panel{padding:16px;margin:0 0 16px}
 .fig{position:relative;height:236px;background:linear-gradient(#1f262c,#171b20 72%,#121518);border-radius:14px 14px 0 0;overflow:hidden}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.ticket{padding:12px 16px 14px;border-top:1px dashed #3a444d}
+.ticket{padding:12px 16px 14px;border-top:1px dashed var(--line)}
 .tk-h{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:6px}
 .tk-veh{font:700 20px/1.15 "Barlow Condensed",sans-serif}
 .row{display:flex;gap:8px;align-items:baseline;padding:2px 0;font-size:15px}
-.row .l{color:var(--mute)}.row .dots{flex:1;border-bottom:1px dotted #46515a;transform:translateY(-4px);min-width:12px}.row .v{white-space:nowrap;text-align:right}
+.row .l{color:var(--mute)}.row .dots{flex:1;border-bottom:1px dotted var(--dim);transform:translateY(-4px);min-width:12px}.row .v{white-space:nowrap;text-align:right}
 .row.tot{font-weight:600;border-top:1px solid var(--line);margin-top:5px;padding-top:6px}
 .tk-note{font-size:14px;color:var(--mute);margin-top:8px}
 details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
 details.rigedit{border-top:1px solid var(--line)}
 details.rigedit>summary{padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font:600 18px "Barlow Condensed",sans-serif;min-height:48px}
-details.rigedit>summary::after{content:"Edit";font:600 14px Barlow,sans-serif;color:var(--plac)}
+details.rigedit>summary::after{content:"Edit";font:600 14px Barlow,sans-serif;color:var(--plact)}
 details.rigedit[open]>summary::after{content:"Done"}
 .rigsum{font:400 14px Barlow,sans-serif;color:var(--mute);flex:1;text-align:right}
 .fields{padding:2px 16px 16px;display:grid;gap:12px}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
 textarea{min-height:120px;resize:vertical;line-height:1.4}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--plac);min-height:32px}
-input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--plac);margin:0;flex:none}
-:focus-visible{outline:2px solid var(--plac);outline-offset:2px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--plact);min-height:32px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--plact);margin:0;flex:none}
+:focus-visible{outline:2px solid var(--pt-focus);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink);cursor:pointer}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}
@@ -92,7 +156,7 @@ legend{color:var(--mute);font-size:14px;padding:0 6px}
 button,.btn{font:600 15px Barlow,sans-serif;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 button.pri,.btn.pri{background:var(--plac);border-color:var(--plac);color:var(--plink)}
 button.ghost{background:transparent}
-button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button.mini{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.55;cursor:default}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
@@ -107,7 +171,7 @@ button:disabled{opacity:.55;cursor:default}
 .count{color:var(--mute);margin:8px 0 10px;font-size:15px}
 .list{display:grid;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
-.card.sel{border-color:var(--plac);box-shadow:0 0 0 1px var(--plac)}
+.card.sel{border-color:var(--plact);box-shadow:0 0 0 1px var(--plact)}
 .ch{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .cfgline{font-size:15px}
 .vd{font:600 14px Barlow,sans-serif;border-radius:6px;padding:3px 9px;white-space:nowrap}
@@ -118,7 +182,7 @@ button:disabled{opacity:.55;cursor:default}
 .plac small{font-size:13px;line-height:1.25}.plac strong{font:700 32px/1.05 "Barlow Condensed",sans-serif}.plac em{font-style:normal;font-size:13px}
 .meters{display:grid;gap:8px}
 .ml{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}.ml b{color:var(--ink);font-weight:600;white-space:nowrap}
-.bar{position:relative;height:9px;background:#2a3239;border-radius:5px}
+.bar{position:relative;height:9px;background:var(--track);border-radius:5px}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .35s ease}
 .bar i.ok{background:var(--ok)}.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
 .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
@@ -130,17 +194,17 @@ ul.why li.s1::before{background:var(--warn)}ul.why li.s2::before{background:var(
 .st{display:grid}.st span{font-size:13px;color:var(--dim)}.st b{font:600 18px/1.2 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 details.more{border-top:1px solid var(--line);padding-top:2px}
-details.more>summary{min-height:44px;display:flex;align-items:center;color:var(--plac);font-weight:600}
+details.more>summary{min-height:44px;display:flex;align-items:center;color:var(--plact);font-weight:600}
 details.more>summary::before{content:"+";width:18px;font-weight:700}details.more[open]>summary::before{content:"−"}
 .lz{padding:2px 0 6px;font-size:15px}
 .lrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
 .lrow b{flex:1 1 100%;font-weight:600}
 .lrow a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg2)}
-.tip{background:rgba(243,196,55,.09);border-left:3px solid var(--plac);padding:8px 10px;border-radius:0 6px 6px 0;font-size:14px}
+.tip{background:rgba(243,196,55,.09);border-left:3px solid var(--plact);padding:8px 10px;border-radius:0 6px 6px 0;font-size:14px}
 .unconf{background:rgba(230,126,34,.10);border-left:3px solid var(--warn);padding:7px 10px;border-radius:0 6px 6px 0;font-size:13px;margin:8px 0 0}
 #twWarn{font-size:13px;margin:0}#twWarn:empty{display:none}
 .cf{font-size:12px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.cf.v{color:var(--ok);border-color:rgba(98,199,159,.45)}.cf.m{color:#cfd97a;border-color:rgba(207,217,122,.4)}.cf.rep{color:#9ec3f2;border-color:rgba(158,195,242,.4)}.cf.r{color:var(--warn);border-color:rgba(242,171,60,.45)}
+.cf.v{color:var(--ok);border-color:rgba(98,199,159,.45)}.cf.m{color:var(--cfm);border-color:rgba(207,217,122,.4)}.cf.rep{color:var(--cfrep);border-color:rgba(158,195,242,.4)}.cf.r{color:var(--warn);border-color:rgba(242,171,60,.45)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600}
@@ -167,7 +231,8 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topin">
+<header class="top pt-bar"><div class="wrap topin">
+ <a class="pt-home" href="https://portertech.llc/vibecoded/" aria-label="All Porter Tech apps"><span class="pt-mark" aria-hidden="true"></span></a>
  <div class="brand"><i></i>RigScout</div>
  <nav class="tabs" id="tabs" aria-label="Views">
   <a href="#rigs" data-v="rigs">Rigs</a>
@@ -175,6 +240,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
   <a href="#compare" data-v="compare">Compare <b id="pinN"></b></a>
   <a href="#saved" data-v="saved">Saved <b id="savedN"></b></a>
  </nav>
+ <button type="button" class="pt-toggle" data-pt-toggle data-next="light" aria-label="Switch to light theme" title="Switch to light theme"><svg class="pt-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="pt-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
 </div></header>
 <main class="wrap">
 <section class="view" id="v-rigs">
@@ -1309,6 +1375,62 @@ window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
 fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
+// Porter Tech theme toggle v1 · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+// Source of truth: https://github.com/PorterTechnologies/vibecoded/tree/main/theme (each app keeps a copy).
+// Follows the system light/dark setting until the visitor presses a [data-pt-toggle] button. The pick is
+// kept in localStorage under "pt-theme", which every page under portertech.llc shares, so one choice
+// carries across the directory and every app. Pages listen for "pt-themechange" on document if they
+// draw something theme-dependent themselves (a map, a canvas).
+const PTTheme = (() => {
+  const KEY = 'pt-theme';
+  const root = document.documentElement;
+  const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
+  const valid = (v) => (v === 'light' || v === 'dark' ? v : null);
+  const stored = () => { try { return valid(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const system = () => (mq && mq.matches ? 'light' : 'dark');
+  const current = () => valid(root.getAttribute('data-theme')) || system();
+  let last = null;
+
+  function paint() {
+    const t = current();
+    const next = t === 'dark' ? 'light' : 'dark';
+    const label = `Switch to ${next} theme`;
+    document.querySelectorAll('[data-pt-toggle]').forEach((b) => {
+      b.setAttribute('data-next', next);
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    });
+    if (t !== last) {
+      last = t;
+      document.dispatchEvent(new CustomEvent('pt-themechange', { detail: { theme: t } }));
+    }
+  }
+
+  function set(t, remember) {
+    t = valid(t);
+    if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    if (remember) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) { /* private mode: still switches */ } }
+    paint();
+  }
+
+  function toggle() {
+    root.classList.add('pt-anim');
+    set(current() === 'dark' ? 'light' : 'dark', true);
+    setTimeout(() => root.classList.remove('pt-anim'), 300);
+  }
+
+  set(stored(), false);
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-pt-toggle]') : null;
+    if (b) { e.preventDefault(); toggle(); }
+  });
+  if (mq) {
+    const onSystem = () => { if (!stored()) paint(); };
+    if (mq.addEventListener) mq.addEventListener('change', onSystem); else if (mq.addListener) mq.addListener(onSystem);
+  }
+  window.addEventListener('storage', (e) => { if (e.key === KEY) set(stored(), false); });
+  return { current, set, toggle, KEY };
+})();
 })();
 </script>
 </body>
