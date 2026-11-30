@@ -50,13 +50,13 @@
       </div>
       <div id="tlOut" class="tlout"></div>
      </details>
-     <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
+     <label class="f" for="twPct">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
      <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
      <p id="twWarn" class="warn" role="status" aria-live="polite"></p>
      <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
      <div class="two"><label class="f">Cargo in the vehicle (lb)<input id="cargo" type="number" inputmode="numeric" min="0"></label><label class="f">Hitch &amp; WD bars (lb)<input id="hitch" type="number" inputmode="numeric" min="0"></label></div>
-     <div class="two"><label class="f">Accessories added (lb)<input id="acc" type="number" inputmode="numeric" min="0"></label><label class="f">Tow guideline <output id="thOut"></output><input id="thresh" type="range" min="60" max="100" step="5"></label></div>
-     <label class="f">Hitch tongue limit when not on file <output id="tgOut"></output><input id="tgPct" type="range" min="8" max="15" step="0.5"></label>
+     <div class="two"><label class="f">Accessories added (lb)<input id="acc" type="number" inputmode="numeric" min="0"></label><label class="f" for="thresh">Tow guideline <output id="thOut"></output><input id="thresh" type="range" min="60" max="100" step="5"></label></div>
+     <label class="f" for="tgPct">Hitch tongue limit when not on file <output id="tgOut"></output><input id="tgPct" type="range" min="8" max="15" step="0.5"></label>
      <label class="tg"><input type="checkbox" id="best"> Use best-case (lightest-trim) payload and curb weight</label>
      <button id="rigReset" type="button" class="ghost mini">Reset rig to defaults</button>
     </div>

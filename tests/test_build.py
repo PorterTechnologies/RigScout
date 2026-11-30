@@ -79,12 +79,15 @@ def test_artifact_build_is_one_file_with_fonts_inlined(artifact):
     assert 'Content-Security-Policy' not in html
 
 
+LABELABLE = ('input', 'select', 'textarea', 'output', 'meter', 'progress')
+
+
 class Controls(HTMLParser):
     """Collects form controls and whether each has an accessible name."""
 
     def __init__(self):
         super().__init__()
-        self.depth, self.ids, self.fors, self.controls, self.h1 = 0, set(), set(), [], 0
+        self.open, self.ids, self.fors, self.controls, self.h1 = [], set(), set(), [], 0
         self.lang = None
 
     def handle_starttag(self, tag, attrs):
@@ -94,15 +97,21 @@ class Controls(HTMLParser):
         if tag == 'h1':
             self.h1 += 1
         if tag == 'label':
-            self.depth += 1
+            # A label without for= names only its first labelable descendant.
+            self.open.append(bool(a.get('for')))
             if a.get('for'):
                 self.fors.add(a['for'])
-        if tag in ('input', 'select', 'textarea'):
-            self.controls.append((a.get('id'), self.depth > 0 or bool(a.get('aria-label'))))
+        if tag in LABELABLE:
+            named = bool(a.get('aria-label'))
+            if self.open and not self.open[-1]:
+                self.open[-1] = True
+                named = named or tag != 'output'
+            if tag != 'output' and not (tag == 'input' and a.get('type') == 'hidden'):
+                self.controls.append((a.get('id'), named))
 
     def handle_endtag(self, tag):
-        if tag == 'label':
-            self.depth -= 1
+        if tag == 'label' and self.open:
+            self.open.pop()
 
 
 def test_every_form_control_has_a_label():
