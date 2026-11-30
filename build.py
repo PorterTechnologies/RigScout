@@ -79,7 +79,8 @@ def build_id() -> str:
 
 def render(target: str) -> str:
     site = target == 'site'
-    styles = (SRC / 'styles.css').read_text(encoding='utf-8')
+    # Porter Tech theme kit first (src/pt-theme.css, a copy of PorterTechnologies/vibecoded theme/), then the app's own styles.
+    styles = (SRC / 'pt-theme.css').read_text(encoding='utf-8') + (SRC / 'styles.css').read_text(encoding='utf-8')
     js = script()
     # Inline blocks must not be able to close their own element early.
     if '</script' in js.lower():

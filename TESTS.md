@@ -1,12 +1,13 @@
 # RigScout test cases
 
-116 test cases: 89 unit tests in Node, 8 build-output tests and 19 browser tests. Most browser tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 134 checks.
+121 test cases: 89 unit tests in Node, 8 build-output tests, 19 browser tests and 5 theme tests. Most browser tests and all theme tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 144 checks.
 
 | Suite | Runs where | Command |
 |---|---|---|
 | Unit (U, D, E, F, L, N, R) | Node 22+ with no dependencies; CI uses the current Node LTS | `node --test 'tests/unit/*.test.mjs'` |
 | Build output (B) | Python 3.10+ with pytest | `pytest -q tests/test_build.py` |
 | Browser (P) | Python + Playwright Chromium; served from `/vibecoded/RigScout/` | `pytest -q tests/test_ui.py` |
+| Theme (T) | Same as Browser; `SHOTS_DIR=shots` also saves light and dark screenshots | `pytest -q tests/test_theme.py` |
 
 The unit tests load `src/js/01`–`07` into a fresh VM context the same strict-mode, single-scope way `build.py` bundles them (`tests/unit/load.mjs`), so they test the shipped code, not a copy. `08_init.js` only wires the page and is covered by the browser tests. Every browser test also fails on any page error, console error or warning, CSP violation, or request that leaves the page's own origin.
 
@@ -156,3 +157,13 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **P17** `test_saved_vehicle_without_sticker_numbers_opens` (phone and desktop) · new
 - **P18** `test_lookup_server_error_is_explained` (phone and desktop) · new
 - **P19** `test_vin_input_errors` (phone and desktop) · new
+
+### Porter Tech theme (`tests/test_theme.py`, Chromium via Playwright)
+
+`09_pt-theme.js` and `src/pt-theme.css` are copies of the shared Porter Tech theme kit.
+
+- **T01** `test_follows_the_system_setting_until_toggled` (phone and desktop) · new
+- **T02** `test_toggle_switches_saves_and_survives_reload` (phone and desktop) · new
+- **T03** `test_saved_choice_beats_the_system_setting` (phone and desktop) · new
+- **T04** `test_toggle_works_from_the_keyboard` (phone and desktop) · new
+- **T05** `test_brand_bar_stays_black_and_links_home` (phone and desktop) · new
