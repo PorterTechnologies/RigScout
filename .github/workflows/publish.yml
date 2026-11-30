@@ -49,7 +49,17 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Build and browser tests
-        run: pytest -q --junitxml=test-results/ui.xml
+        run: SHOTS_DIR=shots pytest -q --junitxml=test-results/ui.xml
+
+      - name: Save light and dark screenshots
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Keep test results of a failed run
         if: failure()
