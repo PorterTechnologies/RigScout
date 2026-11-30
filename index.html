@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build f9516b5f0cdb -->
+<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build 0b1e5be7ed09 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aVArsd89bVxGz4oYjgKkXVlkcAh5RO/7N6h7chFXWHA='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x720MzE3h9/jmxUM4fY1OPv8vxCIDQzNJCC26qhU6qo='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https://vpic.nhtsa.dot.gov; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>RigScout · family tow-vehicle finder</title>
 <meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
@@ -155,6 +155,12 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media(max-width:600px){table{font-size:13px}}
+.vinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tfind,.tinfo{display:grid;gap:10px}
+.tinfo:empty,.tlout:empty{display:none}
+.tcard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;font-size:15px}
+.tcard p{margin:0}
+.tlout{display:grid;gap:8px;justify-items:start;margin-top:8px}
 
 </style>
 </head>
@@ -177,9 +183,22 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
    <div class="ticket" id="ticket"></div>
    <details class="rigedit" id="rigedit"><summary><span>Your rig</span><span class="rigsum" id="rigsum"></span></summary>
     <div class="fields">
+     <div class="tfind" data-own>
+      <label class="f">Pick your trailer<select id="tpick"></select></label>
+      <div class="vinrow"><label class="f">…or look it up by VIN<input id="tvin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17-character trailer VIN"></label><button id="tvinBtn" type="button">Look up</button></div>
+      <div id="tinfo" class="tinfo"></div>
+     </div>
      <div class="two"><label class="f">Trailer<input id="tname" maxlength="40" placeholder="Name (optional)"></label><label class="f">Loaded weight (lb)<input id="trailer" type="number" inputmode="numeric" min="0" step="100"></label></div>
      <div class="chips" id="tpre" aria-label="Trailer weight presets"><button class="chip mini" data-w="8500">8,500 lb</button><button class="chip mini" data-w="7000">7,000</button><button class="chip mini" data-w="5000">5,000</button><button class="chip mini" data-w="3500">3,500</button><button class="chip mini" data-w="0">No trailer</button></div>
      <div class="two"><label class="f">Hitch<select id="ttype"><option value="tt">Bumper-pull</option><option value="fw">Fifth wheel</option></select></label><label class="f">Trailer length (ft)<input id="tlen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+     <details class="more" id="tlab"><summary>Weights from the trailer’s labels</summary>
+      <div class="fgrid" data-own style="margin-top:6px">
+       <label class="f">GVWR (lb)<input id="tlG" type="number" inputmode="numeric" min="0"></label>
+       <label class="f">Dry weight / UVW (lb)<input id="tlU" type="number" inputmode="numeric" min="0"></label>
+       <label class="f">Dry hitch weight (lb)<input id="tlH" type="number" inputmode="numeric" min="0"></label>
+      </div>
+      <div id="tlOut" class="tlout"></div>
+     </details>
      <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
      <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
      <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
@@ -223,7 +242,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 </section>
 <section class="view" id="v-lot" hidden>
  <div class="lead"><h2>At the lot</h2><p class="sub">VIN first, then the listing, then the stickers on the actual vehicle — they overrule every average in this tool.</p></div>
- <div class="panel"><h3>Check the VIN</h3><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div id="vinOut"></div></div>
+ <div class="panel"><h3>Check the VIN</h3><div class="vinrow"><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="vinLook" type="button" class="pri">Look up</button></div><p class="meta">Look up sends only the VIN to NHTSA’s free public decoder.</p><div id="vinNet"></div><div id="vinOut"></div></div>
  <div class="panel"><h3>Read the listing</h3><label class="f">Paste a listing description or the NHTSA decode text<textarea id="paste" spellcheck="false"></textarea></label>
   <div class="acts" style="margin-top:8px"><button id="parseBtn" class="pri" type="button">Read it</button><button id="aiBtn" type="button" hidden>Read it with Claude</button></div><p id="aiNote" class="meta"></p><div id="parseOut"></div></div>
  <div class="panel"><h3>Check the door stickers</h3>
@@ -260,7 +279,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
   <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
  </details>
  <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
- <p>RigScout v1.1 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>.</p>
+ <p>RigScout v1.2 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
  <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
 </footer>
 </main>
@@ -541,6 +560,60 @@ const DB=[
  cfg:[C('3.6L V6',3.6,'FWD','Trailer Tow Group',null,3600,{mpg:[19,28,22]}),C('3.6L V6',3.6,'AWD','Trailer Tow Group',null,3600,{mpg:[17,25,20]})],
  conf:{tow:'r',pay:'r',dims:'r'},ax:'stellantis',mm:['pacifica'],mx:[],note:'Stow ’n Go seats make it the most flexible minivan; the plug-in hybrid isn’t rated to tow.',iss:[],src:[]}
 ];
+// RigScout · Trailer picks: typical sizes and a starter catalog of family floorplans.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Typical sizes =====
+// Planning numbers drawn from the catalog below, not any one trailer: w = loaded weight to
+// plan for (lb, near the GVWR of trailers that size), len = overall length (ft), tw = starting
+// tongue % (fifth wheels always use a 20% pin weight).
+const TSIZE=[
+ ['s-tear','Teardrop or mini camper','tt',2000,14,10],
+ ['s-popup','Pop-up tent camper','tt',3300,18,10],
+ ['s-small','Small travel trailer, under 22 ft','tt',4300,21,12],
+ ['s-mid','Travel trailer, 22–28 ft','tt',6500,26,12],
+ ['s-bunk','Bunkhouse travel trailer, 28–33 ft','tt',8900,33,12],
+ ['s-bigbunk','Large bunkhouse travel trailer, 34 ft and up','tt',10500,36,12],
+ ['s-toy','Toy hauler, 26–30 ft','tt',8500,30,13],
+ ['s-fw','Fifth wheel, 30–35 ft','fw',12500,34,20],
+ ['s-bigfw','Bunkhouse fifth wheel, 36 ft and up','fw',14500,40,20],
+ ['s-boat','Boat and trailer, 18–21 ft runabout','tt',4000,22,8],
+ ['s-util','Utility or landscape trailer, loaded','tt',3000,14,10],
+ ['s-car','Car hauler with a car on it','tt',7000,20,10],
+ ['s-horse','Two-horse bumper-pull, loaded','tt',6000,16,10]
+].map(([id,n,type,w,len,tw])=>({id,n,type,w,len,tw}));
+
+// ===== Catalog =====
+// One model year per floorplan. uvw = unloaded (dry) weight, gvwr = the most it may weigh
+// loaded, hitch = dry hitch or pin weight (lb); len = overall length (ft); sl = sleeps.
+// conf: v = manufacturer spec page, m = dealer or spec-aggregator listing.
+// Weights change from year to year, so the trailer's own labels always win.
+const TCAT=[
+ {id:'fs228d-23',y:2023,mk:'Forest River',md:'Flagstaff MAC',fp:'228D',kind:'tent camper',type:'tt',uvw:2458,gvwr:3263,hitch:263,len:17.5,sl:6,conf:'v',
+  src:['Forest River Flagstaff 228D spec sheet','https://forestriverinc.com/rvs/print/flagstaff/228D/7967']},
+ {id:'jf264bh-18',y:2018,mk:'Jayco',md:'Jay Flight SLX 8',fp:'264BH',kind:'bunkhouse travel trailer',type:'tt',uvw:4615,gvwr:6000,hitch:470,len:29.25,sl:9,conf:'v',
+  src:['Jayco 2018 Jay Flight SLX 264BH specs','https://www.jayco.com/tools/archive/2018-jay-flight-slx/264bh/']},
+ {id:'jf265th-26',y:2026,mk:'Jayco',md:'Jay Flight SLX',fp:'265TH',kind:'toy hauler',type:'tt',uvw:5315,gvwr:8500,hitch:860,len:30.33,sl:6,conf:'v',
+  src:['Jayco 2026 Jay Flight SLX 265TH specs','https://www.jayco.com/rvs/travel-trailers/2026-jay-flight-slx/265th']},
+ {id:'ks282bh-21',y:2021,mk:'Keystone',md:'Springdale',fp:'282BH',kind:'bunkhouse travel trailer',type:'tt',uvw:6783,gvwr:8600,hitch:690,len:32.08,sl:9,conf:'m',
+  src:['RVGuide 2021 Springdale (East) 282BH specs','https://www.rvguide.com/specs/keystone/travel-trailer/2021/springdale-east-/282bh.html']},
+ {id:'gd2800bh-25',y:2025,mk:'Grand Design',md:'Imagine',fp:'2800BH',kind:'bunkhouse travel trailer',type:'tt',uvw:6996,gvwr:8495,hitch:729,len:32,sl:10,conf:'m',
+  note:'Later builds list a 10,195-lb GVWR — check the label.',
+  src:['Campers Inn 2025 Imagine 2800BH listing','https://www.campersinn.com/product/new-2025-grand-design-imagine-2800bh-2794360-29']},
+ {id:'jf28bhs-22',y:2022,mk:'Jayco',md:'Jay Flight',fp:'28BHS',kind:'bunkhouse travel trailer',type:'tt',uvw:6525,gvwr:8850,hitch:770,len:33.33,sl:10,conf:'v',
+  src:['Jayco 2022 Jay Flight 28BHS specs','https://jayco.com/rvs/travel-trailers/2022-jay-flight/28bhs']},
+ {id:'ww26dbud-22',y:2022,mk:'Forest River',md:'Wildwood',fp:'26DBUD',kind:'bunkhouse travel trailer',type:'tt',uvw:6923,gvwr:9595,hitch:795,len:33.25,sl:10,conf:'v',
+  src:['Forest River Wildwood 26DBUD spec sheet','https://forestriverinc.com/rvs/print/wildwood/26DBUD/12502']},
+ {id:'jf32bhds-17',y:2017,mk:'Jayco',md:'Jay Flight',fp:'32BHDS',kind:'bunkhouse travel trailer',type:'tt',uvw:7595,gvwr:9975,hitch:955,len:36.17,sl:null,conf:'v',
+  src:['Jayco 2017 Jay Flight 32BHDS specs','https://www.jayco.com/tools/archive/2017-jay-flight/32bhds/']},
+ {id:'jf32tsbh-21',y:2021,mk:'Jayco',md:'Jay Flight',fp:'32TSBH',kind:'bunkhouse travel trailer',type:'tt',uvw:8615,gvwr:10950,hitch:765,len:36.33,sl:14,conf:'v',
+  src:['Jayco Jay Flight 32TSBH specs (2021 figures)','https://jayco.com/rvs/travel-trailers/2022-jay-flight/32tsbh']},
+ {id:'kc368mbi-23',y:2023,mk:'Keystone',md:'Cougar',fp:'368MBI',kind:'mid-bunk fifth wheel',type:'fw',uvw:11847,gvwr:13980,hitch:1980,len:39.25,sl:9,conf:'v',
+  src:['Keystone Cougar 368MBI specs','https://www.keystonerv.com/fifth-wheels/cougar/floorplans/368mbi-fifth-wheel/']}
+];
+const TBY={};TSIZE.forEach(s=>TBY[s.id]=s);TCAT.forEach(t=>TBY[t.id]=t);
+const tTitle=t=>`${t.y} ${t.mk} ${t.md} ${t.fp}`;
+const ftIn=f=>{const t=Math.round(num(f)*12);return t?`${Math.floor(t/12)}′${t%12?' '+(t%12)+'″':''}`:'—'};
 // RigScout · Lookups, saved state and the tow math.
 // Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -578,7 +651,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 
 // ===== State (this browser; optional sync) =====
 const LS='rigscout.v1';
-const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0},
+const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0,tpick:'',tvin:'',tdec:null,tl:{g:0,u:0,h:0}},
  F:{bodies:[],y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,q:'',sort:'fit',all:0},
  L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -884,11 +957,13 @@ function renderVin(){const raw=$('#vin').value,out=$('#vinOut');if(!raw.trim()){
  ${cands.length?`<p>Matches in this tool:</p><div class="lrow">${cands.map(r=>`<button class="mini" data-act="lotrec" data-id="${r.id}">${title(r)}</button>`).join('')}</div>`:'<p class="dim">No vehicle in this tool matches that maker and year.</p>'}
  ${b&&BRAND_AX[b]?`<p class="tip">${AX[BRAND_AX[b]]}</p>`:''}`;
 }
+// One NHTSA vPIC result (pasted JSON or a live lookup) -> the facts the matcher reads.
+function fromNhtsa(R,vin){const o={src:'NHTSA decode'};o.year=+R.ModelYear||null;o.h=`${R.Make} ${R.Model} ${R.Series||''} ${R.Trim||''}`;o.disp=+R.DisplacementL||null;
+ o.drive=/4WD|4x4|AWD|All/i.test(R.DriveType||'')?'4x4':(R.DriveType?'4x2':null);o.fuel=/diesel/i.test(R.FuelTypePrimary||'')?'diesel':(/hybrid/i.test((R.ElectrificationLevel||'')+(R.OtherEngineInfo||''))?'hybrid':null);
+ const v=String(vin||'').trim().toUpperCase();o.vin=/^[A-HJ-NPR-Z0-9]{17}$/.test(v)?v:null;return o}
 function parseText(t){const o={};
  const i=t.indexOf('{'),j=t.lastIndexOf('}');
- if(i>=0&&j>i){try{const js=JSON.parse(t.slice(i,j+1)),R=js.Results&&js.Results[0];if(R&&R.Make){o.src='NHTSA decode';o.year=+R.ModelYear||null;o.h=`${R.Make} ${R.Model} ${R.Series||''} ${R.Trim||''}`;o.disp=+R.DisplacementL||null;
-  o.drive=/4WD|4x4|AWD|All/i.test(R.DriveType||'')?'4x4':(R.DriveType?'4x2':null);o.fuel=/diesel/i.test(R.FuelTypePrimary||'')?'diesel':(/hybrid/i.test((R.ElectrificationLevel||'')+(R.OtherEngineInfo||''))?'hybrid':null);
-  const v=String(js.SearchCriteria||'').replace(/^VIN:?/i,'').trim().toUpperCase();o.vin=/^[A-HJ-NPR-Z0-9]{17}$/.test(v)?v:null;return o}}catch(e){}}
+ if(i>=0&&j>i){try{const js=JSON.parse(t.slice(i,j+1)),R=js.Results&&js.Results[0];if(R&&R.Make)return fromNhtsa(R,String(js.SearchCriteria||'').replace(/^VIN:?/i,''))}catch(e){}}
  o.src='listing text';o.h=t;
  const ym=t.match(/\b(19[89]\d|20[0-3]\d)\b/);o.year=ym?+ym[1]:null;
  const dm=t.match(/\b([1-8]\.\d)\s?-?\s?(l|liter|litre)?\b/i);o.disp=dm?+dm[1]:null;
@@ -928,13 +1003,126 @@ function renderLot(){const g=getK(S.lot.k)||getK(key(DB[0],0)),st=S.lot.st||{};
  $('#stOut').innerHTML=`<div class="panel" style="margin:12px 0 0;background:var(--bg2)">${ticketHTML(e,ov)}</div>${ov.pay?'':'<p class="dim">Enter the placard payload to replace the trim average.</p>'}`}
 function stickVals(){return {pay:num($('#stPay').value),t:num($('#stTow').value),g:num($('#stG').value),gvwr:num($('#stGv').value),tg:num($('#stTg').value)}}
 function runParse(){const t=$('#paste').value.trim(),out=$('#parseOut');if(!t){out.innerHTML='';return}
- const o=parseText(t),c=matchRecs(o);
+ applyParsed(parseText(t),out)}
+// Match parsed facts to a vehicle and setup, load it into the sticker check, and say what was read.
+function applyParsed(o,out){const c=matchRecs(o);
  const facts=[o.year&&`year ${o.year}`,o.disp&&`${o.disp}L`,o.drive,o.fuel,o.axle&&`${o.axle} axle`,o.pkg==='max'?'top tow package mentioned':o.pkg==='basic'?'basic tow package mentioned':'no tow package mentioned',o.miles&&`${n(o.miles)} mi`,o.price&&`$${n(o.price)}`,o.vin&&`VIN ${o.vin}`].filter(Boolean);
- if(!c.length){out.innerHTML=`<p class="warn">Couldn’t match a vehicle in this tool. Read: ${esc(facts.join(', '))}.</p>`;return}
+ if(!c.length){out.innerHTML=`<p class="warn">Couldn’t match a vehicle in this tool. Read: ${esc(facts.join(', '))}.</p>`;return false}
  const r=c[0],i=matchCfg(r,o);
  if(o.vin){$('#vin').value=o.vin;renderVin()}
  S.lot.k=null;setLot(key(r,i),{year:o.year,miles:o.miles,price:o.price,vin:o.vin});
- out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`}
+ out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`;return true}
+// RigScout · NHTSA VIN lookups for the vehicle and the trailer, and the trailer picker.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== NHTSA vPIC (online, only when someone presses Look up) =====
+// Sends only the VIN to NHTSA's free public decoder. Results are kept for this visit.
+const VPIC='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/';
+const vpicMemo={};
+const vv=s=>{s=String(s??'').trim();return s&&!/^(not applicable|null)$/i.test(s)?s:''};
+async function vpic(vin){
+ if(vpicMemo[vin])return vpicMemo[vin];
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+ try{
+  const r=await fetch(VPIC+vin+'?format=json',{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw new Error('NHTSA answered '+r.status);
+  const j=await r.json(),d=j&&Array.isArray(j.Results)?j.Results[0]:null;
+  if(!d||typeof d!=='object')throw new Error('NHTSA sent no result');
+  return vpicMemo[vin]=d;
+ }finally{clearTimeout(tm)}
+}
+const netErr=e=>e&&e.name==='AbortError'?'it took too long':(e&&e.message&&/NHTSA/.test(e.message)?e.message:'the request was blocked or offline');
+// NHTSA's own caveats (bad check digit, partial decode); "0" alone means a clean decode.
+function nhtsaNote(d){const codes=String(d.ErrorCode||'0').split(/[,\s]+/).filter(c=>c&&c!=='0');
+ return codes.length&&vv(d.ErrorText)?`<p class="dim">NHTSA notes: ${esc(vv(d.ErrorText).slice(0,300))}</p>`:''}
+// "Class 2H: 9,001 - 10,000 lb (4,082 - 4,536 kg)" -> {c:'2H',lo:9001,hi:10000}
+function gvClass(s){s=vv(s);const N=x=>+String(x).replace(/,/g,'');
+ let m=s.match(/Class\s*([0-9][A-Z]?)\s*:\s*([\d,]+)\s*(?:lb\s*)?(?:-|to)\s*([\d,]+)\s*lb/i);if(m)return{c:m[1],lo:N(m[2]),hi:N(m[3])};
+ m=s.match(/Class\s*([0-9][A-Z]?)\s*:\s*([\d,]+)\s*lb\s*or\s*less/i);if(m)return{c:m[1],lo:0,hi:N(m[2])};
+ m=s.match(/Class\s*([0-9][A-Z]?)\s*:\s*([\d,]+)\s*lb\s*and\s*above/i);if(m)return{c:m[1],lo:N(m[2]),hi:null};
+ return null}
+const gvTxt=g=>g?`GVWR class ${esc(g.c)} (${g.hi?(g.lo?n(g.lo)+'–':'up to ')+n(g.hi):n(g.lo)+' and up'} lb)`:'';
+// "FOREST RIVER, INC." -> "Forest River"; short all-caps names (KZ, GMC) stay as they are.
+function tidyName(s){s=vv(s);for(let i=0;i<3;i++)s=s.replace(/,?\s+(inc|llc|corp|corporation|co|company|mfg|manufacturing|industries|rv)\.?$/i,'').trim();
+ return s.split(/\s+/).map(w=>/^[A-Z0-9]{1,3}$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ')}
+
+// ===== Vehicle VIN (At the lot) =====
+async function lookVehicle(){const btn=$('#vinLook'),out=$('#vinNet'),d0=decodeVin($('#vin').value);
+ if(!$('#vin').value.trim()){out.innerHTML='<p class="warn">Type or paste the VIN first.</p>';return}
+ if(d0.err){out.innerHTML=`<p class="warn">${esc(d0.err)}</p>`;return}
+ btn.disabled=true;out.innerHTML='<p class="meta">Asking NHTSA…</p>';
+ try{const d=await vpic(d0.v);
+  if(decodeVin($('#vin').value).v!==d0.v)return;
+  const isT=/trailer/i.test(vv(d.VehicleType)+' '+vv(d.BodyClass));
+  const disp=num(d.DisplacementL),cyl=vv(d.EngineCylinders);
+  const facts=[vv(d.ModelYear),tidyName(d.Make),vv(d.Model),vv(d.Series),vv(d.Trim)].filter(Boolean).join(' ');
+  const more=[vv(d.BodyClass).split('/')[0],disp?disp.toFixed(1)+'L'+(cyl?' '+cyl+'-cyl':''):'',vv(d.FuelTypePrimary),vv(d.DriveType).split('/')[0],gvTxt(gvClass(d.GVWR))].filter(Boolean);
+  let h=`<div class="tcard"><p><b>NHTSA:</b> ${esc(facts||'no make or model on file')}</p>${more.length?`<p class="meta">${more.map(esc).join(' · ')}</p>`:''}${nhtsaNote(d)}`;
+  if(isT){out.innerHTML=h+`<p>This VIN belongs to a trailer. <button class="mini" type="button" data-act="vin2trailer">Use it as my trailer</button></p></div>`;return}
+  out.innerHTML=h+'<div id="vinMatch"></div></div>';
+  applyParsed(fromNhtsa(d,d0.v),$('#vinMatch'));
+ }catch(e){out.innerHTML=`<p class="warn">Couldn’t reach NHTSA from here (${esc(netErr(e))}). Open “NHTSA full decode” below, copy the page, and paste it into Read the listing.</p>`}
+ finally{btn.disabled=false}
+}
+
+// ===== Trailer VIN (Your rig) =====
+function trailerFacts(d,vin,ok){const conn=vv(d.TrailerType),body=vv(d.TrailerBodyType),len=num(d.TrailerLength);
+ return{vin,ok,year:+vv(d.ModelYear)||null,make:tidyName(d.Make),model:vv(d.Model),series:vv(d.Series),conn,body,len:len>0&&len<70?len:0,
+  isTrailer:/trailer/i.test(vv(d.VehicleType)+' '+vv(d.BodyClass)),vtype:tidyName(d.VehicleType),
+  fw:/fifth|king ?pin|gooseneck/i.test(conn+' '+body),gv:gvClass(d.GVWR),note:nhtsaNote(d)}}
+async function lookTrailer(){const btn=$('#tvinBtn'),info=$('#tinfo'),raw=$('#tvin').value,d0=decodeVin(raw);
+ if(!raw.trim()){info.innerHTML='<p class="warn">Type or paste the trailer’s VIN first.</p>';return}
+ if(d0.err){info.innerHTML=`<p class="warn">${esc(d0.err)}</p>`;return}
+ btn.disabled=true;info.innerHTML='<p class="meta">Asking NHTSA…</p>';
+ try{const d=await vpic(d0.v),f=trailerFacts(d,d0.v,d0.ok),P=S.P;
+  P.tvin=d0.v;P.tdec=f;
+  if(f.isTrailer){const nm=[f.year,f.make,f.model].filter(Boolean).join(' ');if(nm)P.tname=nm.slice(0,40);P.type=f.fw?'fw':'tt';if(f.len)P.tlen=f.len;
+   const t=TBY[P.tpick];if(t&&!catMatches(f).includes(t))P.tpick=''}
+  save();fillRig();schedule();
+ }catch(e){info.innerHTML=`<p class="warn">Couldn’t reach NHTSA from here (${esc(netErr(e))}). The weights that matter are on the trailer’s own labels — enter them below.</p>`}
+ finally{btn.disabled=false}
+}
+// Catalog floorplans from the same maker and model line as a decoded VIN.
+function catMatches(f){const mk=norm(f.make),md=norm(f.model);if(!mk)return[];
+ return TCAT.filter(t=>{const a=norm(t.mk),b=norm(t.md).replace(/slx\d*$/,'');return(mk.includes(a)||a.includes(mk))&&(!md||md.includes(b)||b.includes(md))})}
+
+// ===== Trailer picker =====
+const SHORT={'s-tear':'teardrop','s-popup':'pop-up camper','s-small':'small trailer','s-mid':'travel trailer','s-bunk':'bunkhouse trailer','s-bigbunk':'big bunkhouse trailer','s-toy':'toy hauler','s-fw':'fifth wheel','s-bigfw':'big fifth wheel','s-boat':'boat','s-util':'utility trailer','s-car':'car hauler','s-horse':'horse trailer'};
+function fillPick(){$('#tpick').innerHTML='<option value="">Choose a floorplan or a typical size…</option>'+
+ `<optgroup label="Typical sizes">${TSIZE.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</optgroup>`+
+ `<optgroup label="Family floorplans (factory specs, one model year)">${TCAT.map(t=>`<option value="${t.id}">${esc(tTitle(t))}</option>`).join('')}</optgroup>`}
+function pickTrailer(id,keepVin){const P=S.P,t=TBY[id];P.tpick=t?id:'';
+ if(!keepVin){P.tvin='';P.tdec=null;$('#tvin').value=''}
+ if(t){if(!keepVin){P.twLb=0;P.tl={g:0,u:0,h:0}}
+  if(t.gvwr){P.trailer=t.gvwr;P.tname=`${t.mk} ${t.md} ${t.fp}`.slice(0,40);P.type=t.type;P.tlen=t.len;if(t.type==='tt')P.twPct=/toy/.test(t.kind)?13:/tent/.test(t.kind)?10:12}
+  else{P.trailer=t.w;P.tname=SHORT[t.id]||'';P.type=t.type;P.tlen=t.len;if(t.type==='tt')P.twPct=t.tw}}
+ save();fillRig();schedule()}
+function fillTrailer(){const P=S.P,l=P.tl||{};$('#tpick').value=TBY[P.tpick]?P.tpick:'';$('#tvin').value=P.tvin||'';
+ $('#tlG').value=num(l.g)||'';$('#tlU').value=num(l.u)||'';$('#tlH').value=num(l.h)||'';renderTrailer()}
+function readLabels(){S.P.tl={g:num($('#tlG').value),u:num($('#tlU').value),h:num($('#tlH').value)}}
+function renderTrailer(){const P=S.P,T=num(P.trailer),t=TBY[P.tpick],f=P.tdec;let h='';
+ if(f&&f.vin){
+  if(!f.isTrailer)h+=`<div class="tcard"><p class="warn">NHTSA decodes VIN ${esc(f.vin)} as ${esc(f.vtype?'a '+f.vtype.toLowerCase():'something other than a trailer')}, not a trailer.</p>${f.note||''}</div>`;
+  else{const nm=[f.year,f.make,f.model,f.series].filter(Boolean).join(' ')||'Trailer';
+   const bits=[f.body||'trailer',f.fw?'fifth wheel / gooseneck':(f.conn?'bumper-pull':''),f.len?f.len+' ft':''].filter(Boolean);
+   const cm=catMatches(f).filter(x=>x!==t);
+   const q=encodeURIComponent(`${nm} GVWR UVW hitch weight`);
+   h+=`<div class="tcard"><p><b>${esc(nm)}</b> <span class="meta">from NHTSA · VIN ${esc(f.vin)}${f.ok?'':' · check digit fails, recheck the VIN'}</span></p><p class="meta">${bits.map(esc).join(' · ')}${f.gv?' · '+gvTxt(f.gv):''}</p>`+
+    (f.gv&&f.gv.hi&&T!==f.gv.hi?`<p><button class="mini" type="button" data-act="tclass">Use ${n(f.gv.hi)} lb, the top of its GVWR class</button></p>`:'')+
+    (cm.length?`<p class="meta">Same model line in the catalog:</p><div class="lrow">${cm.map(x=>`<button class="mini" type="button" data-act="tcat" data-id="${x.id}">${esc(tTitle(x))}</button>`).join('')}</div>`:'')+
+    `<p class="meta">The VIN can’t tell the exact weights. The GVWR is on the federal label near the front left corner; dry weight and hitch weight are on the yellow cargo label inside a cabinet or door. <a href="https://www.google.com/search?q=${q}">Search its factory weights</a></p>${f.note||''}</div>`}}
+ if(t&&t.gvwr){const fw=t.type==='fw';
+  h+=`<div class="tcard"><p><b>${esc(tTitle(t))}</b> · ${esc(t.kind)} · ${fw?'fifth wheel':'bumper-pull'} · ${ftIn(t.len)}${t.sl?' · sleeps '+t.sl:''} ${cfTag(t.conf)}</p>`+
+   `<p class="meta">Dry ${n(t.uvw)} lb · GVWR ${n(t.gvwr)} lb · dry ${fw?'pin':'hitch'} ${n(t.hitch)} lb (${pct(t.hitch/t.uvw)} of dry)</p>`+
+   `<p class="meta">${T===t.gvwr?'Loaded weight is set to its GVWR, the most it can weigh.':`Its GVWR is ${n(t.gvwr)} lb; you’ve entered ${n(T)} lb loaded.`} ${t.y} figures; other years differ, and your trailer’s labels win.${t.note?' '+esc(t.note):''} <a href="${esc(t.src[1])}">${esc(t.src[0])}</a></p></div>`}
+ else if(t)h+=`<div class="tcard"><p class="meta"><b>${esc(t.n)}</b>: typical planning numbers, ${n(t.w)} lb loaded and about ${t.len} ft long. Swap in your trailer’s GVWR when you have it.</p></div>`;
+ $('#tinfo').innerHTML=h;
+ const l=P.tl||{},g=num(l.g),u=num(l.u),hw=num(l.h),out=[];
+ if(g&&u)out.push(g>u?`Cargo capacity ${n(g-u)} lb (GVWR minus dry weight).`:'The GVWR should be above the dry weight — check both labels.');
+ if(hw&&u)out.push(`Dry hitch weight is ${pct(hw/u)} of dry weight; loaded, 10–15% is the usual target for a bumper-pull.`);
+ if(g&&T>g)out.push(`<span class="bad">Your loaded weight (${n(T)} lb) is over this GVWR.</span>`);
+ $('#tlOut').innerHTML=(out.length?`<p class="meta">${out.join(' ')}</p>`:'')+(g&&T!==g?`<button class="mini" type="button" data-act="tlabel">Use ${n(g)} lb (the GVWR) as loaded weight</button>`:'');
+}
 // RigScout · Optional host capabilities, form wiring, routing and start-up.
 // Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -980,7 +1168,7 @@ async function aiParse(){const t=$('#paste').value.trim(),note=$('#aiNote'),btn=
 
 // ===== Rig form =====
 function occRows(){$('#occList').innerHTML=S.P.occ.map((o,i)=>`<div class="occ"><input aria-label="Name" data-o="n" data-i="${i}" value="${esc(o.n)}" maxlength="20"><input aria-label="Weight (lb)" type="number" inputmode="numeric" min="0" data-o="w" data-i="${i}" value="${num(o.w)}"><label class="tg"><input type="checkbox" data-o="kid" data-i="${i}"${o.kid?' checked':''}> Under 13</label><button type="button" class="ghost mini" data-o="del" data-i="${i}" aria-label="Remove">×</button></div>`).join('')}
-function fillRig(){const P=S.P;$('#tname').value=P.tname;$('#trailer').value=num(P.trailer);$('#ttype').value=P.type;$('#tlen').value=num(P.tlen)||'';$('#twPct').value=P.twPct;$('#twLb').value=num(P.twLb)||'';$('#cargo').value=num(P.cargo);$('#hitch').value=num(P.hitch);$('#acc').value=num(P.acc);$('#thresh').value=P.thresh;$('#tgPct').value=P.tgPct;$('#best').checked=!!P.best;outs();occRows()}
+function fillRig(){const P=S.P;$('#tname').value=P.tname;$('#trailer').value=num(P.trailer);$('#ttype').value=P.type;$('#tlen').value=num(P.tlen)||'';$('#twPct').value=P.twPct;$('#twLb').value=num(P.twLb)||'';$('#cargo').value=num(P.cargo);$('#hitch').value=num(P.hitch);$('#acc').value=num(P.acc);$('#thresh').value=P.thresh;$('#tgPct').value=P.tgPct;$('#best').checked=!!P.best;outs();occRows();fillTrailer()}
 function outs(){const P=S.P;$('#twOut').textContent=P.type==='fw'?'(fifth-wheel pin uses 20%)':`${P.twPct}% of trailer`;$('#thOut').textContent=`${P.thresh}% of rating`;$('#tgOut').textContent=`${P.tgPct}% of tow rating`}
 function readRig(){const P=S.P;P.tname=$('#tname').value.slice(0,40);P.trailer=Math.max(0,num($('#trailer').value));P.type=$('#ttype').value;P.tlen=num($('#tlen').value);P.twPct=num($('#twPct').value);P.twLb=num($('#twLb').value);P.cargo=num($('#cargo').value);P.hitch=num($('#hitch').value);P.acc=num($('#acc').value);P.thresh=num($('#thresh').value);P.tgPct=num($('#tgPct').value);P.best=$('#best').checked?1:0;outs()}
 // ===== Filters form =====
@@ -998,7 +1186,7 @@ function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').val
 
 // ===== Render scheduling, routing, events =====
 let rq=0;const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));
-function renderAll(){renderRigs();renderCompare();renderSaved();renderLot()}
+function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer()}
 function schedule(){if(rq)return;rq=1;raf(()=>{rq=0;renderAll()})}
 function route(){const v=(location.hash||'#rigs').slice(1),ok=['rigs','lot','compare','saved'].includes(v)?v:'rigs';
  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig()}
@@ -1011,12 +1199,16 @@ document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[
  if(a==='sel'){S.sel=k;save(false);schedule();if(matchMedia('(max-width:999px)').matches)$('#fig').scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='pin'||a==='unpin')pin(k);
  else if(a==='all'){S.F.all=S.F.all?0:1;save(false);schedule()}
+ else if(a==='vin2trailer'){$('#tvin').value=decodeVin($('#vin').value).v;$('#rigedit').open=true;location.hash='#rigs';lookTrailer();setTimeout(()=>$('#tvin').scrollIntoView({block:'center'}),60)}
+ else if(a==='tclass'){const g=S.P.tdec&&S.P.tdec.gv;if(g&&g.hi){S.P.trailer=g.hi;fillRig();save();schedule()}}
+ else if(a==='tlabel'){const g=num((S.P.tl||{}).g);if(g){S.P.trailer=g;fillRig();save();schedule()}}
+ else if(a==='tcat')pickTrailer(b.dataset.id,true);
  else if(a==='lotrec'){const r=byId[b.dataset.id];if(r)setLot(key(r,matchCfg(r,{})))}
- else if(a==='lotload'){const s=S.saved.find(x=>x.id===b.dataset.id);if(s){S.lot.k=s.k;S.lot.st=Object.assign({},s.st);S.lot.meta={vin:s.vin,price:s.price,miles:s.miles};$('#stPay').value=s.st.pay||'';$('#stTow').value=s.st.t||'';$('#stG').value=s.st.g||'';$('#stGv').value=s.st.gvwr||'';$('#stTg').value=s.st.tg||'';$('#vin').value=s.vin||'';$('#svUrl').value=s.url||'';$('#svNotes').value=s.notes||'';save();fillLotSelects();renderVin();renderLot();location.hash='#lot'}}
+ else if(a==='lotload'){const s=S.saved.find(x=>x.id===b.dataset.id);if(s){S.lot.k=s.k;S.lot.st=Object.assign({},s.st);S.lot.meta={vin:s.vin,price:s.price,miles:s.miles};$('#stPay').value=s.st.pay||'';$('#stTow').value=s.st.t||'';$('#stG').value=s.st.g||'';$('#stGv').value=s.st.gvwr||'';$('#stTg').value=s.st.tg||'';$('#vin').value=s.vin||'';$('#vinNet').innerHTML='';$('#svUrl').value=s.url||'';$('#svNotes').value=s.notes||'';save();fillLotSelects();renderVin();renderLot();location.hash='#lot'}}
  else if(a==='del'){if(b.dataset.armed){S.saved=S.saved.filter(x=>x.id!==b.dataset.id);save();renderSaved()}else{b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
 });
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||!d.dataset.lz)return;const r=byId[d.dataset.id];if(r)$('.lz',d).innerHTML=d.dataset.lz==='links'?linksHTML(r):specsHTML(r)},true);
-$('#rigedit').addEventListener('input',e=>{const t=e.target;
+$('#rigedit').addEventListener('input',e=>{const t=e.target;if(t.closest('[data-own]'))return;
  if(t.dataset.o){const o=S.P.occ[+t.dataset.i];if(!o)return;if(t.dataset.o==='n')o.n=t.value.slice(0,20);else if(t.dataset.o==='w')o.w=num(t.value);else if(t.dataset.o==='kid')o.kid=t.checked?1:0}
  else readRig();save();schedule()});
 $('#addOcc').addEventListener('click',()=>{S.P.occ.push({n:'Person',w:150,kid:0});occRows();save();schedule()});
@@ -1025,7 +1217,14 @@ $('#fpanel').addEventListener('input',()=>{readFilters();save();schedule()});
 $('#sort').addEventListener('change',()=>{readFilters();save();schedule()});
 $('#fBtn').addEventListener('click',()=>{const p=$('#fpanel');p.hidden=!p.hidden;$('#fBtn').setAttribute('aria-expanded',String(!p.hidden))});
 $('#fReset').addEventListener('click',()=>{S.F=clone(DEF.F);S.L=clone(DEF.L);fillFilters();save();schedule()});
-$('#vin').addEventListener('input',renderVin);
+$('#vin').addEventListener('input',()=>{renderVin();$('#vinNet').innerHTML=''});
+$('#vinLook').addEventListener('click',lookVehicle);
+$('#tvinBtn').addEventListener('click',lookTrailer);
+const onEnter=f=>e=>{if(e.key==='Enter'){e.preventDefault();f()}};
+$('#vin').addEventListener('keydown',onEnter(lookVehicle));
+$('#tvin').addEventListener('keydown',onEnter(lookTrailer));
+$('#tpick').addEventListener('change',e=>pickTrailer(e.target.value));
+$('#tlab').addEventListener('input',()=>{readLabels();save();renderTrailer()});
 $('#parseBtn').addEventListener('click',runParse);
 $('#aiBtn').addEventListener('click',aiParse);
 $('#lotRec').addEventListener('change',e=>{const r=byId[e.target.value];if(r)setLot(key(r,matchCfg(r,{})))});
@@ -1039,7 +1238,7 @@ $('#syncOn').addEventListener('change',e=>{S.sync=e.target.checked?1:0;save(fals
 window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
-fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
+fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
 })();
 </script>
 </body>
