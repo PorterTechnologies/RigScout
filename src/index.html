@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!--@BUILD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--@CSP-->
+<meta name="referrer" content="no-referrer">
+<title>RigScout · family tow-vehicle finder</title>
+<meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
+<meta name="theme-color" content="#101316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3c437'/%3E%3Cpath d='M5 19h15v5H5z' fill='%2316130a'/%3E%3Cpath d='M19 15h4v9h-4z' fill='%2316130a'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%2316130a'/%3E%3C/svg%3E">
+<!--@FONTS-->
+<style>
+/*@STYLES*/
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+ <div class="brand"><i></i>RigScout</div>
+ <nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#rigs" data-v="rigs">Rigs</a>
+  <a href="#lot" data-v="lot">At the lot</a>
+  <a href="#compare" data-v="compare">Compare <b id="pinN"></b></a>
+  <a href="#saved" data-v="saved">Saved <b id="savedN"></b></a>
+ </nav>
+</div></header>
+<main class="wrap">
+<section class="view" id="v-rigs">
+ <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p></div>
+ <div class="grid">
+  <aside class="rigpanel" aria-label="Your rig">
+   <div class="fig" id="fig"><svg id="rigsvg" role="img" aria-label="Side view of the selected tow vehicle and trailer"></svg></div>
+   <div class="ticket" id="ticket"></div>
+   <details class="rigedit" id="rigedit"><summary><span>Your rig</span><span class="rigsum" id="rigsum"></span></summary>
+    <div class="fields">
+     <div class="two"><label class="f">Trailer<input id="tname" maxlength="40" placeholder="Name (optional)"></label><label class="f">Loaded weight (lb)<input id="trailer" type="number" inputmode="numeric" min="0" step="100"></label></div>
+     <div class="chips" id="tpre" aria-label="Trailer weight presets"><button class="chip mini" data-w="8500">8,500 lb</button><button class="chip mini" data-w="7000">7,000</button><button class="chip mini" data-w="5000">5,000</button><button class="chip mini" data-w="3500">3,500</button><button class="chip mini" data-w="0">No trailer</button></div>
+     <div class="two"><label class="f">Hitch<select id="ttype"><option value="tt">Bumper-pull</option><option value="fw">Fifth wheel</option></select></label><label class="f">Trailer length (ft)<input id="tlen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+     <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
+     <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
+     <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
+     <div class="two"><label class="f">Cargo in the vehicle (lb)<input id="cargo" type="number" inputmode="numeric" min="0"></label><label class="f">Hitch &amp; WD bars (lb)<input id="hitch" type="number" inputmode="numeric" min="0"></label></div>
+     <div class="two"><label class="f">Accessories added (lb)<input id="acc" type="number" inputmode="numeric" min="0"></label><label class="f">Tow guideline <output id="thOut"></output><input id="thresh" type="range" min="60" max="100" step="5"></label></div>
+     <label class="f">Hitch tongue limit when not on file <output id="tgOut"></output><input id="tgPct" type="range" min="8" max="15" step="0.5"></label>
+     <label class="tg"><input type="checkbox" id="best"> Use best-case (lightest-trim) payload and curb weight</label>
+     <button id="rigReset" type="button" class="ghost mini">Reset rig to defaults</button>
+    </div>
+   </details>
+  </aside>
+  <div>
+   <div class="fbar"><div class="chips" id="bodyChips" aria-label="Vehicle types"></div>
+    <button id="fBtn" class="ghost" aria-expanded="false" aria-controls="fpanel">Filters &amp; listing search</button>
+    <label class="sr" for="sort">Sort</label><select id="sort"><option value="fit">Best fit first</option><option value="pay">Most payload left</option><option value="tow">Lowest tow use</option><option value="mpg">Best MPG</option><option value="range">Longest towing range</option><option value="leg">Most 3rd-row legroom</option><option value="cargo">Most cargo behind 3rd row</option><option value="year">Newest</option></select>
+   </div>
+   <div id="fpanel" class="fpanel" hidden>
+    <div class="fgrid">
+     <label class="f">Model years from<select id="y0"></select></label><label class="f">to<select id="y1"></select></label>
+     <label class="f">Search<input id="q" placeholder="suburban, diesel, ford…"></label>
+     <label class="f">Min tow rating (lb)<input id="ftow" type="number" inputmode="numeric" step="500" min="0"></label>
+     <label class="f">Min combined MPG<input id="fmpg" type="number" inputmode="numeric" min="0"></label>
+     <label class="f">Min 3rd-row legroom (in)<input id="fleg" type="number" inputmode="decimal" step="0.5" min="0"></label>
+     <label class="f">Min cargo behind 3rd row (cu ft)<input id="fcargo" type="number" inputmode="numeric" min="0"></label>
+    </div>
+    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label></div>
+    <h4>Listing searches</h4>
+    <div class="fgrid">
+     <label class="f">ZIP code<input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+     <label class="f">Radius (mi)<input id="rad" type="number" inputmode="numeric" min="10" step="10"></label>
+     <label class="f">Max price ($)<input id="lprice" type="number" inputmode="numeric" min="0" step="1000"></label>
+     <label class="f">Max miles<input id="lmiles" type="number" inputmode="numeric" min="0" step="10000"></label>
+     <label class="f">Craigslist site<input id="cl" placeholder="e.g. chicago" autocapitalize="off"></label>
+    </div>
+    <p class="dim">Saved on this device only. <button id="fReset" class="ghost mini" type="button">Reset filters</button></p>
+   </div>
+   <p class="count" id="count"></p>
+   <div class="list" id="list"></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="v-lot" hidden>
+ <div class="lead"><h2>At the lot</h2><p class="sub">VIN first, then the listing, then the stickers on the actual vehicle — they overrule every average in this tool.</p></div>
+ <div class="panel"><h3>Check the VIN</h3><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div id="vinOut"></div></div>
+ <div class="panel"><h3>Read the listing</h3><label class="f">Paste a listing description or the NHTSA decode text<textarea id="paste" spellcheck="false"></textarea></label>
+  <div class="acts" style="margin-top:8px"><button id="parseBtn" class="pri" type="button">Read it</button><button id="aiBtn" type="button" hidden>Read it with Claude</button></div><p id="aiNote" class="meta"></p><div id="parseOut"></div></div>
+ <div class="panel"><h3>Check the door stickers</h3>
+  <div class="fgrid"><label class="f">Vehicle<select id="lotRec"></select></label><label class="f">Setup<select id="lotCfg"></select></label></div>
+  <div class="fgrid" style="margin-top:10px">
+   <label class="f">Payload: “occupants and cargo should never exceed” (lb)<input id="stPay" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">Tow rating (lb)<input id="stTow" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">GCWR (lb)<input id="stG" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">GVWR (lb)<input id="stGv" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">Hitch receiver tongue limit (lb)<input id="stTg" type="number" inputmode="numeric" min="0"></label>
+  </div>
+  <div id="stOut"></div>
+  <details class="more"><summary>Save this vehicle</summary><div class="fields" style="padding:6px 0 0">
+   <label class="f">Listing link<input id="svUrl" type="url" placeholder="https://"></label>
+   <div class="two"><label class="f">Price ($)<input id="svPrice" type="number" inputmode="numeric" min="0"></label><label class="f">Miles<input id="svMiles" type="number" inputmode="numeric" min="0"></label></div>
+   <label class="f">Notes<input id="svNotes" maxlength="300"></label>
+   <button id="svBtn" class="pri" type="button">Save to my list</button><p id="svMsg" class="meta"></p></div></details>
+ </div>
+</section>
+<section class="view" id="v-compare" hidden><div class="lead"><h2>Compare</h2><p class="sub">Up to three setups, side by side, against your rig.</p></div><div id="cmp"></div></section>
+<section class="view" id="v-saved" hidden><div class="lead"><h2>Saved vehicles</h2><p class="sub">Each one is re-checked against your current rig, using its own door-sticker numbers when you entered them.</p></div>
+ <div class="acts" style="margin-bottom:12px"><button id="csvBtn" type="button">Copy as CSV</button><span id="csvMsg" class="meta"></span></div>
+ <div id="syncBox" class="panel" hidden><label class="tg"><input type="checkbox" id="syncOn"> Sync my rig and saved list across my devices</label><p class="meta">Stored in your private space in this page’s database — nobody else, including other viewers, can read it. Off by default.</p><p class="meta" id="syncMsg"></p></div>
+ <div class="list" id="savedList"></div>
+</section>
+<footer>
+ <details><summary>How the math works</summary>
+  <p>Payload used = occupants + cargo in the vehicle + tongue weight + hitch hardware + accessories. It has to stay under the payload on the door-jamb Tire &amp; Loading placard.</p>
+  <p>Tow use = loaded trailer ÷ tow rating; “Tight” means over your guideline (80% by default), not over the rating. The hitch tongue limit is the vehicle’s published figure when on file (Armada 850 lb, for example), otherwise a percentage of the tow rating that you can set — 10% is the usual manufacturer spec.</p>
+  <p>Combined weight = curb weight + everything in the vehicle + the whole trailer, against GCWR when the factory guide lists it. Typical-trim payload and the heavy end of curb weight are used unless you switch on best-case.</p>
+  <p>Kids under 13 are kept in back rows (NHTSA guidance), so a six-seat crew cab only works when someone 13+ takes the front-middle seat.</p>
+ </details>
+ <details><summary>Where the numbers come from</summary>
+  <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
+ </details>
+ <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
+ <p>RigScout v1.1 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>.</p>
+ <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
+</footer>
+</main>
+<script>
+/*@SCRIPT*/
+</script>
+</body>
+</html>
