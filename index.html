@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build f9516b5f0cdb -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aVArsd89bVxGz4oYjgKkXVlkcAh5RO/7N6h7chFXWHA='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>RigScout · family tow-vehicle finder</title>
+<meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
+<meta name="theme-color" content="#101316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3c437'/%3E%3Cpath d='M5 19h15v5H5z' fill='%2316130a'/%3E%3Cpath d='M19 15h4v9h-4z' fill='%2316130a'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%2316130a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* RigScout styles · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later */
+/* VOICE   shop-floor plain: numbers first, the math printed like a scale ticket
+   IDEA    the yellow door-jamb Tire & Loading placard, one per vehicle
+   PICTURE live side view of your rig: the tow vehicle fills and squats with payload, the trailer fills to its share of the rating
+   COLOUR+TYPE asphalt-night ground, steel panels, placard-yellow fields in black ink; Barlow Condensed signage over Barlow text
+   LAYOUT  rig + ticket first, results beside it on wide screens, stacked on phones with a bottom tab bar */
+:root{color-scheme:dark;--bg:#101316;--bg2:#161a1e;--panel:#1a1f24;--panel2:#232a31;--line:#2f3840;--ink:#eceff1;--mute:#a7b1ba;--dim:#808b95;--plac:#f3c437;--plink:#16130a;--ok:#62c79f;--warn:#f2ab3c;--bad:#f2675a;--steel:#3b454e;--steelhi:#8b98a3;--rv:#dfe3e6;--glass:#22303a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+@media(min-width:761px){body{padding-bottom:36px}}
+a{color:var(--plac);text-underline-offset:2px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.1;margin:0}
+h2{font-size:34px;font-weight:700;margin-bottom:6px}
+h3{font-size:22px;font-weight:700}
+h4{font-size:17px;font-weight:600;color:var(--mute);margin:16px 0 4px}
+p{margin:6px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.dim{color:var(--dim)}.meta{color:var(--mute);font-size:14px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.num,.v,td.n{font-variant-numeric:tabular-nums}
+header.top{position:sticky;top:0;z-index:20;background:rgba(16,19,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 23px/1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand i{width:24px;height:15px;background:var(--plac);border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs a{color:var(--mute);text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;padding:0 14px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav.tabs a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+nav.tabs b{font:600 12px Barlow,sans-serif;background:var(--plac);color:var(--plink);border-radius:9px;padding:0 6px;min-width:18px;text-align:center}
+nav.tabs b:empty{display:none}
+.cfl{font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:760px){header.top{backdrop-filter:none;background:var(--bg)}nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#141a1f;border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:30}nav.tabs a{flex:1;justify-content:center;padding:0 4px;font-size:16px}}
+.view[hidden]{display:none}
+.lead{padding:22px 0 14px}
+h1{font:700 clamp(30px,5.4vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px;text-wrap:balance;max-width:26ch}
+.sub{color:var(--mute);margin:0;max-width:68ch}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.grid{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}.rigpanel{position:sticky;top:70px;max-height:calc(100vh - 82px);overflow:auto}}
+.rigpanel,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.panel{padding:16px;margin:0 0 16px}
+.fig{position:relative;height:236px;background:linear-gradient(#1f262c,#171b20 72%,#121518);border-radius:14px 14px 0 0;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ticket{padding:12px 16px 14px;border-top:1px dashed #3a444d}
+.tk-h{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:6px}
+.tk-veh{font:700 20px/1.15 "Barlow Condensed",sans-serif}
+.row{display:flex;gap:8px;align-items:baseline;padding:2px 0;font-size:15px}
+.row .l{color:var(--mute)}.row .dots{flex:1;border-bottom:1px dotted #46515a;transform:translateY(-4px);min-width:12px}.row .v{white-space:nowrap;text-align:right}
+.row.tot{font-weight:600;border-top:1px solid var(--line);margin-top:5px;padding-top:6px}
+.tk-note{font-size:14px;color:var(--mute);margin-top:8px}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+details.rigedit{border-top:1px solid var(--line)}
+details.rigedit>summary{padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font:600 18px "Barlow Condensed",sans-serif;min-height:48px}
+details.rigedit>summary::after{content:"Edit";font:600 14px Barlow,sans-serif;color:var(--plac)}
+details.rigedit[open]>summary::after{content:"Done"}
+.rigsum{font:400 14px Barlow,sans-serif;color:var(--mute);flex:1;text-align:right}
+.fields{padding:2px 16px 16px;display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.4}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--plac);min-height:32px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--plac);margin:0;flex:none}
+:focus-visible{outline:2px solid var(--plac);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink);cursor:pointer}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0}
+legend{color:var(--mute);font-size:14px;padding:0 6px}
+.occ{display:grid;grid-template-columns:minmax(0,1fr) 84px auto 44px;gap:6px;align-items:center;margin-bottom:6px}
+.occ .tg{font-size:14px;min-height:44px;gap:6px}
+button,.btn{font:600 15px Barlow,sans-serif;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button.pri,.btn.pri{background:var(--plac);border-color:var(--plac);color:var(--plink)}
+button.ghost{background:transparent}
+button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+button.mini{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:999px;min-height:44px;font-weight:500;color:var(--mute);background:transparent}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.fbar .chips{flex:1 1 100%}
+.fbar select{width:auto;flex:1 1 180px}
+.fpanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 12px}
+.fgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tgs{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0}
+.count{color:var(--mute);margin:8px 0 10px;font-size:15px}
+.list{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.card.sel{border-color:var(--plac);box-shadow:0 0 0 1px var(--plac)}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.cfgline{font-size:15px}
+.vd{font:600 14px Barlow,sans-serif;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.vd.fit{background:rgba(98,199,159,.15);color:var(--ok)}.vd.tight{background:rgba(242,171,60,.15);color:var(--warn)}.vd.over{background:rgba(242,103,90,.15);color:var(--bad)}
+.cg{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:560px){.cg{grid-template-columns:minmax(0,1fr)}}
+.plac{background:var(--plac);color:var(--plink);border-radius:8px;padding:9px 12px;display:grid;gap:1px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.plac small{font-size:13px;line-height:1.25}.plac strong{font:700 32px/1.05 "Barlow Condensed",sans-serif}.plac em{font-style:normal;font-size:13px}
+.meters{display:grid;gap:8px}
+.ml{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}.ml b{color:var(--ink);font-weight:600;white-space:nowrap}
+.bar{position:relative;height:9px;background:#2a3239;border-radius:5px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .35s ease}
+.bar i.ok{background:var(--ok)}.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.bar s{position:absolute;right:0;top:-20px;font-size:12px;text-decoration:none;color:var(--bad);font-weight:600}
+ul.why{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:15px}
+ul.why li{padding-left:16px;position:relative}ul.why li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--ok)}
+ul.why li.s1::before{background:var(--warn)}ul.why li.s2::before{background:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px 14px;border-top:1px solid var(--line);padding-top:10px}
+.st{display:grid}.st span{font-size:13px;color:var(--dim)}.st b{font:600 18px/1.2 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+details.more{border-top:1px solid var(--line);padding-top:2px}
+details.more>summary{min-height:44px;display:flex;align-items:center;color:var(--plac);font-weight:600}
+details.more>summary::before{content:"+";width:18px;font-weight:700}details.more[open]>summary::before{content:"−"}
+.lz{padding:2px 0 6px;font-size:15px}
+.lrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.lrow b{flex:1 1 100%;font-weight:600}
+.lrow a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg2)}
+.tip{background:rgba(243,196,55,.09);border-left:3px solid var(--plac);padding:8px 10px;border-radius:0 6px 6px 0;font-size:14px}
+.cf{font-size:12px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.cf.v{color:var(--ok);border-color:rgba(98,199,159,.45)}.cf.m{color:#cfd97a;border-color:rgba(207,217,122,.4)}.cf.rep{color:#9ec3f2;border-color:rgba(158,195,242,.4)}.cf.r{color:var(--warn);border-color:rgba(242,171,60,.45)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.cmpt td,.cmpt thead th{min-width:150px}
+.cmpt tbody th{position:sticky;left:0;background:var(--panel);min-width:120px}
+ul.src{padding-left:18px;margin:4px 0;font-size:14px}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.vinbox{margin:10px 0;font-size:15px}
+.closest{font:600 18px "Barlow Condensed",sans-serif;color:var(--mute);margin:8px 0 2px}
+footer{margin:34px 0 10px;border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:14px}
+footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+ <div class="brand"><i></i>RigScout</div>
+ <nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#rigs" data-v="rigs">Rigs</a>
+  <a href="#lot" data-v="lot">At the lot</a>
+  <a href="#compare" data-v="compare">Compare <b id="pinN"></b></a>
+  <a href="#saved" data-v="saved">Saved <b id="savedN"></b></a>
+ </nav>
+</div></header>
+<main class="wrap">
+<section class="view" id="v-rigs">
+ <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p></div>
+ <div class="grid">
+  <aside class="rigpanel" aria-label="Your rig">
+   <div class="fig" id="fig"><svg id="rigsvg" role="img" aria-label="Side view of the selected tow vehicle and trailer"></svg></div>
+   <div class="ticket" id="ticket"></div>
+   <details class="rigedit" id="rigedit"><summary><span>Your rig</span><span class="rigsum" id="rigsum"></span></summary>
+    <div class="fields">
+     <div class="two"><label class="f">Trailer<input id="tname" maxlength="40" placeholder="Name (optional)"></label><label class="f">Loaded weight (lb)<input id="trailer" type="number" inputmode="numeric" min="0" step="100"></label></div>
+     <div class="chips" id="tpre" aria-label="Trailer weight presets"><button class="chip mini" data-w="8500">8,500 lb</button><button class="chip mini" data-w="7000">7,000</button><button class="chip mini" data-w="5000">5,000</button><button class="chip mini" data-w="3500">3,500</button><button class="chip mini" data-w="0">No trailer</button></div>
+     <div class="two"><label class="f">Hitch<select id="ttype"><option value="tt">Bumper-pull</option><option value="fw">Fifth wheel</option></select></label><label class="f">Trailer length (ft)<input id="tlen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+     <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
+     <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
+     <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
+     <div class="two"><label class="f">Cargo in the vehicle (lb)<input id="cargo" type="number" inputmode="numeric" min="0"></label><label class="f">Hitch &amp; WD bars (lb)<input id="hitch" type="number" inputmode="numeric" min="0"></label></div>
+     <div class="two"><label class="f">Accessories added (lb)<input id="acc" type="number" inputmode="numeric" min="0"></label><label class="f">Tow guideline <output id="thOut"></output><input id="thresh" type="range" min="60" max="100" step="5"></label></div>
+     <label class="f">Hitch tongue limit when not on file <output id="tgOut"></output><input id="tgPct" type="range" min="8" max="15" step="0.5"></label>
+     <label class="tg"><input type="checkbox" id="best"> Use best-case (lightest-trim) payload and curb weight</label>
+     <button id="rigReset" type="button" class="ghost mini">Reset rig to defaults</button>
+    </div>
+   </details>
+  </aside>
+  <div>
+   <div class="fbar"><div class="chips" id="bodyChips" aria-label="Vehicle types"></div>
+    <button id="fBtn" class="ghost" aria-expanded="false" aria-controls="fpanel">Filters &amp; listing search</button>
+    <label class="sr" for="sort">Sort</label><select id="sort"><option value="fit">Best fit first</option><option value="pay">Most payload left</option><option value="tow">Lowest tow use</option><option value="mpg">Best MPG</option><option value="range">Longest towing range</option><option value="leg">Most 3rd-row legroom</option><option value="cargo">Most cargo behind 3rd row</option><option value="year">Newest</option></select>
+   </div>
+   <div id="fpanel" class="fpanel" hidden>
+    <div class="fgrid">
+     <label class="f">Model years from<select id="y0"></select></label><label class="f">to<select id="y1"></select></label>
+     <label class="f">Search<input id="q" placeholder="suburban, diesel, ford…"></label>
+     <label class="f">Min tow rating (lb)<input id="ftow" type="number" inputmode="numeric" step="500" min="0"></label>
+     <label class="f">Min combined MPG<input id="fmpg" type="number" inputmode="numeric" min="0"></label>
+     <label class="f">Min 3rd-row legroom (in)<input id="fleg" type="number" inputmode="decimal" step="0.5" min="0"></label>
+     <label class="f">Min cargo behind 3rd row (cu ft)<input id="fcargo" type="number" inputmode="numeric" min="0"></label>
+    </div>
+    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label></div>
+    <h4>Listing searches</h4>
+    <div class="fgrid">
+     <label class="f">ZIP code<input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+     <label class="f">Radius (mi)<input id="rad" type="number" inputmode="numeric" min="10" step="10"></label>
+     <label class="f">Max price ($)<input id="lprice" type="number" inputmode="numeric" min="0" step="1000"></label>
+     <label class="f">Max miles<input id="lmiles" type="number" inputmode="numeric" min="0" step="10000"></label>
+     <label class="f">Craigslist site<input id="cl" placeholder="e.g. chicago" autocapitalize="off"></label>
+    </div>
+    <p class="dim">Saved on this device only. <button id="fReset" class="ghost mini" type="button">Reset filters</button></p>
+   </div>
+   <p class="count" id="count"></p>
+   <div class="list" id="list"></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="v-lot" hidden>
+ <div class="lead"><h2>At the lot</h2><p class="sub">VIN first, then the listing, then the stickers on the actual vehicle — they overrule every average in this tool.</p></div>
+ <div class="panel"><h3>Check the VIN</h3><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div id="vinOut"></div></div>
+ <div class="panel"><h3>Read the listing</h3><label class="f">Paste a listing description or the NHTSA decode text<textarea id="paste" spellcheck="false"></textarea></label>
+  <div class="acts" style="margin-top:8px"><button id="parseBtn" class="pri" type="button">Read it</button><button id="aiBtn" type="button" hidden>Read it with Claude</button></div><p id="aiNote" class="meta"></p><div id="parseOut"></div></div>
+ <div class="panel"><h3>Check the door stickers</h3>
+  <div class="fgrid"><label class="f">Vehicle<select id="lotRec"></select></label><label class="f">Setup<select id="lotCfg"></select></label></div>
+  <div class="fgrid" style="margin-top:10px">
+   <label class="f">Payload: “occupants and cargo should never exceed” (lb)<input id="stPay" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">Tow rating (lb)<input id="stTow" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">GCWR (lb)<input id="stG" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">GVWR (lb)<input id="stGv" type="number" inputmode="numeric" min="0"></label>
+   <label class="f">Hitch receiver tongue limit (lb)<input id="stTg" type="number" inputmode="numeric" min="0"></label>
+  </div>
+  <div id="stOut"></div>
+  <details class="more"><summary>Save this vehicle</summary><div class="fields" style="padding:6px 0 0">
+   <label class="f">Listing link<input id="svUrl" type="url" placeholder="https://"></label>
+   <div class="two"><label class="f">Price ($)<input id="svPrice" type="number" inputmode="numeric" min="0"></label><label class="f">Miles<input id="svMiles" type="number" inputmode="numeric" min="0"></label></div>
+   <label class="f">Notes<input id="svNotes" maxlength="300"></label>
+   <button id="svBtn" class="pri" type="button">Save to my list</button><p id="svMsg" class="meta"></p></div></details>
+ </div>
+</section>
+<section class="view" id="v-compare" hidden><div class="lead"><h2>Compare</h2><p class="sub">Up to three setups, side by side, against your rig.</p></div><div id="cmp"></div></section>
+<section class="view" id="v-saved" hidden><div class="lead"><h2>Saved vehicles</h2><p class="sub">Each one is re-checked against your current rig, using its own door-sticker numbers when you entered them.</p></div>
+ <div class="acts" style="margin-bottom:12px"><button id="csvBtn" type="button">Copy as CSV</button><span id="csvMsg" class="meta"></span></div>
+ <div id="syncBox" class="panel" hidden><label class="tg"><input type="checkbox" id="syncOn"> Sync my rig and saved list across my devices</label><p class="meta">Stored in your private space in this page’s database — nobody else, including other viewers, can read it. Off by default.</p><p class="meta" id="syncMsg"></p></div>
+ <div class="list" id="savedList"></div>
+</section>
+<footer>
+ <details><summary>How the math works</summary>
+  <p>Payload used = occupants + cargo in the vehicle + tongue weight + hitch hardware + accessories. It has to stay under the payload on the door-jamb Tire &amp; Loading placard.</p>
+  <p>Tow use = loaded trailer ÷ tow rating; “Tight” means over your guideline (80% by default), not over the rating. The hitch tongue limit is the vehicle’s published figure when on file (Armada 850 lb, for example), otherwise a percentage of the tow rating that you can set — 10% is the usual manufacturer spec.</p>
+  <p>Combined weight = curb weight + everything in the vehicle + the whole trailer, against GCWR when the factory guide lists it. Typical-trim payload and the heavy end of curb weight are used unless you switch on best-case.</p>
+  <p>Kids under 13 are kept in back rows (NHTSA guidance), so a six-seat crew cab only works when someone 13+ takes the front-middle seat.</p>
+ </details>
+ <details><summary>Where the numbers come from</summary>
+  <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
+ </details>
+ <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
+ <p>RigScout v1.1 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>.</p>
+ <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
+</footer>
+</main>
+<script>
+(()=>{'use strict';
+// RigScout · Helpers and the source list behind every number.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const x=parseFloat(String(v??'').replace(/[,\s$]/g,''));return Number.isFinite(x)?x:0};
+const n=x=>(x==null||!Number.isFinite(+x))?'—':Math.round(+x).toLocaleString('en-US');
+const sg=x=>(x<0?'−':'+')+n(Math.abs(x));
+const pct=x=>Math.round(x*100)+'%';
+const VL={fit:'Fits',tight:'Tight',over:'Over'};
+const C=(e,disp,d,p,a,t,x)=>Object.assign({e,disp,d,p,a,t},x||{});
+
+// ===== Sources (only pages actually checked while compiling) =====
+const SRC={
+ gm20:['GM 2020 Chevrolet Trailering Guide','https://FifthWheelSt.com/documents/silverado/2020-chevrolet-trailering-guide.pdf'],
+ gm21:['GM 2021 Trailering Guide (door-frame Trailering Information Label)','https://pdf4pro.com/view/2021-trailering-guide-chevrolet-76b653.html'],
+ f19e:['Ford 2019 Expedition specs','https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2019/expedition/2019-expedition.pdf'],
+ fca:['Ford Canada Expedition specs','https://ford.ca/suvs/expedition/models/expedition-limited'],
+ f23e:['Ford 2023 Expedition towing info','https://www.vdm.ford.com/content/dam/brand_ford/en_us/brand/towing/pdf/2023_Ford%20Expedition_Towing%20Info_Dec16.pdf'],
+ f24e:['Ford 2024 Expedition Towing Guide','https://www.vdm.ford.com/content/dam/brand_ford/en_us/brand/towing/pdf/2024-Ford-Expedition-Towing-Guide.pdf'],
+ ts18e:['TowingSpecs 2018 Expedition (from Ford’s 2018 guide)','https://towingspecs.com/ford/expedition/2018/'],
+ ise19e:['iSeeCars 2019 Expedition specs','https://www.iseecars.com/car/2019-ford-expedition-specs'],
+ ise19m:['iSeeCars 2019 Expedition MAX specs','https://www.iseecars.com/car/2019-ford-expedition_max-specs'],
+ cars19m:['Cars.com 2019 Expedition MAX XLT specs','https://www.cars.com/research/ford-expedition_max-2019/specs/402737'],
+ kbb19m:['KBB 2019 Expedition MAX','https://www.kbb.com/ford/expeditionmax/2019'],
+ a123:['auto123 2019 Expedition XLT 4x4 specs','https://www.auto123.com/en/specs/ford/expedition/ford-expedition-2019-xlt-4x4-403027/'],
+ cgdisc:['CarGurus: what the 2018 HD Trailer Tow Package includes','https://ca.cargurus.com/Cars/Discussion-c25890_ds905870'],
+ cc:['CarsCounsel: Expedition towing by year','https://carscounsel.com/?p=51246'],
+ tfl21:['TFLtruck: 2021 Tahoe/Suburban MPG and towing','https://tfltruck.com/2020/05/2021-chevrolet-tahoe-and-suburban-mpg-and-towing-specs-officially-revealed-news/'],
+ muni:['Municibid: Tahoe towing and payload by engine','https://municibid.com/blog/chevy-tahoe-towing-capacity'],
+ tc23t:['TrueCar 2023 Tahoe LS RWD specs','https://www.truecar.com/chevrolet/tahoe/2023/ls-rwd/specs/'],
+ cg21t:['CarGurus 2021 Tahoe review','https://cargurus.com/research/2021-Chevrolet-Tahoe-c29949'],
+ isedim:['iSeeCars Tahoe dimensions','https://www.iseecars.com/car/chevrolet-tahoe-dimensions'],
+ pr21:['Street Trucks: Duramax Tahoe/Suburban MPG and towing','https://www.pressreader.com/usa/street-trucks/20210301/281685437554913'],
+ yah21:['Autoblog: 2021 GM SUV fuel economy','https://autos.yahoo.com/2021-chevy-tahoe-gmc-yukon-131000953.html'],
+ ise21s:['iSeeCars 2021 Suburban specs','https://www.iseecars.com/car/2021-chevrolet-suburban-specs'],
+ sub21b:['Chevrolet 2021 Suburban brochure','https://cache2.pakwheels.com/system/brochures/699/original/Chevrolet-Suburban-2021-USA.pdf'],
+ l87:['NHTSA recall 25V-274 (6.2L L87 engines)','https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V274-9575.pdf'],
+ crl87:['Consumer Reports on the 6.2L recall','https://www.consumerreports.org/cars/car-recalls-defects/gm-full-sized-suvs-recalled-due-to-potential-engine-failure-a5860939820'],
+ td18:['TrueDelta 2018 Tahoe/Suburban specs','https://www.truedelta.com/Chevrolet-Tahoe/specs-61-2018&r=1'],
+ cg18t:['CarGurus 2018 Tahoe review','https://www.cargurus.com/Cars/2018-Chevrolet-Tahoe-Overview-c27067'],
+ tq23:['TorqueNews: 2023 Sequoia towing by trim','https://www.torquenews.com/6626/towing-capacity-all-2023-toyota-sequoia-trim-levels-may-surprise-you'],
+ ise23q:['iSeeCars 2023 Sequoia specs','https://www.iseecars.com/car/2023-toyota-sequoia-specs'],
+ ed23q:['Edmunds 2023 Sequoia Capstone specs','https://www.edmunds.com/toyota/sequoia/2023/st-401968118/features-specs'],
+ ise24q:['iSeeCars 2024 Sequoia specs','https://www.iseecars.com/car/2024-toyota-sequoia-specs'],
+ cmq23:['CarMax 2023 Sequoia','https://www.carmax.com/research/toyota/sequoia/2023'],
+ crv35:['Consumer Reports: V35A engine-debris recall scope','https://www.consumerreports.org/cars/car-recalls-defects/more-toyota-and-lexus-vehicles-recalled-for-debris-in-engine-a4212322183/'],
+ ise22q:['iSeeCars 2022 Sequoia specs','https://www.iseecars.com/car/2022-toyota-sequoia-specs'],
+ abtl:['Autobytel: third-row legroom roundup','https://autobytel.com/10-spacious-suvs-with-the-most-legroom-in-the-third-row'],
+ ed18a:['Edmunds 2018 Armada specs','https://www.edmunds.com/nissan/armada/2018/suv/features-specs'],
+ ed18asv:['Edmunds 2018 Armada SV specs','https://www.edmunds.com/nissan/armada/2018/st-401733922/features-specs'],
+ cars18a:['Cars.com 2018 Armada Platinum specs','https://www.cars.com/research/nissan-armada-2018/specs/390880/'],
+ nn18a:['Nissan 2018 Armada press kit','https://usa.nissannews.com:443/en-US/releases/release-03d9814b39cd4aa58b76be9224a76416-us-2018-nissan-armada-press-kit'],
+ ed22w:['Edmunds 2022 Wagoneer specs','https://edmunds.com/jeep/wagoneer/2022/features-specs'],
+ ed22w2:['Edmunds 2022 Wagoneer Series II specs','https://www.edmunds.com/jeep/wagoneer/2022/st-401898469/features-specs'],
+ ise22w:['iSeeCars 2022 Wagoneer specs','https://www.iseecars.com/car/2022-jeep-wagoneer-specs'],
+ edtc:['Edmunds Tahoe cargo test (Wagoneer 27.4 cu ft)','https://www.edmunds.com/car-news/chevrolet-tahoe-cargo-test.html'],
+ ed22gw:['Edmunds 2022 Grand Wagoneer specs','https://www.edmunds.com/jeep/grand-wagoneer/2022/features-specs'],
+ ise22gw:['iSeeCars 2022 Grand Wagoneer specs','https://www.iseecars.com/car/2022-jeep-grand_wagoneer-specs'],
+ cars22gw:['Cars.com 2022 Grand Wagoneer specs','https://www.cars.com/research/jeep-grand_wagoneer-2022/specs'],
+ ab13:['Autoblog 2013 Suburban 2500 review','https://www.autoblog.com/buy/2013-Chevrolet-Suburban+2500/review/'],
+ cv25:['Carvana Suburban 2500 guide','https://www.carvana.com/buy/chevrolet-suburban-2500/'],
+ tyf:['TahoeYukonForum: Suburban 2500 GCWR and ratings','https://tahoeyukonforum.com/threads/suburban-2500.120502/page-6'],
+ gs25:['Good Sam forum: Suburban 2500 sticker payloads','https://community.goodsam.com/t5/travel-trailer-group/which-year-suburban-2500/m-p/739559'],
+ gs04:['Good Sam forum: 2004 Suburban 2500 ratings','https://community.goodsam.com/discussions/traveltrailerforum-board/bunkhouse-comparisons-and-picking-a-new-used-one/691745/replies/691751'],
+ ft00x:['Ford-Trucks: 2000 Excursion specs','https://www.ford-trucks.com/specs/2000_excursion_1.html'],
+ ft04x:['Ford-Trucks: 2004 Excursion specs','https://www.ford-trucks.com/specs/2004/2004_excursion_1.html'],
+ ed05xd:['Edmunds 2005 Excursion diesel specs','https://www.edmunds.com/ford/excursion/2005/diesel/features-specs'],
+ ed05xl:['Edmunds 2005 Excursion XLT specs','https://edmunds.com/ford/excursion/2005/st-100469185/features-specs'],
+ kbb20ex:['KBB 2020 Express 3500 Passenger','https://www.kbb.com/chevrolet/express-3500-passenger/2020/specs'],
+ chvex:['Chevrolet Express specs (6.6L)','https://www.chevrolet.com/commercial/previous-year/express/vans'],
+ jdp25:['J.D. Power 2021 Express 2500 passenger specs','https://www.jdpower.com/cars/2021/chevrolet/g2500-van/express-van-ls-135/specs'],
+ cm21ex:['CarMax 2021 Express 3500','https://www.carmax.com/research/chevrolet/express-3500/2021'],
+ cmnv:['CarMax 2020 NV3500','https://www.carmax.com/research/nissan/nv-3500/2020'],
+ isenv:['iSeeCars 2018 NV specs','https://www.iseecars.com/car/2018-nissan-nv-specs'],
+ kbbnv:['KBB 2015 NV3500 HD Passenger','https://www.kbb.com/nissan/nv3500-hd-passenger/2015'],
+ tcnv:['TrueCar 2019 NV Passenger SL V8 specs','https://www.truecar.com/nissan/nv-passenger/2019/nv3500-hd-sl-v8/specs/'],
+ f20g:['Ford 2020 RV & Trailer Towing Guide','https://blueovaltrucks.com/tech/pdf_documents/2020_ford_towing_guide.pdf'],
+ ise19f:['iSeeCars 2019 F-150 specs','https://www.iseecars.com/car/2019-ford-f__150-specs'],
+ fthdpp:['Ford-Trucks forum: Heavy-Duty Payload Package contents','https://www.ford-trucks.com/forums/1491215-payload.html'],
+ f20ts:['Ford 2020 F-150 technical specs','https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2020/specs/2020-F-150-Technical-Specs.pdf'],
+ f19tg:['Ford 2019 F-150 towing guide pages','https://pictures.dealer.com/raypricestroudfordfd/f83ca8830a0e09a772ab9b7977f94983.pdf'],
+ fa21:['Ford Authority: 2021 F-150 Heavy Duty Payload Package','https://fordauthority.com/2021/06/heres-what-the-heavy-duty-payload-package-does-for-the-2021-ford-f-150/amp'],
+ f24g:['Ford 2024 RV & Trailer Towing Guide','https://www.vdm.ford.com/content/dam/brand_ford/en_us/brand/towing/pdf/2024-Ford-RV-and-Trailer-Towing-Guide.pdf'],
+ ram20:['Ram 1500 2020 towing & payload chart','https://pictures.dealer.com/wabashvalleychryslercllc/d5d60c790a0e0ca23c8a6271b48be568.pdf'],
+ ram20c:['Ram 1500 2020 catalog','https://digimag.rrd.com/Chrysler/DNL/2020-Ram-1500-DT-Catalog.pdf?source=web'],
+ ram20s:['Ram 1500 2020 specifications (axle ratios)','https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2020_RAM_1500_SP3v2dc2cfikkot40mu299hvrpu6.pdf'],
+ kbbram:['KBB 2020 Ram 1500 Crew Cab','https://kbb.com/ram/1500-crew-cab/2020/'],
+ tcram:['TrueCar 2020 Ram 1500 Tradesman crew specs','https://www.truecar.com/ram/1500/2020/tradesman-crew-cab-5-7-box-4wd/specs/'],
+ carsram:['Cars.com 2020 Ram 1500 trims','https://www.cars.com/research/ram-1500-2020/'],
+ cs23:['Cars.com: 2023 Silverado 1500 towing','https://cars.com/articles/breaking-down-the-2023-chevrolet-silverado-1500s-towing-capacities-466262/'],
+ cs21:['Cars.com: 2021 Silverado 1500 towing','https://www.cars.com/articles/breaking-down-the-2021-chevrolet-silverado-1500s-towing-capacities-435988'],
+ cg21s:['CarGurus: 2021 Silverado 1500 towing','https://www.cargurus.com/Cars/articles/towing-capacity-chevrolet-silverado-1500-2021'],
+ ise24s:['iSeeCars 2024 Silverado 1500 specs','https://www.iseecars.com/car/2024-chevrolet-silverado_1500-specs'],
+ ew21:['Equipment World: 2021 Silverado 1500 specs','https://www.equipmentworld.com/trucks/pickups/article/14972603/chevy-silverado-1500-gets-better-towing-6-way-tailgate-for-2021'],
+ ft62:['Ford-Trucks: F-250 6.2L towing and payload','https://www.ford-trucks.com/how-tos/ford-super-duty/ford-f-250-fords-high-powered-6-2l-v-8-specs-and-information-561228'],
+ ed19sd:['Edmunds 2019 F-250 Crew Cab XL specs','https://edmunds.com/ford/f-250-super-duty/2019/crew-cab/st-401754735/features-specs'],
+ sd20b:['Ford 2020 Super Duty brochure','https://s3.amazonaws.com/cdn.autoipacket.com/brochures/ford/2020/ford_2020_super-duty.pdf'],
+ sd21t:['Ford 2021 Super Duty tech specs','https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/super-duty/21-Super-Duty-Pickup-Tech-Specs.pdf']
+};
+// RigScout · Vehicle database: one record per generation, one config per engine/drive/package.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Vehicle database =====
+// pay:{t:typical trim, m:max published}. conf: v verified, m partly, rep owner-reported, r unverified.
+const EB='3.5L EcoBoost V6';
+const DB=[
+{id:'exp18',mk:'Ford',md:'Expedition',y:[2018,2021],gen:'4th gen, standard wheelbase',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.1,cargo:[20.9,63.6,104.6],wb:122.5,len:210,curb:[5368,5900],gvwr:7450,tank:23.3,f:'gas',pay:{t:1650,m:1800},
+ cfg:[C(EB,3.5,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9300,{g:15300,mpg:[17,24,20]}),C(EB,3.5,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',9200,{mpg:[17,22,19]}),C(EB,3.5,'4x2','Standard hitch','3.31',6600,{g:12000,mpg:[17,24,20]}),C(EB,3.5,'4x4','Standard hitch','3.31',6500,{g:12100,mpg:[17,22,19]})],
+ conf:{tow:'v',pay:'v',dims:'r'},kw:'Heavy-Duty Trailer Tow',ax:'ford',tw:[['Lincoln','Navigator','lower ratings — check its sticker']],mm:['expedition'],mx:['expeditionmax','expeditionel'],
+ note:'The 9,200–9,300 lb ratings need the Heavy-Duty Trailer Tow Package: 3.73 electronic limited-slip axle, heavy-duty radiator, integrated brake controller and Pro Trailer Backup Assist. Ford also calls for a weight-distributing hitch above 6,000 lb and caps trailer frontal area at 60 sq ft with the package (55 without).',
+ iss:[['10R80 ten-speed shift complaints and 3.5L EcoBoost cam-phaser rattle are widely reported for this era.','r']],src:['f19e','fca','ts18e','ise19e','a123','cgdisc','f24e']},
+{id:'expmax18',mk:'Ford',md:'Expedition MAX',y:[2018,2021],gen:'4th gen, long wheelbase',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.1,cargo:[36,79.6,121.5],wb:131.6,len:221.9,curb:[5534,6000],gvwr:7550,tank:27.8,f:'gas',pay:{t:1600,m:1770},
+ cfg:[C(EB,3.5,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9000,{mpg:[16,22,19]}),C(EB,3.5,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',9000,{mpg:[16,21,18]}),C(EB,3.5,'4x2','Standard hitch','3.31',6300,{g:12500,mpg:[16,22,19]}),C(EB,3.5,'4x4','Standard hitch','3.31',6300,{mpg:[16,21,18]})],
+ conf:{tow:'v',pay:'v',dims:'m'},kw:'Heavy-Duty Trailer Tow',ax:'ford',tw:[['Lincoln','Navigator L','lower ratings — check its sticker']],mm:['expeditionmax','expeditionel'],
+ note:'Nine inches more wheelbase than the standard Expedition and 36 cu ft behind the third row, but 300 lb less tow rating with the package. Ford’s 2019 spec sheet lists 6,600 lb without the package; dealer data shows 6,300 — the lower figure is used.',
+ iss:[['Same 10R80 and EcoBoost cam-phaser reports as the standard Expedition.','r']],src:['ise19m','cars19m','kbb19m','fca','f19e']},
+{id:'exp22',mk:'Ford',md:'Expedition',y:[2022,2024],gen:'4th gen refresh, standard wheelbase',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.1,cargo:[20.9,63.6,104.6],wb:122.5,len:210,curb:[5400,5950],gvwr:7450,tank:23.3,f:'gas',pay:{t:1600,m:1760},
+ cfg:[C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9300,{g:15300,mpg:[17,23,19]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',9200,{g:15500,mpg:[16,22,18]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x2','Standard hitch','3.31',6000,{g:12000,mpg:[17,23,19]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x4','Standard hitch','3.31',6000,{g:12300,mpg:[16,22,18]})],
+ conf:{tow:'v',pay:'r',dims:'r'},kw:'Heavy-Duty Trailer Tow',ax:'ford',tw:[['Lincoln','Navigator','lower ratings — check its sticker']],mm:['expedition'],mx:['expeditionmax','expeditionel'],
+ note:'Ford’s 2023 sheet: 6,000 lb (600 lb tongue) standard, 9,300 lb (930 lb tongue) with the Heavy-Duty Trailer Tow Package. The 4x4 GCWR of 15,500 is read from Ford’s 2024 table where the column layout is ambiguous.',
+ iss:[['10R80 shift complaints carry over; check the VIN for open recalls.','r']],src:['f23e','f24e','cc']},
+{id:'expmax22',mk:'Ford',md:'Expedition MAX',y:[2022,2024],gen:'4th gen refresh, long wheelbase',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.1,cargo:[36,79.6,121.5],wb:131.6,len:221.9,curb:[5600,6100],gvwr:7550,tank:27.8,f:'gas',pay:{t:1550,m:1700},
+ cfg:[C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9000,{mpg:[16,22,18]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',9000,{mpg:[16,21,18]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x2','Standard hitch','3.31',6300,{mpg:[16,22,18]}),C('3.5L EcoBoost V6 (380–440 hp)',3.5,'4x4','Standard hitch','3.31',6300,{mpg:[16,21,18]})],
+ conf:{tow:'v',pay:'r',dims:'r'},kw:'Heavy-Duty Trailer Tow',ax:'ford',tw:[['Lincoln','Navigator L','lower ratings — check its sticker']],mm:['expeditionmax','expeditionel'],
+ note:'Ford’s 2023 sheet: 6,300 lb standard, 9,000 lb (900 lb tongue) with the Heavy-Duty Trailer Tow Package.',iss:[],src:['f23e','f24e']},
+{id:'exp07',mk:'Ford',md:'Expedition',y:[2007,2017],gen:'3rd gen (U324), incl. EL',body:'suv',seats:[7,8],cap:1,rows:3,leg3:null,cargo:[18.6,55,108.3],wb:119,len:206.5,curb:[5600,6000],gvwr:null,tank:28,f:'gas',pay:{t:1500,m:1700},
+ cfg:[C('5.4L V8 (2007–14)',5.4,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9100,{mpg:[14,20,16]}),C('5.4L V8 (2007–14)',5.4,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',8900,{mpg:[13,18,15]}),C('5.4L V8 (2007–14)',5.4,'4x2/4x4','Standard hitch','3.31',6000,{mpg:[13,18,15]}),C('3.5L EcoBoost V6 (2015–17)',3.5,'4x2','Heavy-Duty Trailer Tow Pkg','3.73',9200,{mpg:[16,22,18]}),C('3.5L EcoBoost V6 (2015–17)',3.5,'4x4','Heavy-Duty Trailer Tow Pkg','3.73',9000,{mpg:[15,20,17]})],
+ conf:{tow:'r',pay:'r',dims:'r'},kw:'Heavy-Duty Trailer Tow',ax:'ford',lm:[['Ford','Expedition'],['Ford','Expedition EL']],mm:['expedition'],mx:[],
+ note:'A roughly 6,000-lb rating on this generation means it left the factory without the Heavy-Duty Trailer Tow Package (3.73 axle); the package is what reaches 8,900–9,200 lb. The EL adds 12 in of wheelbase with lower ratings.',
+ iss:[['5.4L 3-valve: cam-phaser/timing wear and spark plugs that break on removal are well known; early 3.5L EcoBoost timing-chain stretch.','r']],src:[]},
+{id:'tahoe21',mk:'Chevrolet',md:'Tahoe',y:[2021,2024],gen:'5th gen (T1)',body:'suv',seats:[7,8],cap:1,rows:3,leg3:34.9,cargo:[25.5,72.6,122.9],wb:120.9,len:210.7,curb:[5350,5900],gvwr:null,tank:24,f:'gas',pay:{t:1600,m:1834},
+ cfg:[C('5.3L V8',5.3,'4x2','Max Trailering Pkg',null,8400,{g:14000,pay:{t:1650,m:1834},mpg:[16,20,18]}),C('5.3L V8',5.3,'4x4','Max Trailering Pkg',null,8200,{pay:{t:1550,m:1750},mpg:[16,20,18]}),C('6.2L V8',6.2,'4x2','Max Trailering Pkg',null,8300,{pay:{t:1550,m:1671},mpg:[15,20,17]}),C('6.2L V8',6.2,'4x4','Max Trailering Pkg',null,8100,{pay:{t:1450,m:1600},mpg:[14,19,16]}),C('3.0L Duramax diesel I6',3.0,'4x2','Max Trailering Pkg',null,8200,{f:'diesel',pay:{t:1600,m:1717},mpg:[21,28,24]}),C('3.0L Duramax diesel I6',3.0,'4x4','Max Trailering Pkg',null,8000,{f:'diesel',pay:{t:1500,m:1650},mpg:[20,26,22]})],
+ conf:{tow:'v',pay:'m',dims:'m'},kw:'Max Trailering Package',ax:'gm',tw:[['GMC','Yukon']],mm:['tahoe','yukon'],mx:['yukonxl'],
+ note:'Ratings need the Max Trailering Package (RPO NHT); without it, dealer data shows about 7,400–7,700 lb. GM prints a Trailering Information Label on the door frame with that exact vehicle’s numbers. The 2WD Duramax is the efficiency pick here at an EPA 24 mpg combined.',
+ iss:[['6.2L (L87) engines built Mar 2021–May 2024 are under NHTSA recall 25V-274 for crankshaft and connecting-rod defects (inspection, thicker oil, or a new engine) — confirm the remedy was done.','v'],['5.3L/6.2L lifter failures are widely reported; 3.0L Duramax oil-pump belt is a long-term service item.','r']],src:['tfl21','muni','tc23t','cg21t','isedim','pr21','l87','crl87','gm21']},
+{id:'sub21',mk:'Chevrolet',md:'Suburban',y:[2021,2024],gen:'12th gen (T1)',body:'suv',seats:[7,9],cap:1,rows:3,leg3:36.7,cargo:[41.5,93.8,144.7],wb:134.1,len:225.7,curb:[5600,6100],gvwr:null,tank:28,f:'gas',pay:{t:1600,m:1750},
+ cfg:[C('5.3L V8',5.3,'4x2','Max Trailering Pkg',null,8300,{pay:{t:1650,m:1750},mpg:[15,20,17]}),C('5.3L V8',5.3,'4x4','Max Trailering Pkg',null,8200,{pay:{t:1500,m:1612},mpg:[15,19,17]}),C('6.2L V8',6.2,'4x2','Max Trailering Pkg',null,8100,{pay:{t:1500,m:1600},mpg:[15,20,17]}),C('6.2L V8',6.2,'4x4','Max Trailering Pkg',null,7900,{pay:{t:1400,m:1550},mpg:[14,19,16]}),C('3.0L Duramax diesel I6',3.0,'4x2','Max Trailering Pkg',null,8100,{f:'diesel',pay:{t:1550,m:1650},mpg:[21,27,23]}),C('3.0L Duramax diesel I6',3.0,'4x4','Max Trailering Pkg',null,7800,{f:'diesel',pay:{t:1450,m:1600},mpg:[20,26,22]})],
+ conf:{tow:'m',pay:'m',dims:'m'},kw:'Max Trailering Package',ax:'gm',tw:[['GMC','Yukon XL']],mm:['suburban','yukonxl'],mx:['suburban2500','yukonxl2500'],
+ note:'The 5.3L ratings are sourced; the 6.2L and Duramax figures are compiled estimates — the door-frame Trailering Information Label settles it. Biggest cargo hold here: 41.5 cu ft behind the third row.',
+ iss:[['6.2L (L87) recall 25V-274 applies (2021–2024 builds) — confirm the remedy.','v'],['Lifter failures on the V8s are widely reported.','r']],src:['ise21s','yah21','pr21','sub21b','l87','gm21']},
+{id:'tahoe15',mk:'Chevrolet',md:'Tahoe',y:[2015,2020],gen:'4th gen (K2)',body:'suv',seats:[7,9],cap:1,rows:3,leg3:24.8,cargo:[15.3,51.6,94.7],wb:116,len:204,curb:[5350,5700],gvwr:null,tank:26,f:'gas',pay:{t:1550,m:1750},
+ cfg:[C('5.3L V8',5.3,'4x2','Max Trailering Pkg','3.42',8600,{g:14000,mpg:[16,23,18]}),C('5.3L V8',5.3,'4x4','Max Trailering Pkg','3.42',8400,{g:14000,mpg:[16,22,18]}),C('5.3L V8',5.3,'4x2','Standard','3.08',6600,{g:12000,mpg:[16,23,18]}),C('5.3L V8',5.3,'4x4','Standard','3.08',6400,{g:12000,mpg:[16,22,18]}),C('6.2L V8',6.2,'4x2','Trailering Pkg','3.23',8400,{g:14000,mpg:[14,22,17]}),C('6.2L V8',6.2,'4x4','Trailering Pkg','3.23',8100,{g:14000,mpg:[14,21,16]})],
+ conf:{tow:'v',pay:'r',dims:'v'},kw:'Max Trailering Package',ax:'gm',tw:[['GMC','Yukon']],mm:['tahoe','yukon'],mx:['yukonxl'],
+ note:'Tow figures are GM’s 2020 guide; earlier years are similar. Third-row legroom is just 24.8 in and there are 15.3 cu ft behind it — reviewers call that row kid-sized.',
+ iss:[['Active Fuel Management lifter failures (5.3L/6.2L) are widely reported; some 2015–17 6.2L eight-speeds shudder.','r']],src:['gm20','td18','cg18t']},
+{id:'sub15',mk:'Chevrolet',md:'Suburban',y:[2015,2020],gen:'11th gen (K2)',body:'suv',seats:[7,9],cap:1,rows:3,leg3:34.5,cargo:[39.3,76.7,121.1],wb:130,len:224.4,curb:[5600,5950],gvwr:null,tank:31,f:'gas',pay:{t:1600,m:1850},
+ cfg:[C('5.3L V8',5.3,'4x2','Max Trailering Pkg','3.42',8300,{g:14000,mpg:[16,23,18]}),C('5.3L V8',5.3,'4x4','Max Trailering Pkg','3.42',8000,{g:14000,mpg:[15,22,17]}),C('5.3L V8',5.3,'4x2','Standard','3.08',6300,{g:12000,mpg:[16,23,18]}),C('5.3L V8',5.3,'4x4','Standard','3.08',6000,{g:12000,mpg:[15,22,17]}),C('6.2L V8',6.2,'4x2','Trailering Pkg','3.23',8100,{g:14000,mpg:[14,22,17]}),C('6.2L V8',6.2,'4x4','Trailering Pkg','3.23',7900,{g:14000,mpg:[14,21,16]})],
+ conf:{tow:'v',pay:'r',dims:'v'},kw:'Max Trailering Package',ax:'gm',tw:[['GMC','Yukon XL']],mm:['suburban','yukonxl'],mx:['suburban2500','yukonxl2500'],
+ note:'GM 2020 guide figures. The 3.42 axle from the Max Trailering Package is what lifts the 5.3L from about 6,000 lb to 8,000+.',
+ iss:[['AFM lifter failures widely reported.','r']],src:['gm20','td18']},
+{id:'seq23',mk:'Toyota',md:'Sequoia',y:[2023,2025],gen:'3rd gen, hybrid only',body:'suv',seats:[7,8],cap:1,rows:3,leg3:33.4,cargo:[22.3,49,86.9],wb:122,len:208.1,curb:[5620,6100],gvwr:7375,tank:22.5,f:'hybrid',pay:{t:1450,m:1565},
+ cfg:[C('3.4L twin-turbo V6 hybrid',3.4,'4x2','SR5 (hitch standard)',null,9520,{mpg:[21,24,22]}),C('3.4L twin-turbo V6 hybrid',3.4,'4x2','Limited / Platinum / Capstone',null,9280,{mpg:[21,24,22]}),C('3.4L twin-turbo V6 hybrid',3.4,'4x4','SR5',null,9120,{mpg:[19,22,20]}),C('3.4L twin-turbo V6 hybrid',3.4,'4x4','Limited / Platinum / TRD Pro / Capstone',null,8980,{mpg:[19,22,20]})],
+ conf:{tow:'v',pay:'v',dims:'m'},ax:'toyota',mm:['sequoia'],mx:[],
+ note:'The third row slides instead of folding into the floor: 22.3 cu ft behind it slid forward, about 11.5 slid back. The ~22.5-gal tank makes for short towing legs.',
+ iss:[['Not on the V35A engine-debris recall list (that covers Tundra, Lexus LX and GX).','v']],src:['tq23','ise23q','ed23q','ise24q','cmq23','crv35']},
+{id:'seq08',mk:'Toyota',md:'Sequoia',y:[2008,2022],gen:'2nd gen',body:'suv',seats:[7,8],cap:1,rows:3,leg3:35.3,cargo:[18.9,66.6,120.1],wb:122,len:205.1,curb:[5600,6000],gvwr:null,tank:26.4,f:'gas',pay:{t:1350,m:1405},
+ cfg:[C('5.7L V8',5.7,'4x2','Tow pkg standard',null,7400,{mpg:[13,17,15]}),C('5.7L V8',5.7,'4x4','Tow pkg standard',null,7100,{mpg:[13,17,15]})],
+ conf:{tow:'v',pay:'v',dims:'m'},ax:'toyota',mm:['sequoia'],mx:[],
+ note:'Fifteen-year run with a famously durable 5.7L; low payload (1,335–1,405 lb) is the catch for a big family.',
+ iss:[['Secondary air-injection pump faults show up on some 5.7L trucks; otherwise a durable powertrain.','r']],src:['ise22q','abtl']},
+{id:'armada17',mk:'Nissan',md:'Armada',y:[2017,2024],gen:'2nd gen (Y62)',body:'suv',seats:[7,8],cap:1,rows:3,leg3:28.6,cargo:[16.5,49.9,95.4],wb:121.1,len:208.9,curb:[5576,5963],gvwr:7500,tank:26,f:'gas',pay:{t:1550,m:1678},
+ cfg:[C('5.6L V8',5.6,'4x2','Hitch standard',null,8500,{g:14450,tg:850,mpg:[14,19,16]}),C('5.6L V8',5.6,'4x4','Hitch standard',null,8500,{g:14700,tg:850,mpg:[13,18,15]})],
+ conf:{tow:'v',pay:'v',dims:'m'},ax:'nissan',tw:[['INFINITI','QX80','same platform']],mm:['armada','qx80'],mx:[],
+ note:'Every trim and drivetrain is rated 8,500 lb — no package hunting. The weight-distributing hitch tongue limit is 850 lb, which caps a 13% tongue at about 6,500 lb of trailer.',
+ iss:[],src:['ed18a','ed18asv','cars18a','nn18a']},
+{id:'wag22',mk:'Jeep',md:'Wagoneer',y:[2022,2024],gen:'1st gen (WS)',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.6,cargo:[27.4,70.8,116.7],wb:123,len:214.7,curb:[5960,6190],gvwr:7650,tank:26.5,f:'gas',pay:{t:1500,m:1580},
+ cfg:[C('5.7L V8 eTorque or 3.0L Hurricane I6',[5.7,3.0],'4x2','Max tow package',null,10000,{mpg:[16,22,18]}),C('5.7L V8 eTorque or 3.0L Hurricane I6',[5.7,3.0],'4x4','Max tow package',null,9850,{c:'r',mpg:[15,20,17]}),C('5.7L V8 eTorque or 3.0L Hurricane I6',[5.7,3.0],'4x4','Standard',null,7400,{mpg:[15,20,17]})],
+ conf:{tow:'m',pay:'v',dims:'m'},kw:'Advanced Towing',ax:'stellantis',mm:['wagoneer'],mx:['grandwagoneer'],
+ note:'Highest tow rating among the half-ton SUVs here, but heavy (6,000+ lb) so payload is only ~1,550 lb. Steep early depreciation helps a used buyer.',
+ iss:[['Early builds had electronics and infotainment glitches and several recalls.','r']],src:['ed22w','ed22w2','ise22w','edtc']},
+{id:'gw22',mk:'Jeep',md:'Grand Wagoneer',y:[2022,2024],gen:'1st gen (WS)',body:'suv',seats:[7,8],cap:1,rows:3,leg3:36.6,cargo:[27.4,null,94.2],wb:123,len:214.7,curb:[6340,6420],gvwr:7700,tank:27,f:'gas',pay:{t:1400,m:1450},
+ cfg:[C('6.4L V8 or 3.0L Hurricane HO I6',[6.4,3.0],'4x4','Max tow package',null,9850,{g:15000,mpg:[13,18,15]}),C('6.4L V8 or 3.0L Hurricane HO I6',[6.4,3.0],'4x4','Standard',null,8260,{g:15000,mpg:[13,18,15]})],
+ conf:{tow:'v',pay:'v',dims:'v'},kw:'Advanced Towing',ax:'stellantis',mm:['grandwagoneer'],mx:[],
+ note:'The heaviest SUV in this list (6,340–6,420 lb curb), which is why payload is under 1,500 lb despite the 9,850-lb rating.',iss:[],src:['ed22gw','ise22gw','cars22gw']},
+{id:'durango14',mk:'Dodge',md:'Durango',y:[2014,2025],gen:'3rd gen (WD), unibody',body:'suv',seats:[6,7],cap:1,rows:3,leg3:31.5,cargo:[17.2,43.3,85.1],wb:119.8,len:200.8,curb:[4750,5500],gvwr:null,tank:24.6,f:'gas',pay:{t:1300,m:1500},
+ cfg:[C('3.6L V6',3.6,'RWD/AWD','Trailer Tow Group',null,6200,{mpg:[19,26,21]}),C('5.7L V8',5.7,'RWD/AWD','Trailer Tow Group',null,7400,{mpg:[14,22,17]}),C('5.7L V8 (R/T)',5.7,'RWD/AWD','Tow N Go',null,8700,{mpg:[14,22,17]}),C('6.4L V8 (SRT 392)',6.4,'AWD','Standard',null,8700,{mpg:[13,19,15]})],
+ conf:{tow:'r',pay:'r',dims:'r'},kw:'Tow N Go',ax:'stellantis',mm:['durango'],mx:[],
+ note:'Unibody, closely related to the Grand Cherokee. The R/T Tow N Go and SRT reach 8,700 lb, but payload stays near 1,300–1,500 lb.',
+ iss:[['HEMI lifter and cam wear (“Hemi tick”) is a known complaint.','r']],src:[]},
+{id:'sub2500_07',mk:'Chevrolet',md:'Suburban 2500',y:[2007,2013],gen:'GMT900 three-quarter-ton',body:'hdsuv',seats:[8,9],cap:1,rows:3,leg3:null,cargo:[45.8,90.1,137.4],wb:130,len:222.4,curb:[6150,6550],gvwr:8600,tank:39,f:'gas',pay:{t:2100,m:2450},
+ cfg:[C('6.0L V8 (352 hp)',6.0,'4x2','Trailering equipment','3.73/4.10',9600,{g:16000}),C('6.0L V8 (352 hp)',6.0,'4x4','Trailering equipment','3.73/4.10',9400,{g:16000})],
+ conf:{tow:'v',pay:'rep',dims:'m'},ax:'gm',tw:[['GMC','Yukon XL 2500']],mm:['suburban2500','yukonxl2500'],mx:[],
+ note:'A 3/4-ton chassis with an 8,600-lb GVWR: owners report door-sticker payloads of about 2,050–2,450 lb, roughly 500 lb more than the half-ton. GCWR 16,000 lb is owner-reported for the 3.73 axle. 2007–08 used a 4-speed, 2009+ a 6-speed. Production ended after 2013. Not on file for MPG.',
+ iss:[['Age-related: rocker and wheel-well rust, cracked dashboards.','r']],src:['ab13','cv25','tyf','gs25']},
+{id:'sub2500_00',mk:'Chevrolet',md:'Suburban 2500',y:[2000,2006],gen:'GMT800 three-quarter-ton',body:'hdsuv',seats:[8,9],cap:0,rows:3,leg3:null,cargo:null,wb:130,len:219.3,curb:[5650,6100],gvwr:8600,tank:null,f:'gas',pay:{t:2600,m:2950},
+ cfg:[C('8.1L V8 (Vortec 8100)',8.1,'4x2/4x4','Trailering equipment','4.10',12000),C('6.0L V8',6.0,'4x2/4x4','Trailering equipment','3.73',7600)],
+ conf:{tow:'rep',pay:'rep',dims:'r'},ax:'gm',tw:[['GMC','Yukon XL 2500']],mm:['suburban2500','yukonxl2500'],mx:[],
+ note:'Owner-reported ratings swing widely by engine and axle: about 7,600 lb for a 6.0L/3.73, up to 12,000 lb for the 8.1L/4.10. Owners cite ~2,950 lb payload on an 8,600-lb GVWR. These are 20+ years old — frame and brake-line rust decide more than specs.',
+ iss:[['Age: rust, brake lines, 4-speed transmission wear.','r']],src:['tyf','gs04']},
+{id:'excursion',mk:'Ford',md:'Excursion',y:[2000,2005],gen:'Super Duty-based SUV',body:'hdsuv',seats:[8,9],cap:1,rows:3,leg3:null,cargo:[48,100.7,146.4],wb:137.1,len:226.7,curb:[6650,7770],gvwr:null,tank:44,f:'gas',pay:{t:1700,m:1950},
+ cfg:[C('6.8L V10',6.8,'4x2','Trailer tow',null,11000,{pay:{t:1800,m:1866}}),C('6.8L V10',6.8,'4x4','Trailer tow',null,11000,{pay:{t:1650,m:1710}}),C('6.0L Power Stroke diesel (2003.5–05)',6.0,'4x2','Trailer tow',null,11000,{f:'diesel',pay:{t:1500,m:1559}}),C('6.0L Power Stroke diesel (2003.5–05)',6.0,'4x4','Trailer tow',null,11000,{f:'diesel',pay:{t:1400,m:1430}}),C('7.3L Power Stroke diesel (2000–03)',7.3,'4x2','Trailer tow',null,10000,{f:'diesel',pay:{t:1600,m:1663}}),C('7.3L Power Stroke diesel (2000–03)',7.3,'4x4','Trailer tow',null,10000,{f:'diesel',c:'r',pay:{t:1450,m:1512}}),C('5.4L V8',5.4,'4x2','Trailer tow',null,7600,{pay:{t:1900,m:1950}})],
+ conf:{tow:'v',pay:'v',dims:'v'},ax:'ford',mm:['excursion'],mx:[],
+ note:'Huge tow ratings and a 44-gal tank, but curb weights of 6,650–7,770 lb leave only 1,430–1,950 lb of payload — less than you’d guess once a heavy tongue goes on. Not on file for MPG.',
+ iss:[['6.0L Power Stroke head-gasket, EGR-cooler and oil-cooler failures are notorious; the 7.3L is the durable diesel. All are 20+ years old.','r']],src:['ft00x','ft04x','ed05xd','ed05xl']},
+{id:'express15',mk:'Chevrolet',md:'Express 2500/3500 Passenger',y:[2015,2020],gen:'GMT610, 6.0L era',body:'van',seats:[12,15],cap:0,rows:4,leg3:null,cargo:null,wb:135,len:224.1,curb:[5800,6500],gvwr:9600,tank:31,f:'gas',pay:{t:3000,m:3500},
+ cfg:[C('6.0L V8',6.0,'RWD','3500, 135-in (12 seats)','3.42',9600,{g:16000,pay:{t:3100,m:3500},mpg:[11,16,12]}),C('6.0L V8',6.0,'RWD','2500, 135-in (12 seats)','3.42',9600,{g:16000,pay:{t:2500,m:2770},mpg:[11,16,12]}),C('6.0L V8',6.0,'RWD','3500 extended, 155-in (15 seats)','3.42',9200,{g:16000,pay:{t:2900,m:3300},mpg:[11,16,12]}),C('4.3L V6 (2018+)',4.3,'RWD','2500/3500','3.42',6700,{g:13000,pay:{t:2900,m:3400}}),C('2.8L Duramax diesel (2017+)',2.8,'RWD','2500','3.42',6300,{g:13000,f:'diesel',pay:{t:2600,m:2900}})],
+ conf:{tow:'v',pay:'r',dims:'r'},ax:'gm',lm:[['Chevrolet','Express 3500','','Chevrolet Express 3500 passenger van'],['Chevrolet','Express 2500','','Chevrolet Express 2500 passenger van']],tw:[['GMC','Savana 3500'],['GMC','Savana 2500']],mm:['express','savana'],mx:['expressway'],
+ note:'Twelve seats in four rows (15 in the extended van), all behind the front buckets, and 2,500–3,500 lb of payload. NHTSA has long cautioned that fully loaded 15-passenger vans roll over more easily; six people is nowhere near full. Conversion vans on this chassis often add captain’s chairs.',
+ iss:[['An old, simple design; check brakes, ball joints and rear-spring rust.','r']],src:['gm20','kbb20ex']},
+{id:'express21',mk:'Chevrolet',md:'Express 2500/3500 Passenger',y:[2021,2025],gen:'GMT610, 6.6L era',body:'van',seats:[12,15],cap:0,rows:4,leg3:null,cargo:null,wb:135,len:224.1,curb:[5830,6500],gvwr:9900,tank:31,f:'gas',pay:{t:3100,m:3540},
+ cfg:[C('6.6L V8 (401 hp)',6.6,'RWD','3500, 135-in (12 seats)',null,9600,{g:16000,pay:{t:3200,m:3540}}),C('6.6L V8 (401 hp)',6.6,'RWD','2500, 135-in (12 seats)',null,9600,{g:16000,pay:{t:2400,m:2770}}),C('6.6L V8 (401 hp)',6.6,'RWD','3500 extended, 155-in (15 seats)',null,9200,{g:16000,pay:{t:3000,m:3210}}),C('4.3L V6',4.3,'RWD','2500/3500',null,6700,{g:13000,c:'r',pay:{t:2700,m:3400}})],
+ conf:{tow:'v',pay:'v',dims:'r'},ax:'gm',lm:[['Chevrolet','Express 3500','','Chevrolet Express 3500 passenger van'],['Chevrolet','Express 2500','','Chevrolet Express 2500 passenger van']],tw:[['GMC','Savana 3500'],['GMC','Savana 2500']],mm:['express','savana'],mx:['expressway'],
+ note:'The 6.6L gas V8 (2021+) is the one to want for towing: up to 9,600 lb and 16,000 lb GCWR. The 3500 carries up to 3,540 lb.',
+ iss:[['Same simple chassis; check brakes and suspension wear on ex-fleet vans.','r']],src:['chvex','jdp25','cm21ex']},
+{id:'nv3500',mk:'Nissan',md:'NV3500 HD Passenger',y:[2012,2021],gen:'only generation',body:'van',seats:[12,12],cap:0,rows:4,leg3:null,cargo:[28.9,null,null],wb:146.1,len:240.6,curb:[6000,6400],gvwr:null,tank:28,f:'gas',pay:{t:2500,m:2630},
+ cfg:[C('5.6L V8',5.6,'RWD','Hitch & pre-wiring',null,8700),C('4.0L V6',4.0,'RWD','Hitch & pre-wiring',null,6200,{pay:{t:2700,m:2810}})],
+ conf:{tow:'v',pay:'v',dims:'m'},ax:'nissan',lm:[['Nissan','NV Passenger','','Nissan NV3500 passenger van']],mm:['nv3500','nvpassenger'],mx:[],
+ note:'Sources quote the V8 at 8,500–9,500 lb depending on year; 8,700 is the most-cited figure and the one used. Twelve seats, truck-style frame, discontinued after 2021.',
+ iss:[['Durable 5.6L V8; low sales volume means fewer for sale.','r']],src:['cmnv','isenv','kbbnv','tcnv']},
+{id:'transit20',mk:'Ford',md:'Transit Passenger Van',y:[2020,2025],gen:'Transit 150/350 passenger',body:'van',seats:[8,15],cap:0,rows:4,leg3:null,cargo:null,wb:148,len:237.6,curb:[5500,6300],gvwr:null,tank:25,f:'gas',pay:{t:3000,m:3600},
+ cfg:[C('3.5L PFDi V6',3.5,'RWD','Factory hitch','3.73',4600,{g:10800}),C('3.5L PFDi V6',3.5,'AWD','Factory hitch','3.73',4400,{g:10800}),C('3.5L EcoBoost V6',3.5,'RWD','Factory hitch','3.31',4500,{g:11200}),C('3.5L EcoBoost V6',3.5,'AWD','Factory hitch','3.73',4200,{g:11200})],
+ conf:{tow:'v',pay:'r',dims:'r'},ax:'ford',lm:[['Ford','Transit Passenger','','Ford Transit passenger van']],mm:['transit'],mx:['transitconnect'],
+ note:'Passenger Transits are rated far below the cargo vans: 3,300–4,600 lb by roof, length and seating in Ford’s 2020 guide (top of each range shown). A great people mover, not a big-trailer tow vehicle.',
+ iss:[],src:['f20g']},
+{id:'f150_15',mk:'Ford',md:'F-150 SuperCrew',y:[2015,2020],gen:'13th gen',body:'truck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:145,len:231.9,curb:[4900,5600],gvwr:null,tank:26,f:'gas',pay:{t:1700,m:2080},
+ cfg:[C(EB,3.5,'4x4','Max Trailer Tow Pkg','3.55',11500,{c:'r',mpg:[17,23,19]}),C(EB,3.5,'4x4','Heavy-Duty Payload Pkg + Max Trailer Tow','3.73',11000,{c:'r',pay:{t:2300,m:2440},mpg:[16,22,18]}),C('5.0L V8',5.0,'4x4','Trailer Tow Pkg','3.55',10700,{c:'r',mpg:[15,21,17]}),C('2.7L EcoBoost V6',2.7,'4x4','Trailer Tow Pkg','3.55',8100,{c:'r',mpg:[18,23,20]}),C('3.0L Power Stroke diesel (2018–20)',3.0,'4x4','Trailer Tow Pkg','3.55',11100,{c:'r',f:'diesel',mpg:[20,25,22]})],
+ conf:{tow:'m',pay:'m',dims:'r'},kw:'Heavy-Duty Payload Package',ax:'ford',lm:[['Ford','F-150','','Ford F-150 SuperCrew']],mm:['f150'],mx:[],
+ note:'Seats six only with the 40/20/40 front bench (XL, XLT, some Lariats). The Heavy-Duty Payload Package (XL/XLT/Lariat, 3.5L EcoBoost or 5.0L) adds a 3.73 e-locker, upgraded springs and a 36-gal tank. SuperCrew payloads run 1,270–2,080 lb without it. Max towing 13,200 lb is a 4x2 6.5-ft-box truck; per-setup ratings here are estimates.',
+ iss:[['3.5L EcoBoost cam-phaser rattle (2017–20), 10R80 shift complaints, 5.0L oil-consumption reports (2018–20).','r']],src:['ise19f','fthdpp','f20ts','f19tg']},
+{id:'f150_21',mk:'Ford',md:'F-150 SuperCrew',y:[2021,2023],gen:'14th gen',body:'truck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:145.4,len:231.7,curb:[4900,5700],gvwr:null,tank:26,f:'gas',pay:{t:1700,m:2200},
+ cfg:[C('3.5L EcoBoost V6 (400 hp)',3.5,'4x4','Max Trailer Tow Pkg','3.55',12900,{c:'r',mpg:[18,23,20]}),C('3.5L PowerBoost hybrid',3.5,'4x4','Max Trailer Tow Pkg','3.55',11200,{c:'r',f:'hybrid',mpg:[24,24,24]}),C('5.0L V8 (400 hp)',5.0,'4x4','Max Trailer Tow Pkg','3.55',12000,{c:'r',mpg:[17,22,19]}),C('2.7L EcoBoost V6',2.7,'4x4','Trailer Tow Pkg','3.55',9200,{c:'r',mpg:[19,24,21]})],
+ conf:{tow:'r',pay:'r',dims:'r'},kw:'Max Trailer Tow',ax:'ford',lm:[['Ford','F-150','','Ford F-150 SuperCrew']],mm:['f150'],mx:[],
+ note:'Seats six with the front bench. The Heavy Duty Payload Package (3.5L EcoBoost or 5.0L only) adds roughly 500–1,000 lb of payload. PowerBoost adds Pro Power Onboard generator outlets — handy at a campsite.',
+ iss:[],src:['fa21','f24g']},
+{id:'ram19',mk:'Ram',md:'1500 Crew Cab',y:[2019,2024],gen:'5th gen (DT)',body:'truck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:144.5,len:232.9,curb:[5100,5600],gvwr:null,tank:26,f:'gas',pay:{t:1650,m:1900},
+ cfg:[C('5.7L HEMI V8',5.7,'4x4','Max Tow Pkg','3.92',11340,{g:17000,mpg:[16,22,18]}),C('5.7L HEMI V8',5.7,'4x2','Max Tow Pkg','3.92',11540,{g:17000,mpg:[17,23,19]}),C('5.7L HEMI V8',5.7,'4x4','Standard','3.21',8240,{g:13900,mpg:[16,22,18]}),C('3.6L V6 eTorque',3.6,'4x4','Trailer Tow Group','3.55',6450,{pay:{t:1700,m:1818},mpg:[19,24,21]}),C('3.0L EcoDiesel V6 (2020–23)',3.0,'4x4','Trailer Tow Group','3.92',11500,{c:'r',f:'diesel',mpg:[21,29,24]})],
+ conf:{tow:'v',pay:'m',dims:'r'},kw:'3.92',ax:'stellantis',lm:[['Ram','1500','','Ram 1500 crew cab']],mm:['ram1500'],mx:['1500classic'],
+ note:'Seats six with the front bench (Tradesman, Big Horn). The axle ratio swings the HEMI crew cab about 3,100 lb: roughly 8,200 lb on 3.21 gears vs 11,300 on 3.92. The Max Tow Package is a 3.92 axle in a 10-in rear, brake controller and Class IV hitch.',
+ iss:[['HEMI lifter/cam wear reports; eTorque 48-volt faults; EcoDiesel EGR-cooler recall.','r']],src:['ram20','ram20c','ram20s','kbbram','tcram','carsram']},
+{id:'silv19',mk:'Chevrolet',md:'Silverado 1500 Crew Cab',y:[2019,2024],gen:'4th gen (T1)',body:'truck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:147.4,len:231.7,curb:[4900,5600],gvwr:null,tank:24,f:'gas',pay:{t:1750,m:2100},
+ cfg:[C('5.3L V8',5.3,'4x4','Max Trailering Pkg','3.42',11000,{mpg:[16,21,18]}),C('5.3L V8',5.3,'4x4','Standard trailering','3.23',9500,{c:'r',mpg:[16,21,18]}),C('6.2L V8',6.2,'4x4','Max Trailering Pkg','3.23',11900,{mpg:[16,21,18]}),C('3.0L Duramax diesel (2023–24)',3.0,'4x4','Max Trailering Pkg','3.73',13000,{f:'diesel',mpg:[22,26,24]}),C('3.0L Duramax diesel (2020–22)',3.0,'4x4','Trailering Pkg','3.42',9100,{f:'diesel',mpg:[22,26,24]}),C('2.7L Turbo I4',2.7,'4x4','Trailering Pkg',null,9100,{mpg:[19,22,20]})],
+ conf:{tow:'v',pay:'v',dims:'r'},kw:'Max Trailering Package',ax:'gm',lm:[['Chevrolet','Silverado 1500','','Chevrolet Silverado 1500 crew cab']],tw:[['GMC','Sierra 1500']],mm:['silverado','sierra'],mx:['2500hd','3500hd','silverado2500','silverado3500','sierra2500','sierra3500'],
+ note:'Seats six with the front bench. The Max Trailering Package (RPO NHT) brings a 3.42 gas / 3.73 diesel axle, auto-locking rear diff, extra cooling and a brake controller. 6.2L crew-cab ratings rose to ~13,100–13,300 lb in later years; the 11,900 shown is the 2021 figure.',
+ iss:[['6.2L (L87) recall 25V-274 applies to 2021–2024 builds.','v'],['5.3L/6.2L lifter failures and early 8-speed shudder are widely reported.','r']],src:['cs23','cs21','cg21s','ise24s','ew21','l87']},
+{id:'tundra14',mk:'Toyota',md:'Tundra CrewMax',y:[2014,2021],gen:'2nd gen',body:'truck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:145.7,len:228.9,curb:[5500,5800],gvwr:null,tank:26.4,f:'gas',pay:{t:1400,m:1600},
+ cfg:[C('5.7L V8',5.7,'4x2','Tow pkg standard','4.30',9600,{mpg:[13,18,15]}),C('5.7L V8',5.7,'4x4','Tow pkg standard','4.30',9000,{mpg:[13,17,15]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'toyota',lm:[['Toyota','Tundra','','Toyota Tundra CrewMax']],mm:['tundra'],mx:[],
+ note:'SR5 offered a front bench for six. Bulletproof reputation; payload is the weak point.',iss:[],src:[]},
+{id:'f250_17',mk:'Ford',md:'F-250 Super Duty Crew Cab',y:[2017,2022],gen:'4th gen Super Duty',body:'hdtruck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:159.8,len:250,curb:[6300,7700],gvwr:null,tank:34,f:'gas',pay:{t:3100,m:3480},
+ cfg:[C('6.2L V8 gas',6.2,'4x4','Trailer tow','3.73',12500,{pay:{t:3200,m:3480}}),C('6.2L V8 gas',6.2,'4x4','Trailer tow','4.30',15000,{pay:{t:3130,m:3480}}),C('7.3L V8 gas (2020–22)',7.3,'4x4','Trailer tow','3.73',14200,{g:21800,pay:{t:2700,m:2860}}),C('6.7L Power Stroke diesel',6.7,'4x4','Trailer tow','3.55',15000,{c:'r',f:'diesel',pay:{t:2400,m:2900}})],
+ conf:{tow:'m',pay:'m',dims:'v'},ax:'ford',lm:[['Ford','F-250','','Ford F-250 crew cab']],tw:[['Ford','F-350','more payload']],mm:['f250','f350','superduty'],mx:[],
+ note:'Conventional (bumper-pull) ratings shown; fifth-wheel and gooseneck go much higher. Seats six with the 40/20/40 bench (standard on XL/XLT). 34-gal tank on the 160-in wheelbase, 48 gal on the long bed.',
+ iss:[['6.7L CP4.2 fuel-pump failures reported on some years; solid-front-axle “death wobble” on some.','r']],src:['ft62','ed19sd','sd20b','sd21t']},
+{id:'silv2500_20',mk:'Chevrolet',md:'Silverado 2500HD Crew Cab',y:[2020,2024],gen:'5th gen HD',body:'hdtruck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:158.9,len:250,curb:[6400,7800],gvwr:null,tank:36,f:'gas',pay:{t:3100,m:3600},
+ cfg:[C('6.6L V8 gas',6.6,'4x4','Trailering Pkg','4.10',14500,{pay:{t:3200,m:3600}}),C('6.6L Duramax diesel',6.6,'4x4','Trailering Pkg','3.42',18000,{f:'diesel',pay:{t:2500,m:2900}})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'gm',lm:[['Chevrolet','Silverado 2500HD','','Chevrolet Silverado 2500HD crew cab']],tw:[['GMC','Sierra 2500HD']],mm:['silverado2500','sierra2500','2500hd'],mx:[],
+ note:'Estimates — GM HD trucks carry a door-frame Trailering Information Label with that truck’s exact ratings.',iss:[],src:['gm21']},
+{id:'ram2500_19',mk:'Ram',md:'2500 Crew Cab',y:[2019,2024],gen:'5th gen HD',body:'hdtruck',seats:[5,6],cap:0,rows:2,leg3:null,cargo:null,wb:149,len:238.8,curb:[6500,7500],gvwr:null,tank:32,f:'gas',pay:{t:2400,m:3000},
+ cfg:[C('6.4L HEMI V8',6.4,'4x4','Trailer Tow Group','3.73',14500,{pay:{t:2600,m:3000}}),C('6.7L Cummins diesel',6.7,'4x4','Trailer Tow Group','3.73',15000,{f:'diesel',pay:{t:2000,m:2400}})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'stellantis',lm:[['Ram','2500','','Ram 2500 crew cab']],mm:['ram2500'],mx:[],
+ note:'Coil-spring rear rides better but trims payload; Cummins trucks often show only about 2,000–2,400 lb on the sticker, and a Power Wagon far less.',
+ iss:[['6.4L HEMI lifter/cam reports.','r']],src:[]},
+{id:'tell20',mk:'Kia',md:'Telluride',y:[2020,2025],gen:'1st gen, unibody',body:'xover',seats:[7,8],cap:1,rows:3,leg3:31.4,cargo:[21,46,87],wb:114.2,len:196.9,curb:[4100,4500],gvwr:null,tank:18.8,f:'gas',pay:{t:1150,m:1350},
+ cfg:[C('3.8L V6',3.8,'FWD','Factory tow hitch',null,5000,{mpg:[20,26,23]}),C('3.8L V6',3.8,'AWD','Factory tow hitch',null,5000,{mpg:[19,24,21]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'kia',tw:[['Hyundai','Palisade']],mm:['telluride','palisade'],mx:[],
+ note:'A comfortable 3-row family hauler for light trailers only.',iss:[],src:[]},
+{id:'gh24',mk:'Toyota',md:'Grand Highlander',y:[2024,2025],gen:'1st gen, unibody',body:'xover',seats:[7,8],cap:1,rows:3,leg3:33.5,cargo:[20.6,57.9,97.5],wb:116.1,len:201.4,curb:[4300,4800],gvwr:null,tank:17.2,f:'gas',pay:{t:1200,m:1450},
+ cfg:[C('2.4L turbo I4',2.4,'AWD','Tow hitch',null,5000,{mpg:[21,28,24]}),C('2.5L hybrid',2.5,'AWD','Tow hitch',null,3500,{f:'hybrid',mpg:[36,34,35]}),C('2.4L Hybrid MAX',2.4,'AWD','Tow hitch',null,5000,{f:'hybrid',mpg:[26,27,27]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'toyota',mm:['grandhighlander'],mx:[],
+ note:'The efficiency end of the list: mid-30s MPG as a hybrid, real third-row room — and a 3,500–5,000 lb ceiling.',iss:[],src:[]},
+{id:'trav18',mk:'Chevrolet',md:'Traverse',y:[2018,2023],gen:'2nd gen, unibody',body:'xover',seats:[7,8],cap:1,rows:3,leg3:33.5,cargo:[23,57.8,98.2],wb:120.9,len:204.3,curb:[4300,4600],gvwr:null,tank:19.4,f:'gas',pay:{t:1350,m:1550},
+ cfg:[C('3.6L V6',3.6,'FWD','Trailering Pkg',null,5000,{mpg:[18,27,21]}),C('3.6L V6',3.6,'AWD','Trailering Pkg',null,5000,{mpg:[17,25,20]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'gm',mm:['traverse'],mx:[],note:'Roomy third row and cargo for a crossover; 5,000 lb with the trailering package.',iss:[],src:[]},
+{id:'explorer20',mk:'Ford',md:'Explorer',y:[2020,2024],gen:'6th gen, RWD-based unibody',body:'xover',seats:[6,7],cap:1,rows:3,leg3:32.2,cargo:[18.2,47.9,87.8],wb:119.1,len:198.8,curb:[4300,4700],gvwr:null,tank:17.9,f:'gas',pay:{t:1300,m:1600},
+ cfg:[C('2.3L EcoBoost I4',2.3,'RWD/AWD','Class III Trailer Tow Pkg',null,5300,{mpg:[21,28,24]}),C('3.0L EcoBoost V6',3.0,'AWD','Class III Trailer Tow Pkg',null,5600,{mpg:[18,24,20]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'ford',mm:['explorer'],mx:['sporttrac'],note:'Tows the most of the crossovers here, but the third row is tight.',
+ iss:[['2020–21 launch-quality problems and many recalls.','r']],src:[]},
+{id:'sienna21',mk:'Toyota',md:'Sienna',y:[2021,2025],gen:'4th gen, hybrid only',body:'minivan',seats:[7,8],cap:1,rows:3,leg3:38.7,cargo:[33.5,75.2,101],wb:120.5,len:203.7,curb:[4600,4800],gvwr:null,tank:18,f:'hybrid',pay:{t:1200,m:1300},
+ cfg:[C('2.5L hybrid',2.5,'FWD','Tow hitch',null,3500,{mpg:[36,36,36]}),C('2.5L hybrid',2.5,'AWD','Tow hitch',null,3500,{mpg:[35,36,35]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'toyota',mm:['sienna'],mx:[],note:'The best family-hauling MPG here; pop-up and utility trailers only.',iss:[],src:[]},
+{id:'pac17',mk:'Chrysler',md:'Pacifica',y:[2017,2025],gen:'2nd gen (gas)',body:'minivan',seats:[7,8],cap:1,rows:3,leg3:36.5,cargo:[32.3,87.5,140.5],wb:121.6,len:203.8,curb:[4300,4600],gvwr:null,tank:19,f:'gas',pay:{t:1200,m:1300},
+ cfg:[C('3.6L V6',3.6,'FWD','Trailer Tow Group',null,3600,{mpg:[19,28,22]}),C('3.6L V6',3.6,'AWD','Trailer Tow Group',null,3600,{mpg:[17,25,20]})],
+ conf:{tow:'r',pay:'r',dims:'r'},ax:'stellantis',mm:['pacifica'],mx:[],note:'Stow ’n Go seats make it the most flexible minivan; the plug-in hybrid isn’t rated to tow.',iss:[],src:[]}
+];
+// RigScout · Lookups, saved state and the tow math.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Lookups =====
+const BODY={suv:'3-row SUV',hdsuv:'Heavy-duty SUV',van:'Passenger van',truck:'Crew-cab pickup',hdtruck:'HD crew-cab pickup',xover:'3-row crossover',minivan:'Minivan'};
+const CONF={v:'Verified',m:'Partly verified',rep:'Owner-reported',r:'Unverified'};
+const cfTag=c=>`<span class="cf ${c}">${CONF[c]||c}</span>`;
+const AX={
+ ford:'Ford: the driver door-jamb certification label carries an AXLE code — decode it in Ford’s RV &amp; Trailer Towing Guide for that year, or read the axle ratio and “Heavy-Duty Trailer Tow” / “Max Trailer Tow” straight off the window sticker.',
+ gm:'GM: the glovebox Service Parts ID label (older models) lists RPO codes — GU4 3.08, GU5 3.23, GU6 3.42, GT4 3.73, GT5 4.10, NHT Max Trailering Package, Z82 trailering package, G80 locking rear diff. Newer Tahoe, Suburban and Silverado carry a Trailering Information Label on the door frame with that vehicle’s exact ratings.',
+ stellantis:'Ram, Jeep, Dodge, Chrysler: pull the window sticker by VIN (At the lot) — it prints the rear-axle ratio and the Trailer Tow Group / Max Tow Package. On a Ram 1500 crew cab, 3.21 vs 3.92 gears is roughly 8,200 vs 11,300 lb.',
+ toyota:'Toyota: ratings follow trim and drivetrain more than options (Sequoia and Tundra come with the hitch and wiring), so confirm the exact trim on the window sticker or door label.',
+ nissan:'Nissan: the Armada is 8,500 lb in every trim; on the NV passenger van it’s V8 vs V6 (8,700 vs 6,200 lb).',
+ kia:'Kia/Hyundai: the 5,000-lb rating needs the factory tow hitch and trailer pre-wiring — the window sticker by VIN lists both.'
+};
+const WMI={'1FM':['Ford','mpv'],'1FT':['Ford','truck'],'1FD':['Ford','inc'],'1FB':['Ford','bus'],'1FC':['Ford','inc'],'1FA':['Ford','car'],'5LM':['Lincoln','mpv'],'1LN':['Lincoln','car'],
+ '1GN':['Chevrolet','mpv'],'3GN':['Chevrolet','mpv'],'1GC':['Chevrolet','truck'],'2GC':['Chevrolet','truck'],'3GC':['Chevrolet','truck'],'1GB':['Chevrolet','inc'],'1GA':['Chevrolet','bus'],
+ '1GK':['GMC','mpv'],'1GT':['GMC','truck'],'2GT':['GMC','truck'],'3GT':['GMC','truck'],'1GJ':['GMC','bus'],'1GD':['GMC','inc'],'1GY':['Cadillac','mpv'],
+ '5TD':['Toyota','mpv'],'5TF':['Toyota','truck'],'5TB':['Toyota','truck'],'JTM':['Toyota','mpv'],'JTE':['Toyota','mpv'],'JTJ':['Lexus','mpv'],
+ '5N1':['Nissan','mpv'],'JN8':['Nissan','mpv'],'1N6':['Nissan','truck'],'5BZ':['Nissan','bus'],'JN1':['Nissan','car'],'5N3':['INFINITI','mpv'],
+ '1C4':['Stellantis','mpv'],'2C4':['Chrysler','mpv'],'1C6':['Ram','truck'],'3C6':['Ram','truck'],'1D7':['Dodge','truck'],'1D4':['Dodge','mpv'],'1J4':['Jeep','mpv'],'1J8':['Jeep','mpv'],
+ '5XY':['Kia','mpv'],'KND':['Kia','mpv'],'KNA':['Kia','car'],'KM8':['Hyundai','mpv'],'5NM':['Hyundai','mpv'],'5FN':['Honda','mpv'],'1V2':['Volkswagen','mpv'],'4S4':['Subaru','mpv'],'JF2':['Subaru','mpv'],
+ 'W1W':['Mercedes-Benz','bus'],'WD4':['Mercedes-Benz','bus']};
+const GROUP={Stellantis:['Jeep','Dodge','Chrysler','Ram'],Lincoln:['Lincoln','Ford'],Cadillac:['Cadillac'],INFINITI:['INFINITI','Nissan'],Lexus:['Lexus','Toyota']};
+const TYPES={mpv:['suv','hdsuv','xover','minivan'],truck:['truck','hdtruck'],bus:['van'],inc:['truck','hdtruck','van'],car:[]};
+const BRAND_AX={Ford:'ford',Lincoln:'ford',Chevrolet:'gm',GMC:'gm',Cadillac:'gm',Stellantis:'stellantis',Jeep:'stellantis',Dodge:'stellantis',Chrysler:'stellantis',Ram:'stellantis',Toyota:'toyota',Lexus:'toyota',Nissan:'nissan',INFINITI:'nissan',Kia:'kia',Hyundai:'kia'};
+const SLUG={'Nissan|NV Passenger':[null,null],'Ford|Transit Passenger':[null,null],'Chevrolet|Suburban 2500':['chevrolet-suburban_2500','chevrolet/suburban'],'GMC|Yukon XL 2500':['gmc-yukon_xl_2500','gmc/yukon-xl']};
+const byId=Object.fromEntries(DB.map(r=>[r.id,r]));
+const key=(r,i)=>r.id+':'+i;
+const getK=k=>{const [id,i]=String(k||'').split(':');const r=byId[id];if(!r)return null;const ix=r.cfg[+i]?+i:0;return {r,c:r.cfg[ix],i:ix}};
+const title=r=>`${r.y[0]}–${r.y[1]} ${r.mk} ${r.md}`;
+const makes=r=>[r.mk,...(r.tw||[]).map(t=>t[0])];
+const isTruck=r=>r.body==='truck'||r.body==='hdtruck';
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+
+// ===== State (this browser; optional sync) =====
+const LS='rigscout.v1';
+const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0},
+ F:{bodies:[],y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,q:'',sort:'fit',all:0},
+ L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function merge(a,b){for(const k in b){const x=b[k];if(x&&typeof x==='object'&&!Array.isArray(x)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],x);else if(x!==undefined)a[k]=x}return a}
+let S=clone(DEF);
+try{const raw=localStorage.getItem(LS);if(raw)S=merge(clone(DEF),JSON.parse(raw))}catch(e){}
+function save(push=true){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(push)queuePush()}
+
+// ===== Tow math =====
+const occW=P=>P.occ.reduce((s,o)=>s+num(o.w),0);
+function ev(r,c,P,ov){
+ ov=ov||{};
+ const N=P.occ.length,K=P.occ.filter(o=>o.kid).length,ow=occW(P),T=Math.max(0,num(P.trailer)),fw=P.type==='fw';
+ const twPct=fw?20:num(P.twPct)||12;
+ const tw=T?(num(P.twLb)>0?num(P.twLb):Math.round(T*twPct/100)):0;
+ const pay=c.pay||r.pay;
+ let cap=ov.pay||(P.best?pay.m:pay.t);
+ const t=ov.t||c.t, g=ov.g||c.g||null;
+ const curb=c.curb||r.curb;
+ let cw=curb?(P.best?curb[0]:curb[1]):null;
+ if(ov.pay&&ov.gvwr)cw=ov.gvwr-ov.pay;
+ const other=ow+num(P.cargo)+num(P.hitch)+num(P.acc);
+ const used=other+tw, margin=cap-used;
+ const towPct=T&&t?T/t:0;
+ const tgLim=ov.tg||c.tg||Math.round(t*(num(P.tgPct)||10)/100), tgAssumed=!(ov.tg||c.tg);
+ const gcw=cw!=null?cw+other+T:null, gm=(g&&gcw!=null)?g-gcw:null;
+ const R=[];
+ const total=S.F.cap&&r.cap?r.seats[0]:r.seats[1];
+ const rear=r.rows>=3?total-2:3;
+ let seatBad=false;
+ if(N>total){R.push({k:'seat',s:2,m:`Seats ${total}; you need ${N}`});seatBad=true}
+ else if(K>rear){R.push({k:'seat',s:2,m:`${K} kids under 13 need back seats; it has ${rear}`});seatBad=true}
+ else if(r.rows===2&&N>5)R.push({k:'seat',s:1,m:'Someone 13 or older rides in the front-middle seat'});
+ if(fw&&!isTruck(r))R.push({k:'fw',s:2,m:'A fifth-wheel hitch needs a pickup bed'});
+ const pm=cap?margin/cap:-1;
+ if(margin<0)R.push({k:'pay',s:2,m:`Payload over by ${n(-margin)} lb`});
+ else if(pm<0.05)R.push({k:'pay',s:1,m:`Only ${n(margin)} lb of payload left`});
+ let tm=1,gx=1;
+ if(T){
+  if(towPct>1)R.push({k:'tow',s:2,m:`Trailer is ${pct(towPct)} of the ${n(t)} lb rating`});
+  else if(towPct>num(P.thresh)/100)R.push({k:'tow',s:1,m:`Trailer uses ${pct(towPct)} of the rating (guideline ${num(P.thresh)}%)`});
+  if(!fw){tm=(tgLim-tw)/tgLim;if(tw>tgLim)R.push({k:'tg',s:2,m:`Tongue ${n(tw)} lb tops the ${n(tgLim)} lb hitch limit`});else if(tm<0.05)R.push({k:'tg',s:1,m:`Tongue within ${n(tgLim-tw)} lb of the hitch limit`})}
+  if(gm!=null){gx=gm/g;if(gm<0)R.push({k:'gcwr',s:2,m:`Combined weight over GCWR by ${n(-gm)} lb`});else if(gx<0.03)R.push({k:'gcwr',s:1,m:`Only ${n(gm)} lb under GCWR`})}
+  const L=num(P.tlen);if(L>0&&r.wb){const need=110+4*Math.max(0,L-20);if(r.wb<need)R.push({k:'wb',s:1,m:`${r.wb}-in wheelbase is short for a ${L}-ft trailer (rule of thumb ${need} in)`})}
+ }
+ R.sort((a,b)=>b.s-a.s);
+ const worst=R.reduce((m,x)=>Math.max(m,x.s),0);
+ const xs=[pm,T?1-towPct:1,tm,gx];
+ const score=(seatBad||(fw&&!isTruck(r))?-9:0)+Math.min(...xs);
+ return {r,c,tw,twPct,ow,N,K,T,cap,used,margin,t,towPct,tgLim,tgAssumed,cw,gcw,g,gm,fw,reasons:R,v:worst===2?'over':worst===1?'tight':'fit',score};
+}
+const VR={fit:0,tight:1,over:2};
+const better=(a,b)=>VR[a.v]-VR[b.v]||b.score-a.score;
+const mpgOf=(r,c)=>c.mpg||r.mpg||null;
+const rangeOf=(r,c)=>{const m=mpgOf(r,c);return m&&r.tank?Math.round(r.tank*m[1]*0.5):null};
+
+// ===== Filters =====
+function cfgOK(r,c){const F=S.F,f=c.f||r.f;if(!F.fuel[f])return false;if(F.awd&&!/4x4|AWD/.test(c.d))return false;if(F.tow&&c.t<F.tow)return false;if(F.mpg){const m=mpgOf(r,c);if(!m||m[2]<F.mpg)return false}return true}
+function recOK(r){const F=S.F;
+ if(F.bodies.length&&!F.bodies.includes(r.body))return false;
+ if(r.y[1]<F.y0||r.y[0]>F.y1)return false;
+ if(F.cap&&!r.cap)return false;
+ if(F.leg3&&!(r.leg3>=F.leg3))return false;
+ if(F.cargo3&&!(r.cargo&&r.cargo[0]>=F.cargo3))return false;
+ if(F.q){const h=(title(r)+' '+(r.tw||[]).map(t=>t[0]+' '+t[1]).join(' ')+' '+r.gen+' '+BODY[r.body]+' '+r.cfg.map(c=>c.e+' '+(c.f||r.f)).join(' ')).toLowerCase();if(!F.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w)))return false}
+ return true}
+function evalAll(){const out=[];for(const r of DB){if(!recOK(r))continue;const es=r.cfg.map((c,i)=>Object.assign(ev(r,c,S.P),{i})).filter(e=>cfgOK(r,e.c));if(!es.length)continue;es.sort(better);out.push({r,best:es[0],all:es})}return out}
+const SORTS={fit:(a,b)=>better(a.best,b.best),pay:(a,b)=>b.best.margin-a.best.margin,tow:(a,b)=>a.best.towPct-b.best.towPct,
+ mpg:(a,b)=>((mpgOf(b.r,b.best.c)||[0,0,0])[2])-((mpgOf(a.r,a.best.c)||[0,0,0])[2]),range:(a,b)=>(rangeOf(b.r,b.best.c)||0)-(rangeOf(a.r,a.best.c)||0),
+ leg:(a,b)=>(b.r.leg3||0)-(a.r.leg3||0),cargo:(a,b)=>((b.r.cargo||[0])[0]||0)-((a.r.cargo||[0])[0]||0),year:(a,b)=>b.r.y[1]-a.r.y[1]||b.r.y[0]-a.r.y[0]};
+
+function headline(list){
+ const P=S.P,N=P.occ.length,T=num(P.trailer);
+ const fit=list.filter(x=>x.best.v==='fit').length,tight=list.filter(x=>x.best.v==='tight').length,tot=list.length,over=tot-fit-tight;
+ const load=T?`${N} people and the ${n(T)}-lb ${P.tname||'trailer'}`:`${N} people`;
+ let h;
+ if(!tot)h='No vehicles match these filters';
+ else if(fit)h=`${fit} of ${tot} rigs ${fit===1?'carries':'carry'} ${load} comfortably`;
+ else if(tight)h=`Nothing carries ${load} comfortably — ${tight} ${tight===1?'stays':'stay'} inside every rating`;
+ else h=`None of ${tot} rigs can carry ${load} within their ratings`;
+ const cnt={};list.filter(x=>x.best.v==='over').forEach(x=>{const k=x.best.reasons[0]&&x.best.reasons[0].k;cnt[k]=(cnt[k]||0)+1});
+ const lab={pay:'payload',tg:'the hitch tongue limit',tow:'the tow rating',seat:'seating',gcwr:'GCWR',fw:'no pickup bed'};
+ const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${lab[k]||k} stops ${v}`);
+ const passing=list.filter(x=>x.best.v!=='over');
+ const weak=passing.length&&passing.every(x=>['rep','r'].includes(x.best.c.c||x.r.conf.tow))?` ${passing.length===1?'The one that passes rests':'Every pass rests'} on owner-reported or unverified ratings — confirm on the stickers.`:'';
+ const sub=(over?`Of the ${over} that miss, ${parts.join(', ')}.`:'Every listed rig stays inside its ratings with your numbers.')+weak+' Every number recomputes as you edit the rig.';
+ return [h,sub];
+}
+// RigScout · Rig picture, scale ticket, result cards and listing-site links.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Rig picture =====
+let CUR=null;
+const COL={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
+const lvl=(p,guide)=>p>1?'bad':(guide!=null&&p>guide)||p>0.95?'warn':'ok';
+function bodyShape(kind,x,y,w,h){
+ const f=(a,b)=>`${(x+a*w).toFixed(1)},${(y+b*h).toFixed(1)}`;
+ if(kind==='truck')return {p:`M${f(0,.86)} L${f(0,.52)} Q${f(0,.40)} ${f(.05,.38)} L${f(.22,.36)} L${f(.33,.05)} L${f(.62,.04)} L${f(.64,.38)} L${f(1,.38)} L${f(1,.86)} Z`,
+  g:`M${f(.345,.11)} L${f(.60,.10)} L${f(.61,.34)} L${f(.29,.34)} Z`,pil:[.47]};
+ if(kind==='van')return {p:`M${f(0,.86)} L${f(0,.56)} L${f(.11,.24)} Q${f(.16,.03)} ${f(.26,.03)} L${f(.97,.03)} Q${f(1,.03)} ${f(1,.10)} L${f(1,.86)} Z`,
+  g:`M${f(.27,.10)} L${f(.94,.10)} L${f(.94,.33)} L${f(.17,.33)} Z`,pil:[.40,.55,.70,.83]};
+ return {p:`M${f(0,.86)} L${f(0,.52)} Q${f(0,.40)} ${f(.05,.38)} L${f(.22,.36)} L${f(.36,.03)} L${f(.94,.02)} Q${f(1,.02)} ${f(1,.12)} L${f(1,.86)} Z`,
+  g:`M${f(.375,.09)} L${f(.93,.08)} L${f(.935,.33)} L${f(.31,.34)} Z`,pil:[.56,.75]};
+}
+function drawRig(){
+ const fig=$('#fig'),s=$('#rigsvg');if(!fig||!s)return;
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+ const e=CUR;if(!e){s.innerHTML='';return}
+ const r=e.r,nar=W<520,gy=H-28;
+ const kind=isTruck(r)?'truck':r.body==='van'?'van':'suv';
+ const tvx=W*0.035,tvw=W*(e.T?0.39:0.5),tvh=Math.min(tvw*(kind==='van'?0.56:0.47),H*0.46),tvy=gy-tvh;
+ const wr=tvh*0.22,w1=tvx+tvw*0.19,w2=tvx+tvw*0.81;
+ const pp=e.cap?e.used/e.cap:0,ps=lvl(pp);
+ const sq=Math.max(0,Math.min(3.5,(pp-0.55)*5));
+ const b=bodyShape(kind,tvx,tvy,tvw,tvh);
+ const ly=tvy+tvh*0.42,lh=tvh*0.38,lx=tvx+tvw*0.03,lw=tvw*0.94,fh=Math.min(pp,1)*lh;
+ const wheel=(cx,rr)=>`<circle cx="${cx}" cy="${gy-rr}" r="${rr}" fill="#0b0d0f" stroke="#2d353c" stroke-width="2"/><circle cx="${cx}" cy="${gy-rr}" r="${rr*0.45}" fill="#5b666f"/>`;
+ let out=`<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#2f3840" stroke-width="2"/>`;
+ // trailer
+ const hx=tvx+tvw+3,hy=gy-wr*1.35;
+ if(e.T){
+  const tx0=hx+W*0.055,tx1=W*0.975,tw=tx1-tx0,th=Math.min(H*0.58,tw*0.40),twr=wr*0.85,ty=gy-twr*1.9-th;
+  const tp=e.towPct,ts=lvl(tp,num(S.P.thresh)/100),fw=Math.min(tp,1)*tw;
+  out+=`<defs><clipPath id="tc"><rect x="${tx0}" y="${ty}" width="${tw}" height="${th}" rx="${th*0.2}"/></clipPath></defs>
+  <line x1="${tx0}" y1="${ty+th*0.9}" x2="${hx}" y2="${hy}" stroke="#7d8a95" stroke-width="4" stroke-linecap="round"/>
+  <rect x="${tx0}" y="${ty}" width="${tw}" height="${th}" rx="${th*0.2}" fill="var(--rv)"/>
+  <rect x="${tx0}" y="${ty}" width="${fw}" height="${th}" fill="${COL[ts]}" opacity=".42" clip-path="url(#tc)"/>
+  <line x1="${tx0+tw*num(S.P.thresh)/100}" x2="${tx0+tw*num(S.P.thresh)/100}" y1="${ty+4}" y2="${ty+th-4}" stroke="#16130a" stroke-dasharray="4 4" opacity=".55"/>
+  <rect x="${tx0+tw*0.07}" y="${ty+th*0.2}" width="${tw*0.16}" height="${th*0.24}" rx="4" fill="var(--glass)"/>
+  <rect x="${tx0+tw*0.34}" y="${ty+th*0.26}" width="${tw*0.08}" height="${th*0.66}" rx="3" fill="#b9c0c6"/>
+  <rect x="${tx0+tw*0.62}" y="${ty+th*0.2}" width="${tw*0.22}" height="${th*0.22}" rx="4" fill="var(--glass)"/>
+  <line x1="${tx0+6}" x2="${tx1-6}" y1="${ty+th*0.6}" y2="${ty+th*0.6}" stroke="#9aa3aa" stroke-width="3"/>
+  ${wheel(tx0+tw*0.55,twr)}${wheel(tx0+tw*0.67,twr)}
+  <text x="${tx0}" y="${Math.max(16,ty-10)}" fill="${COL[ts]}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="15">${nar?`Trailer ${pct(tp)} of ${n(e.t)}`:`Trailer ${n(e.T)} lb · ${pct(tp)} of ${n(e.t)} rating`}</text>`;
+  if(!e.fw){const gs=lvl(e.tw/e.tgLim);out+=`<circle cx="${hx}" cy="${hy}" r="4" fill="#cfd6db"/><text x="${hx}" y="${H-8}" text-anchor="middle" fill="${COL[gs]}" font-family="Barlow, Arial, sans-serif" font-size="13">Tongue ${n(e.tw)} / ${n(e.tgLim)}</text>`}
+ }else{
+  out+=`<text x="${W*0.97}" y="${gy-12}" text-anchor="end" fill="var(--dim)" font-family="Barlow, Arial, sans-serif" font-size="14">No trailer</text>`;
+ }
+ out+=`<g transform="rotate(${sq.toFixed(2)} ${tvx+tvw*0.5} ${gy-wr})">
+  <defs><clipPath id="lc"><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="6"/></clipPath></defs>
+  <path d="${b.p}" fill="var(--steel)" stroke="var(--steelhi)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="${b.g}" fill="var(--glass)"/>
+  ${b.pil.map(p=>`<line x1="${tvx+tvw*p}" x2="${tvx+tvw*(p-0.01)}" y1="${tvy+tvh*0.08}" y2="${tvy+tvh*0.35}" stroke="var(--steel)" stroke-width="4"/>`).join('')}
+  <rect x="${lx}" y="${ly+lh-fh}" width="${lw}" height="${fh}" fill="${COL[ps]}" opacity=".6" clip-path="url(#lc)"/>
+  <line x1="${lx+6}" x2="${lx+lw-6}" y1="${ly+1.5}" y2="${ly+1.5}" stroke="var(--ink)" stroke-dasharray="5 4" opacity=".6"/>
+ </g>${wheel(w1,wr)}${wheel(w2,wr)}
+ <text x="${tvx}" y="${Math.max(16,tvy-12)}" fill="${COL[ps]}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="15">${nar?`Payload ${n(e.used)}/${n(e.cap)}`:`Payload ${n(e.used)} of ${n(e.cap)} lb`}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=out;
+}
+
+// ===== Scale ticket =====
+const row=(l,v,cls='')=>`<div class="row ${cls}"><span class="l">${l}</span><span class="dots"></span><span class="v">${v}</span></div>`;
+function ticketHTML(e,stk){
+ const r=e.r,c=e.c,P=S.P,th=num(P.thresh)/100;
+ const tong=e.T?(num(P.twLb)>0?'Tongue (measured)':(e.fw?`Pin weight ${e.twPct}% × ${n(e.T)}`:`Tongue ${e.twPct}% × ${n(e.T)}`)):'Tongue';
+ const capLab=stk&&stk.pay?'Payload on the door sticker':`Payload rating (${P.best?'best-case':'typical'} trim)`;
+ return `<div class="tk-h"><div><div class="tk-veh">${title(r)}</div><div class="meta">${esc(c.e)} · ${c.d}${c.p?' · '+esc(c.p):''}${c.a?' · '+c.a+' axle':''}</div></div><span class="vd ${e.v}">${VL[e.v]}</span></div>
+ ${row(`Occupants (${e.N})`,n(e.ow))}${row('Cargo in the vehicle',n(num(P.cargo)))}${row(tong,n(e.tw))}${row('Hitch &amp; WD bars',n(num(P.hitch)))}${num(P.acc)?row('Accessories',n(num(P.acc))):''}
+ ${row('Payload used',n(e.used)+' lb','tot')}${row(capLab,n(e.cap)+' lb')}
+ ${row('Left over',`<b class="${lvl(e.used/e.cap)}">${sg(e.margin)} lb</b>`)}
+ ${e.T?row('Trailer ÷ tow rating',`${n(e.T)} ÷ ${n(e.t)} = <b class="${lvl(e.towPct,th)}">${pct(e.towPct)}</b>`):''}
+ ${e.T&&!e.fw?row(`Hitch tongue limit${e.tgAssumed?` (${num(P.tgPct)}% of rating)`:''}`,`${n(e.tw)} vs <b class="${lvl(e.tw/e.tgLim)}">${n(e.tgLim)}</b>`):''}
+ ${e.T&&e.gcw!=null?row('Combined weight',e.g?`${n(e.gcw)} vs <b class="${lvl(e.gcw/e.g)}">${n(e.g)}</b> GCWR`:`${n(e.gcw)} (GCWR not on file)`):''}
+ <ul class="why" style="margin-top:8px">${e.reasons.length?e.reasons.map(x=>`<li class="s${x.s}">${esc(x.m)}</li>`).join(''):'<li>Inside every rating with your numbers</li>'}</ul>`;
+}
+function renderTicket(){const el=$('#ticket');if(!CUR){el.innerHTML='<p class="dim">No vehicle matches your filters.</p>';return}
+ el.innerHTML=ticketHTML(CUR)+`<p class="tk-note">Averages by trim. The stickers on the actual vehicle overrule them — check those in <a href="#lot">At the lot</a>.</p>`}
+
+// ===== Result cards =====
+const seatTxt=r=>(r.cap?`${r.seats[0]}–${r.seats[1]}`:(r.seats[0]===r.seats[1]?`${r.seats[1]}`:`${r.seats[0]}–${r.seats[1]}`))+(r.rows===2?' (6 with front bench)':'');
+const cargoTxt=r=>r.cargo?r.cargo.map(x=>x==null?'—':x).join(' / '):'—';
+const mpgTxt=(r,c)=>{const m=mpgOf(r,c);return m?`${m[0]} / ${m[1]}`:'not on file'};
+const st=(l,v)=>`<div class="st"><span>${l}</span><b>${v}</b></div>`;
+function meter(lab,val,max,guide){const p=max?val/max:0,cls=lvl(p,guide);
+ return `<div><div class="ml"><span>${lab}</span><b>${n(val)} / ${n(max)}</b></div><div class="bar"><i class="${cls}" style="width:${(Math.min(p,1)*100).toFixed(1)}%"></i>${guide!=null?`<u style="left:${(guide*100).toFixed(0)}%"></u>`:''}${p>1?`<s>+${Math.round((p-1)*100)}%</s>`:''}</div></div>`}
+function cardHTML(x){
+ const r=x.r,e=x.best,c=e.c,k=key(r,e.i),on=CUR&&CUR.r===r&&CUR.i===e.i,pinned=S.pins.includes(k),pay=c.pay||r.pay;
+ const tw=(r.tw||[]).length?` · also ${(r.tw||[]).map(t=>t[0]+' '+t[1]).join(', ')}`:'';
+ const rg=rangeOf(r,c);
+ return `<article class="card${on?' sel':''}">
+ <div class="ch"><div><h3>${title(r)}</h3><div class="meta">${BODY[r.body]} · ${r.gen}${tw}</div></div><span class="vd ${e.v}">${VL[e.v]}</span></div>
+ <div class="cfgline">${esc(c.e)} · ${c.d}${c.p?' · '+esc(c.p):''}${c.a?' · '+c.a+' axle':''}${x.all.length>1?` <span class="dim">(best of ${x.all.length} setups)</span>`:''}</div>
+ <div class="cg"><div class="plac"><small>Occupants + cargo should never exceed</small><strong>${n(e.cap)} lb</strong><em>${S.P.best?'best-case trim':'typical trim'} · up to ${n(pay.m)}</em></div>
+  <div class="meters">${meter('Payload used',e.used,e.cap,null)}${e.T?meter('Trailer vs tow rating',e.T,e.t,num(S.P.thresh)/100):''}${e.T&&!e.fw?meter('Tongue vs hitch limit',e.tw,e.tgLim,null):''}</div></div>
+ <ul class="why">${e.reasons.slice(0,3).map(z=>`<li class="s${z.s}">${esc(z.m)}</li>`).join('')||'<li>Inside every rating with your numbers</li>'}</ul>
+ <div class="cfl">Data: tow ${cfTag(c.c||r.conf.tow)} payload ${cfTag(r.conf.pay)} dimensions ${cfTag(r.conf.dims)}</div>
+ <div class="stats">${st('Tow rating',n(c.t))}${st('GCWR',c.g?n(c.g):'—')}${st('Curb (lb)',r.curb?`${n(r.curb[0])}–${n(r.curb[1])}`:'—')}${st('Seats',seatTxt(r))}${st('Captain’s chairs',r.cap?'Available':'No')}${st('3rd-row legroom',r.leg3?r.leg3+' in':'—')}${st('Cargo 3rd / 2nd / max',cargoTxt(r))}${st('Wheelbase',r.wb?r.wb+' in':'—')}${st('MPG city / hwy',mpgTxt(r,c))}${st('Tank',r.tank?r.tank+' gal'+(rg?` · ≈${n(rg)} mi towing`:''):'—')}</div>
+ <div class="acts"><button data-act="sel" data-k="${k}"${on?' aria-pressed="true"':''}>${on?'On the rig':'Show on rig'}</button><button data-act="pin" data-k="${k}" aria-pressed="${pinned}">${pinned?'Pinned':'Compare'}</button></div>
+ <details class="more" data-lz="links" data-id="${r.id}"><summary>Find listings</summary><div class="lz"></div></details>
+ <details class="more" data-lz="specs" data-id="${r.id}"><summary>Every setup, notes &amp; sources</summary><div class="lz"></div></details>
+ </article>`;
+}
+function specsHTML(r){
+ const rows=r.cfg.map((c,i)=>{const e=ev(r,c,S.P);return `<tr><td>${esc(c.e)}${c.c?' '+cfTag(c.c):''}</td><td>${c.d}</td><td>${esc(c.p||'—')}</td><td class="n">${c.a||'—'}</td><td class="n">${n(c.t)}</td><td class="n">${c.g?n(c.g):'—'}</td><td class="n">${n(e.cap)}</td><td><span class="vd ${e.v}">${VL[e.v]}</span></td><td><button class="mini" data-act="sel" data-k="${key(r,i)}">Rig</button></td></tr>`}).join('');
+ return `<div class="scroll"><table><thead><tr><th>Engine</th><th>Drive</th><th>Package</th><th class="n">Axle</th><th class="n">Tow</th><th class="n">GCWR</th><th class="n">Payload</th><th>Verdict</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${r.note?`<p>${r.note}</p>`:''}
+ ${r.iss&&r.iss.length?`<h4>Known issues</h4><ul>${r.iss.map(([t,cf])=>`<li>${t} ${cfTag(cf)}</li>`).join('')}</ul>`:''}
+ <h4>Confirming the axle ratio and package</h4><p>${AX[r.ax]||''}</p>
+ <h4>Data confidence</h4><p>Tow ${cfTag(r.conf.tow)} · Payload ${cfTag(r.conf.pay)} · Dimensions ${cfTag(r.conf.dims)}</p>
+ ${r.src&&r.src.length?`<h4>Sources</h4><ul class="src">${r.src.map(s=>SRC[s]?`<li><a href="${SRC[s][1]}">${SRC[s][0]}</a></li>`:'').join('')}</ul>`:'<p class="dim">No source checked yet for this one — treat every number as a starting point.</p>'}`;
+}
+const slugC=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+const slugA=s=>s.toLowerCase().replace(/\bf-(\d{3})\b/,'f$1').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function listingModels(r){
+ const base=(r.lm||[[r.mk,r.md]]).concat(r.tw||[]);
+ return base.map(([mk,md,note,q])=>{const o=SLUG[mk+'|'+md],ms=slugA(mk);return {mk,md,note,q:q||`${mk} ${md}`,ms,cars:o?o[0]:`${ms}-${slugC(md)}`,at:o?o[1]:`${ms}/${slugA(md)}`}});
+}
+function linksHTML(r){
+ const L=S.L,F=S.F,a=Math.max(r.y[0],F.y0),b=Math.min(r.y[1],F.y1);
+ const z=/^\d{5}$/.test(L.zip)?L.zip:'',rad=Math.max(10,num(L.rad)||150),pr=num(L.price),mi=num(L.miles),cl=/^[a-z]{2,24}$/.test(L.cl)?L.cl:'';
+ const rows=listingModels(r).map(m=>{const q=encodeURIComponent(m.q),ls=[];
+  if(m.cars)ls.push(['Cars.com',`https://www.cars.com/shopping/results/?stock_type=used&makes%5B%5D=${m.ms}&models%5B%5D=${m.cars}&year_min=${a}&year_max=${b}`+(z?`&zip=${z}&maximum_distance=${rad}`:'')+(pr?`&list_price_max=${pr}`:'')+(mi?`&mileage_max=${mi}`:'')]);
+  if(m.at)ls.push(['Autotrader',`https://www.autotrader.com/cars-for-sale/used-cars/${m.at}?startYear=${a}&endYear=${b}`+(z?`&zip=${z}&searchRadius=${rad}`:'')+(pr?`&maxPrice=${pr}`:'')]);
+  ls.push(['Facebook',`https://www.facebook.com/marketplace/search/?query=${q}&minYear=${a}&maxYear=${b}`+(pr?`&maxPrice=${pr}`:'')+(mi?`&maxMileage=${mi}`:'')+'&exact=false']);
+  if(cl)ls.push(['Craigslist',`https://${cl}.craigslist.org/search/cta?query=${q}&min_auto_year=${a}&max_auto_year=${b}`+(pr?`&max_price=${pr}`:'')+(mi?`&max_auto_miles=${mi}`:'')+(z?`&postal=${z}&search_distance=${rad}`:'')]);
+  ls.push(['eBay Motors',`https://www.ebay.com/sch/6001/i.html?_nkw=${q}`]);
+  ls.push(['Google',`https://www.google.com/search?q=${encodeURIComponent(`used ${a}-${b} ${m.q} for sale${z?' near '+z:''}`)}`]);
+  return `<div class="lrow"><b>${esc(m.mk+' '+m.md)}${m.note?` <span class="dim">(${esc(m.note)})</span>`:''}</b>${ls.map(([t,u])=>`<a href="${esc(u)}">${t}</a>`).join('')}</div>`}).join('');
+ return `<p class="dim">${a}–${b}${z?` · within ${rad} mi of ${z}`:' · add your ZIP under Filters'}${pr?` · under $${n(pr)}`:''}${mi?` · under ${n(mi)} mi`:''}</p>${rows}
+ ${r.kw?`<p class="tip">Put “${r.kw}” in a site’s keyword box — that’s what the top rating needs, and most listings never mention axle ratio.</p>`:''}<p class="dim">Sites change their link formats; if one opens empty, use its own filters or the Google link.</p>`;
+}
+// RigScout · Views: rigs, compare, saved, and the At-the-lot VIN/listing/sticker checks.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Rigs view =====
+function renderRigs(){
+ const list=evalAll();list.sort(SORTS[S.F.sort]||SORTS.fit);
+ const [h,sub]=headline(list);$('#headline').textContent=h;$('#subline').textContent=sub;
+ const g=S.sel&&getK(S.sel);
+ if(g){CUR=Object.assign(ev(g.r,g.c,S.P),{i:g.i})}
+ else{const top=[...list].sort(SORTS.fit)[0];CUR=top?top.best:null}
+ drawRig();renderTicket();rigSummary();
+ const ok=list.filter(x=>x.best.v!=='over'),over=list.filter(x=>x.best.v==='over');
+ const fitN=list.filter(x=>x.best.v==='fit').length;
+ $('#count').textContent=list.length?`${fitN} fit · ${ok.length-fitN} tight · ${over.length} over${list.length<DB.length?` · ${DB.length-list.length} hidden by filters`:''}`:'Loosen a filter to see vehicles.';
+ let html=ok.map(cardHTML).join('');
+ if(over.length){
+  const shown=S.F.all?over:(ok.length?[]:[...over].sort(SORTS.fit).slice(0,5));
+  if(shown.length)html+=`<p class="closest">${S.F.all?'Over a rating with your numbers':'Closest misses'}</p>`+shown.map(cardHTML).join('');
+  html+=`<button class="ghost" data-act="all">${S.F.all?'Hide the ones that don’t fit':`Show all ${over.length} that don’t fit — and why`}</button>`;
+ }
+ $('#list').innerHTML=html||'<p class="empty">No vehicles match these filters.</p>';
+}
+function rigSummary(){const P=S.P,T=num(P.trailer);
+ $('#rigsum').textContent=(T?`${P.tname||'Trailer'} ${n(T)} lb · ${num(P.twLb)>0?n(P.twLb)+' lb tongue':(P.type==='fw'?'20% pin':P.twPct+'% tongue')}`:'No trailer')+` · ${P.occ.length} people ${n(occW(P))} lb`}
+
+// ===== Compare =====
+function renderCompare(){
+ const items=S.pins.map(getK).filter(Boolean);$('#pinN').textContent=items.length||'';
+ const el=$('#cmp');
+ if(!items.length){el.innerHTML='<p class="empty">Pin up to three setups with the Compare button on any vehicle.</p>';return}
+ const es=items.map(({r,c,i})=>Object.assign(ev(r,c,S.P),{i}));
+ const rows=[['Verdict',e=>`<span class="vd ${e.v}">${VL[e.v]}</span>`],['Setup',e=>`${esc(e.c.e)}<br>${e.c.d}${e.c.p?' · '+esc(e.c.p):''}`],['Tow rating',e=>n(e.t)+' lb'],['Trailer use',e=>e.T?pct(e.towPct):'—'],
+  ['Payload typical / max',e=>{const p=e.c.pay||e.r.pay;return `${n(p.t)} / ${n(p.m)}`}],['Payload left',e=>`<b class="${lvl(e.used/e.cap)}">${sg(e.margin)} lb</b>`],['Tongue vs hitch limit',e=>e.T&&!e.fw?`${n(e.tw)} / ${n(e.tgLim)}`:'—'],['GCWR margin',e=>e.gm!=null?sg(e.gm)+' lb':'—'],
+  ['Curb weight',e=>e.r.curb?`${n(e.r.curb[0])}–${n(e.r.curb[1])}`:'—'],['GVWR',e=>e.r.gvwr?n(e.r.gvwr):'—'],['Wheelbase',e=>e.r.wb?e.r.wb+' in':'—'],['Seats',e=>seatTxt(e.r)],['Captain’s chairs',e=>e.r.cap?'Available':'No'],
+  ['3rd-row legroom',e=>e.r.leg3?e.r.leg3+' in':'—'],['Cargo 3rd / 2nd / max (cu ft)',e=>cargoTxt(e.r)],['MPG city / hwy',e=>mpgTxt(e.r,e.c)],['Tank / towing range',e=>e.r.tank?`${e.r.tank} gal${rangeOf(e.r,e.c)?` · ≈${n(rangeOf(e.r,e.c))} mi`:''}`:'—'],['Axle',e=>e.c.a||'—'],
+  ['Confidence',e=>`Tow ${cfTag(e.c.c||e.r.conf.tow)} Payload ${cfTag(e.r.conf.pay)}`],['Known issues',e=>(e.r.iss||[]).map(z=>z[0]).join(' ')||'—']];
+ el.innerHTML=`<div class="scroll"><table class="cmpt"><thead><tr><th></th>${es.map(e=>`<th>${title(e.r)}<br><button class="mini" data-act="unpin" data-k="${key(e.r,e.i)}">Remove</button></th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th scope="row">${l}</th>${es.map(e=>`<td>${f(e)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+// ===== Saved =====
+const stickerOv=st=>{const o={};if(!st)return o;['pay','t','g','gvwr','tg'].forEach(k=>{if(num(st[k])>0)o[k]=num(st[k])});return o};
+function renderSaved(){
+ $('#savedN').textContent=S.saved.length||'';const el=$('#savedList');
+ if(!S.saved.length){el.innerHTML='<p class="empty">Nothing saved yet. In At the lot, read a VIN or listing, check its stickers, then save it.</p>';return}
+ el.innerHTML=S.saved.map(s=>{const g=getK(s.k),ov=stickerOv(s.st),e=g?ev(g.r,g.c,S.P,ov):null,href=/^https:\/\//i.test(s.url||'')?s.url:null;
+  return `<article class="card"><div class="ch"><div><h3>${esc(s.label||'Saved vehicle')}</h3><div class="meta">${[s.price?'$'+n(s.price):'',s.miles?n(s.miles)+' mi':'',s.vin?esc(s.vin):''].filter(Boolean).join(' · ')||'No price or miles entered'}</div></div>${e?`<span class="vd ${e.v}">${VL[e.v]}</span>`:''}</div>
+  ${e?`<p class="meta">${esc(g.c.e)} · ${g.c.d}${g.c.p?' · '+esc(g.c.p):''} — ${e.reasons[0]?esc(e.reasons[0].m):'inside every rating'}${ov.pay?' (door-sticker payload)':''}</p>`:''}
+  ${s.notes?`<p>${esc(s.notes)}</p>`:''}
+  <div class="acts">${href?`<a class="btn" href="${esc(href)}">Open listing</a>`:''}<button data-act="lotload" data-id="${esc(s.id)}">Open in At the lot</button><button class="ghost" data-act="del" data-id="${esc(s.id)}">Delete</button></div></article>`}).join('');
+}
+function csv(){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const head=['Vehicle','Setup','Verdict','Price','Miles','VIN','Payload left (lb)','Trailer use','Link','Notes'];
+ const rows=S.saved.map(s=>{const g=getK(s.k),e=g?ev(g.r,g.c,S.P,stickerOv(s.st)):null;return [s.label,g?`${g.c.e} ${g.c.d} ${g.c.p||''}`:'',e?VL[e.v]:'',s.price||'',s.miles||'',s.vin||'',e?Math.round(e.margin):'',e&&e.T?pct(e.towPct):'',s.url||'',s.notes||''].map(q).join(',')});
+ return [head.map(q).join(','),...rows].join('\n')}
+
+// ===== At the lot =====
+const VT={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+const VW=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2],YC='ABCDEFGHJKLMNPRSTVWXY123456789';
+function vinCheck(v){let s=0;for(let i=0;i<17;i++){const ch=v[i],x=/\d/.test(ch)?+ch:VT[ch];if(x==null)return null;s+=x*VW[i]}const m=s%11;return m===10?'X':String(m)}
+function vinYear(v){const i=YC.indexOf(v[9]);if(i<0)return null;return 1980+i+(i<21&&/[A-Z]/.test(v[6])?30:0)}
+function decodeVin(raw){const v=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(v.length!==17)return {v,err:`${v.length} of 17 characters`};
+ if(/[IOQ]/.test(v))return {v,err:'VINs never use I, O or Q — it’s probably a 1 or 0'};
+ const cd=vinCheck(v);return {v,ok:cd===v[8],cd,w:WMI[v.slice(0,3)]||null,y:vinYear(v),plant:v[10],serial:v.slice(11)}}
+const brandMatch=(r,b)=>(GROUP[b]||[b]).some(x=>makes(r).includes(x));
+function stickerLinks(b,v){const L=[];
+ if(b==='Ford'||b==='Lincoln')L.push(['Ford window sticker (recent builds)',`https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=${v}`]);
+ if(b==='Jeep'||b==='Stellantis')L.push(['Jeep window sticker (2013+)',`https://www.jeep.com/hostd/windowsticker/getWindowStickerPdf.do?vin=${v}`]);
+ if(['Stellantis','Chrysler','Dodge','Ram'].includes(b))L.push(['Stellantis window sticker (2013+)',`https://www.chrysler.com/hostd/windowsticker/getWindowStickerPdf.do?vin=${v}`]);
+ if(b==='Kia')L.push(['Kia window sticker (2012+)',`https://www.kia.com/us/services/en/windowsticker/load/${v}`]);
+ if(b==='Hyundai')L.push(['Hyundai window sticker (2014+)',`https://www.hyundaiusa.com/var/hyundai/services/inventory/monroney.pdf?model=Palisade&vin=${v}`]);
+ return L}
+function renderVin(){const raw=$('#vin').value,out=$('#vinOut');if(!raw.trim()){out.innerHTML='';return}
+ const d=decodeVin(raw);if(d.err){out.innerHTML=`<p class="warn">${esc(d.err)}</p>`;return}
+ const b=d.w?d.w[0]:null,type=d.w?{mpv:'SUV / multipurpose',truck:'truck',bus:'passenger van',inc:'chassis / incomplete',car:'car'}[d.w[1]]:'';
+ const cands=DB.filter(r=>d.y>=r.y[0]&&d.y<=r.y[1]&&(!d.w||(brandMatch(r,b)&&(TYPES[d.w[1]]||[]).includes(r.body))));
+ const sl=b?stickerLinks(b,d.v):[];
+ out.innerHTML=`<div class="vinbox">${row('Check digit',`<b class="${d.ok?'ok':'bad'}">${d.ok?'Valid':'Fails — expected '+d.cd}</b>`)}${row('Maker',b?esc(b)+' · '+type:'Not in this tool’s maker list')}${row('Model year',d.y||'?')}${row('Plant · serial',esc(d.plant+' · '+d.serial))}</div>
+ ${d.ok?'':'<p class="dim">A failed check digit almost always means a typo (it’s enforced on North American VINs).</p>'}
+ <div class="lrow"><a href="https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${d.v}?format=json">NHTSA full decode</a><a href="https://www.nhtsa.gov/recalls?vin=${d.v}">Open recalls (NHTSA)</a>${sl.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}<a href="https://www.nicb.org/vincheck">NICB theft/salvage check</a></div>
+ <p class="dim">The window sticker is the easiest proof of axle ratio and tow package. Copy the NHTSA decode text into the box below and the tool reads engine and drive from it.</p>
+ ${cands.length?`<p>Matches in this tool:</p><div class="lrow">${cands.map(r=>`<button class="mini" data-act="lotrec" data-id="${r.id}">${title(r)}</button>`).join('')}</div>`:'<p class="dim">No vehicle in this tool matches that maker and year.</p>'}
+ ${b&&BRAND_AX[b]?`<p class="tip">${AX[BRAND_AX[b]]}</p>`:''}`;
+}
+function parseText(t){const o={};
+ const i=t.indexOf('{'),j=t.lastIndexOf('}');
+ if(i>=0&&j>i){try{const js=JSON.parse(t.slice(i,j+1)),R=js.Results&&js.Results[0];if(R&&R.Make){o.src='NHTSA decode';o.year=+R.ModelYear||null;o.h=`${R.Make} ${R.Model} ${R.Series||''} ${R.Trim||''}`;o.disp=+R.DisplacementL||null;
+  o.drive=/4WD|4x4|AWD|All/i.test(R.DriveType||'')?'4x4':(R.DriveType?'4x2':null);o.fuel=/diesel/i.test(R.FuelTypePrimary||'')?'diesel':(/hybrid/i.test((R.ElectrificationLevel||'')+(R.OtherEngineInfo||''))?'hybrid':null);
+  const v=String(js.SearchCriteria||'').replace(/^VIN:?/i,'').trim().toUpperCase();o.vin=/^[A-HJ-NPR-Z0-9]{17}$/.test(v)?v:null;return o}}catch(e){}}
+ o.src='listing text';o.h=t;
+ const ym=t.match(/\b(19[89]\d|20[0-3]\d)\b/);o.year=ym?+ym[1]:null;
+ const dm=t.match(/\b([1-8]\.\d)\s?-?\s?(l|liter|litre)?\b/i);o.disp=dm?+dm[1]:null;
+ o.drive=/\b(4x4|4wd|awd|four[- ]wheel|all[- ]wheel)\b/i.test(t)?'4x4':(/\b(4x2|2wd|rwd|fwd|rear[- ]wheel|front[- ]wheel|two[- ]wheel)\b/i.test(t)?'4x2':null);
+ o.fuel=/diesel|duramax|power ?stroke|cummins|ecodiesel/i.test(t)?'diesel':(/hybrid|powerboost|i-?force max/i.test(t)?'hybrid':null);
+ const am=t.match(/\b(3\.08|3\.15|3\.21|3\.23|3\.31|3\.42|3\.55|3\.73|3\.92|4\.10|4\.30)\b/);o.axle=am?am[1]:null;
+ o.pkg=/max(imum)?\s*trailer(ing)?|heavy[- ]duty trailer tow|hd trailer tow|max tow|tow n go|\bnht\b/i.test(t)?'max':(/trailer tow|tow(ing)? (package|pkg)|tow hitch/i.test(t)?'basic':null);
+ o.hdpp=/heavy[- ]duty payload|\bhdpp\b/i.test(t);
+ const mi=t.match(/([\d][\d,.]{0,7})\s*(k)?\s*(mi|miles)\b/i);if(mi){let m=parseFloat(mi[1].replace(/,/g,''));if(mi[2])m*=1000;if(m>=500)o.miles=Math.round(m)}
+ const pr=t.match(/\$\s?([\d,]{4,8})/);o.price=pr?+pr[1].replace(/,/g,''):null;
+ const vn=t.toUpperCase().match(/\b[A-HJ-NPR-Z0-9]{17}\b/);o.vin=vn?vn[0]:null;
+ return o}
+function matchRecs(o){const h=norm(o.h);let c=DB.filter(r=>(r.mm||[]).some(t=>h.includes(t))&&!(r.mx||[]).some(t=>h.includes(t)));
+ if(o.year){const cy=c.filter(r=>o.year>=r.y[0]&&o.year<=r.y[1]);if(cy.length)c=cy}return c}
+function matchCfg(r,o){let best=0,bs=-1e9;
+ r.cfg.forEach((c,i)=>{let s=0;const cd=/4x4|AWD/.test(c.d)?'4x4':'4x2',both=c.d.includes('/');
+  if(o.drive)s+=(both||cd===o.drive)?2:-2;
+  if(o.disp)s+=[].concat(c.disp).some(d=>Math.abs(d-o.disp)<0.06)?3:-1;
+  if(o.fuel)s+=((c.f||r.f)===o.fuel)?1:-1;
+  const isMax=/Max|Heavy-Duty Trailer|Tow N Go/i.test(c.p||''),isStd=/Standard/i.test(c.p||'');
+  if(o.pkg==='max')s+=isMax?2:(isStd?-2:0);
+  if(o.axle&&c.a)s+=c.a.split('/').includes(o.axle)?2:-1;
+  if(o.hdpp)s+=/Payload/i.test(c.p||'')?2:0;
+  if(s>bs||(s===bs&&!o.pkg&&c.t<r.cfg[best].t)){bs=s;best=i}});
+ return best}
+function setLot(k,meta){const prev=getK(S.lot.k),next=getK(k);
+ if(!prev||!next||prev.r!==next.r){S.lot.st={};['stPay','stTow','stG','stGv','stTg'].forEach(id=>{$('#'+id).value=''});if(meta)S.lot.meta={}}
+ S.lot.k=k;if(meta)S.lot.meta=Object.assign({},S.lot.meta,meta);save();fillLotSelects();renderLot();
+ const m=S.lot.meta||{};$('#svPrice').value=m.price||'';$('#svMiles').value=m.miles||''}
+function fillLotSelects(){const g=getK(S.lot.k)||getK(key(DB[0],0));
+ $('#lotRec').innerHTML=DB.map(r=>`<option value="${r.id}"${r===g.r?' selected':''}>${title(r)}</option>`).join('');
+ $('#lotCfg').innerHTML=g.r.cfg.map((c,i)=>`<option value="${i}"${i===g.i?' selected':''}>${esc(c.e)} · ${c.d}${c.p?' · '+esc(c.p):''} · ${n(c.t)} lb</option>`).join('')}
+function renderLot(){const g=getK(S.lot.k)||getK(key(DB[0],0)),st=S.lot.st||{};
+ const ph={stPay:(g.c.pay||g.r.pay).t,stTow:g.c.t,stG:g.c.g||'',stGv:g.r.gvwr||'',stTg:g.c.tg||''};
+ for(const id in ph){$('#'+id).placeholder=ph[id]?'average '+n(ph[id]):'not on file'}
+ const ov=stickerOv(st),e=ev(g.r,g.c,S.P,ov);
+ $('#stOut').innerHTML=`<div class="panel" style="margin:12px 0 0;background:var(--bg2)">${ticketHTML(e,ov)}</div>${ov.pay?'':'<p class="dim">Enter the placard payload to replace the trim average.</p>'}`}
+function stickVals(){return {pay:num($('#stPay').value),t:num($('#stTow').value),g:num($('#stG').value),gvwr:num($('#stGv').value),tg:num($('#stTg').value)}}
+function runParse(){const t=$('#paste').value.trim(),out=$('#parseOut');if(!t){out.innerHTML='';return}
+ const o=parseText(t),c=matchRecs(o);
+ const facts=[o.year&&`year ${o.year}`,o.disp&&`${o.disp}L`,o.drive,o.fuel,o.axle&&`${o.axle} axle`,o.pkg==='max'?'top tow package mentioned':o.pkg==='basic'?'basic tow package mentioned':'no tow package mentioned',o.miles&&`${n(o.miles)} mi`,o.price&&`$${n(o.price)}`,o.vin&&`VIN ${o.vin}`].filter(Boolean);
+ if(!c.length){out.innerHTML=`<p class="warn">Couldn’t match a vehicle in this tool. Read: ${esc(facts.join(', '))}.</p>`;return}
+ const r=c[0],i=matchCfg(r,o);
+ if(o.vin){$('#vin').value=o.vin;renderVin()}
+ S.lot.k=null;setLot(key(r,i),{year:o.year,miles:o.miles,price:o.price,vin:o.vin});
+ out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`}
+// RigScout · Optional host capabilities, form wiring, routing and start-up.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ===== Optional capabilities: sync (db) and Claude listing reader (sample) =====
+let ref=null,unsub=null,pushing=false,again=false,pushT=null,syncT=null,sampleFn=null,inited=false;
+const setSync=m=>{const el=$('#syncMsg');if(el)el.textContent=m};
+function queuePush(){if(!ref||!S.sync||!unsub)return;clearTimeout(pushT);pushT=setTimeout(doPush,1200)}
+async function doPush(){if(pushing){again=true;return}pushing=true;
+ try{await ref.set({v:1,ts:S.ts,P:S.P,saved:S.saved,pins:S.pins});setSync('Synced across your devices.')}catch(e){setSync('Sync write failed ('+((e&&e.code)||'error')+'); everything is still saved on this device.')}
+ pushing=false;if(again){again=false;doPush()}}
+function mergeSaved(a,b){const m=new Map();[...a,...b].forEach(x=>{const o=m.get(x.id);if(!o||(x.ts||0)>(o.ts||0))m.set(x.id,x)});return [...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0))}
+function startSync(){if(!ref||unsub)return;setSync('Connecting…');
+ syncT=setTimeout(()=>setSync('Can’t reach sync yet — still saving on this device.'),10000);
+ unsub=ref.onSnapshot(snap=>{
+  if(!snap.metadata.fromCache)clearTimeout(syncT);
+  const d=snap.exists?snap.data():null;
+  if(d&&(d.ts||0)>(S.ts||0)){
+   if(d.P)S.P=merge(clone(DEF.P),d.P);
+   S.saved=inited?(Array.isArray(d.saved)?d.saved:S.saved):mergeSaved(S.saved,Array.isArray(d.saved)?d.saved:[]);
+   if(Array.isArray(d.pins))S.pins=d.pins.slice(0,3);
+   S.ts=d.ts;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}fillRig();renderAll();
+  }else if(!inited&&!snap.metadata.fromCache&&(!d||(d.ts||0)<(S.ts||0))){setTimeout(()=>{save()},0)}
+  if(!snap.metadata.fromCache){inited=true;setSync('Synced across your devices.')}
+ },err=>{clearTimeout(syncT);unsub=null;setSync('Sync stopped ('+((err&&err.code)||'error')+') — still saving on this device.')});
+}
+async function initCaps(){const CL=window.claude;if(!CL||typeof CL.use!=='function')return;
+ try{sampleFn=await CL.use('sample');if(sampleFn)$('#aiBtn').hidden=false}catch(e){}
+ try{const db=await CL.use('db'),user=await CL.use('user'),id=user?await user.id():null;
+  if(db&&id){ref=db.doc('data/users/'+id+'/rigscout');$('#syncBox').hidden=false;$('#syncNote').hidden=false;$('#syncOn').checked=!!S.sync;if(S.sync)startSync()}}catch(e){}
+}
+async function aiParse(){const t=$('#paste').value.trim(),note=$('#aiNote'),btn=$('#aiBtn');if(!t||!sampleFn)return;
+ btn.disabled=true;note.textContent='Thinking…';
+ const cat=DB.map(r=>({id:r.id,name:title(r)+((r.tw||[]).length?' (also '+r.tw.map(x=>x[0]+' '+x[1]).join(', ')+')':''),cfg:r.cfg.map((c,i)=>`${i}: ${c.e}, ${c.d}${c.p?', '+c.p:''}${c.a?', '+c.a+' axle':''}, ${c.t} lb`)}));
+ const prompt=`You match a used-vehicle listing to a towing-spec catalog.\nReply with only JSON: {"id":string|null,"cfg":number|null,"year":number|null,"miles":number|null,"price":number|null,"towPackage":"yes"|"no"|"unknown","evidence":string,"confidence":"high"|"medium"|"low"}\nRules: id must be a catalog id whose years include the vehicle's model year; cfg is the index of the matching setup (engine and drive). If the listing doesn't say which tow package or axle it has, choose the matching setup with the LOWEST tow rating and set towPackage "unknown". evidence: the listing words that decided it, under 20 words. Never invent miles or price.\nCATALOG:\n${JSON.stringify(cat)}\nLISTING:\n${t.slice(0,6000)}`;
+ try{const j=await sampleFn.json(prompt,{modelTier:'quick'}),r=j&&byId[String(j.id)];
+  if(!r){note.textContent='Claude couldn’t match this to a vehicle in the tool.';return}
+  const ci=Number.isInteger(j.cfg)&&r.cfg[j.cfg]?j.cfg:matchCfg(r,{});
+  const pos=v=>Number.isFinite(+v)&&+v>0?Math.round(+v):null;
+  S.lot.k=null;setLot(key(r,ci),{year:pos(j.year),miles:pos(j.miles),price:pos(j.price)});
+  note.textContent=`Claude: ${title(r)} — ${r.cfg[ci].e}, ${r.cfg[ci].d}${r.cfg[ci].p?', '+r.cfg[ci].p:''}. Tow package: ${String(j.towPackage||'unknown')}. Confidence: ${String(j.confidence||'?')}.${j.evidence?' Evidence: “'+String(j.evidence).slice(0,160)+'”':''}`;
+ }catch(e){const c=e&&e.code;note.textContent=({not_granted:'Claude access wasn’t allowed for this page.',sampling_disabled:'Claude isn’t available on this account.',rate_limited:'Claude is busy — try again in a bit.',invalid_json:'Claude’s answer didn’t parse — try once more.'})[c]||'Couldn’t read it with Claude right now.';if(c==='not_granted'||c==='sampling_disabled')btn.hidden=true}
+ finally{btn.disabled=false}}
+
+// ===== Rig form =====
+function occRows(){$('#occList').innerHTML=S.P.occ.map((o,i)=>`<div class="occ"><input aria-label="Name" data-o="n" data-i="${i}" value="${esc(o.n)}" maxlength="20"><input aria-label="Weight (lb)" type="number" inputmode="numeric" min="0" data-o="w" data-i="${i}" value="${num(o.w)}"><label class="tg"><input type="checkbox" data-o="kid" data-i="${i}"${o.kid?' checked':''}> Under 13</label><button type="button" class="ghost mini" data-o="del" data-i="${i}" aria-label="Remove">×</button></div>`).join('')}
+function fillRig(){const P=S.P;$('#tname').value=P.tname;$('#trailer').value=num(P.trailer);$('#ttype').value=P.type;$('#tlen').value=num(P.tlen)||'';$('#twPct').value=P.twPct;$('#twLb').value=num(P.twLb)||'';$('#cargo').value=num(P.cargo);$('#hitch').value=num(P.hitch);$('#acc').value=num(P.acc);$('#thresh').value=P.thresh;$('#tgPct').value=P.tgPct;$('#best').checked=!!P.best;outs();occRows()}
+function outs(){const P=S.P;$('#twOut').textContent=P.type==='fw'?'(fifth-wheel pin uses 20%)':`${P.twPct}% of trailer`;$('#thOut').textContent=`${P.thresh}% of rating`;$('#tgOut').textContent=`${P.tgPct}% of tow rating`}
+function readRig(){const P=S.P;P.tname=$('#tname').value.slice(0,40);P.trailer=Math.max(0,num($('#trailer').value));P.type=$('#ttype').value;P.tlen=num($('#tlen').value);P.twPct=num($('#twPct').value);P.twLb=num($('#twLb').value);P.cargo=num($('#cargo').value);P.hitch=num($('#hitch').value);P.acc=num($('#acc').value);P.thresh=num($('#thresh').value);P.tgPct=num($('#tgPct').value);P.best=$('#best').checked?1:0;outs()}
+// ===== Filters form =====
+const BCH=[['','All'],['suv','3-row SUVs'],['hdsuv','HD SUVs'],['van','Vans'],['truck','Pickups'],['hdtruck','HD pickups'],['xover','Crossovers'],['minivan','Minivans']];
+function fillFilters(){const F=S.F,L=S.L;
+ $('#bodyChips').innerHTML=BCH.map(([k,l])=>`<button class="chip" data-b="${k}" aria-pressed="${k?F.bodies.includes(k):!F.bodies.length}">${l}</button>`).join('');
+ const ys=[];for(let y=2000;y<=2026;y++)ys.push(y);
+ $('#y0').innerHTML=ys.map(y=>`<option${y===F.y0?' selected':''}>${y}</option>`).join('');$('#y1').innerHTML=ys.map(y=>`<option${y===F.y1?' selected':''}>${y}</option>`).join('');
+ $('#q').value=F.q;$('#ftow').value=F.tow||'';$('#fmpg').value=F.mpg||'';$('#fleg').value=F.leg3||'';$('#fcargo').value=F.cargo3||'';$('#fcap').checked=!!F.cap;$('#fawd').checked=!!F.awd;
+ ['gas','diesel','hybrid'].forEach(f=>$('#f'+f).checked=!!F.fuel[f]);$('#sort').value=F.sort;
+ $('#zip').value=L.zip;$('#rad').value=L.rad;$('#lprice').value=L.price||'';$('#lmiles').value=L.miles||'';$('#cl').value=L.cl}
+function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0];F.q=$('#q').value.slice(0,60);F.tow=num($('#ftow').value);F.mpg=num($('#fmpg').value);F.leg3=num($('#fleg').value);F.cargo3=num($('#fcargo').value);F.cap=$('#fcap').checked?1:0;F.awd=$('#fawd').checked?1:0;
+ ['gas','diesel','hybrid'].forEach(f=>F.fuel[f]=$('#f'+f).checked?1:0);F.sort=$('#sort').value;
+ L.zip=$('#zip').value.replace(/\D/g,'').slice(0,5);L.rad=num($('#rad').value)||150;L.price=num($('#lprice').value);L.miles=num($('#lmiles').value);L.cl=$('#cl').value.toLowerCase().replace(/[^a-z]/g,'').slice(0,24)}
+
+// ===== Render scheduling, routing, events =====
+let rq=0;const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));
+function renderAll(){renderRigs();renderCompare();renderSaved();renderLot()}
+function schedule(){if(rq)return;rq=1;raf(()=>{rq=0;renderAll()})}
+function route(){const v=(location.hash||'#rigs').slice(1),ok=['rigs','lot','compare','saved'].includes(v)?v:'rigs';
+ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig()}
+function pin(k){const i=S.pins.indexOf(k);if(i>=0)S.pins.splice(i,1);else{S.pins.push(k);if(S.pins.length>3)S.pins.shift()}save();schedule()}
+document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[data-b],[data-w],[data-o="del"]');if(!b)return;
+ if(b.dataset.b!==undefined){const k=b.dataset.b,F=S.F;if(!k)F.bodies=[];else{const i=F.bodies.indexOf(k);i>=0?F.bodies.splice(i,1):F.bodies.push(k)}save();fillFilters();schedule();return}
+ if(b.dataset.w!==undefined){S.P.trailer=num(b.dataset.w);$('#trailer').value=S.P.trailer;save();schedule();return}
+ if(b.dataset.o==='del'){S.P.occ.splice(+b.dataset.i,1);occRows();save();schedule();return}
+ const a=b.dataset.act,k=b.dataset.k;
+ if(a==='sel'){S.sel=k;save(false);schedule();if(matchMedia('(max-width:999px)').matches)$('#fig').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(a==='pin'||a==='unpin')pin(k);
+ else if(a==='all'){S.F.all=S.F.all?0:1;save(false);schedule()}
+ else if(a==='lotrec'){const r=byId[b.dataset.id];if(r)setLot(key(r,matchCfg(r,{})))}
+ else if(a==='lotload'){const s=S.saved.find(x=>x.id===b.dataset.id);if(s){S.lot.k=s.k;S.lot.st=Object.assign({},s.st);S.lot.meta={vin:s.vin,price:s.price,miles:s.miles};$('#stPay').value=s.st.pay||'';$('#stTow').value=s.st.t||'';$('#stG').value=s.st.g||'';$('#stGv').value=s.st.gvwr||'';$('#stTg').value=s.st.tg||'';$('#vin').value=s.vin||'';$('#svUrl').value=s.url||'';$('#svNotes').value=s.notes||'';save();fillLotSelects();renderVin();renderLot();location.hash='#lot'}}
+ else if(a==='del'){if(b.dataset.armed){S.saved=S.saved.filter(x=>x.id!==b.dataset.id);save();renderSaved()}else{b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
+});
+$('#list').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||!d.dataset.lz)return;const r=byId[d.dataset.id];if(r)$('.lz',d).innerHTML=d.dataset.lz==='links'?linksHTML(r):specsHTML(r)},true);
+$('#rigedit').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.o){const o=S.P.occ[+t.dataset.i];if(!o)return;if(t.dataset.o==='n')o.n=t.value.slice(0,20);else if(t.dataset.o==='w')o.w=num(t.value);else if(t.dataset.o==='kid')o.kid=t.checked?1:0}
+ else readRig();save();schedule()});
+$('#addOcc').addEventListener('click',()=>{S.P.occ.push({n:'Person',w:150,kid:0});occRows();save();schedule()});
+$('#rigReset').addEventListener('click',()=>{S.P=clone(DEF.P);fillRig();save();schedule()});
+$('#fpanel').addEventListener('input',()=>{readFilters();save();schedule()});
+$('#sort').addEventListener('change',()=>{readFilters();save();schedule()});
+$('#fBtn').addEventListener('click',()=>{const p=$('#fpanel');p.hidden=!p.hidden;$('#fBtn').setAttribute('aria-expanded',String(!p.hidden))});
+$('#fReset').addEventListener('click',()=>{S.F=clone(DEF.F);S.L=clone(DEF.L);fillFilters();save();schedule()});
+$('#vin').addEventListener('input',renderVin);
+$('#parseBtn').addEventListener('click',runParse);
+$('#aiBtn').addEventListener('click',aiParse);
+$('#lotRec').addEventListener('change',e=>{const r=byId[e.target.value];if(r)setLot(key(r,matchCfg(r,{})))});
+$('#lotCfg').addEventListener('change',e=>{const g=getK(S.lot.k)||getK(key(DB[0],0));setLot(key(g.r,+e.target.value))});
+['stPay','stTow','stG','stGv','stTg'].forEach(id=>$('#'+id).addEventListener('input',()=>{S.lot.st=stickVals();save(false);renderLot()}));
+$('#svBtn').addEventListener('click',()=>{const g=getK(S.lot.k)||getK(key(DB[0],0)),m=S.lot.meta||{},url=$('#svUrl').value.trim(),v=decodeVin($('#vin').value);
+ const item={id:'s'+Date.now().toString(36),ts:Date.now(),k:key(g.r,g.i),label:`${m.year||''} ${g.r.mk} ${g.r.md}`.trim(),vin:v.err?null:v.v,price:num($('#svPrice').value)||null,miles:num($('#svMiles').value)||null,url:/^https:\/\//i.test(url)?url:'',notes:$('#svNotes').value.slice(0,300),st:stickVals()};
+ S.saved.unshift(item);save();renderSaved();$('#svMsg').textContent=url&&!item.url?'Saved — the link was left off because it doesn’t start with https://.':'Saved to your list.'});
+$('#csvBtn').addEventListener('click',async()=>{const t=csv();try{await navigator.clipboard.writeText(t);$('#csvMsg').textContent='Copied — paste into a spreadsheet.'}catch(e){$('#csvMsg').textContent='Copy was blocked here; select the text below.';$('#savedList').insertAdjacentHTML('afterbegin',`<textarea readonly>${esc(t)}</textarea>`)}});
+$('#syncOn').addEventListener('change',e=>{S.sync=e.target.checked?1:0;save(false);if(S.sync)startSync();else{if(unsub){unsub();unsub=null}inited=false;setSync('Sync off — saving on this device only.')}});
+window.addEventListener('hashchange',route);
+try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
+if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
+fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
+})();
+</script>
+</body>
+</html>
