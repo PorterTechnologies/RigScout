@@ -34,9 +34,22 @@
    <div class="ticket" id="ticket"></div>
    <details class="rigedit" id="rigedit"><summary><span>Your rig</span><span class="rigsum" id="rigsum"></span></summary>
     <div class="fields">
+     <div class="tfind" data-own>
+      <label class="f">Pick your trailer<select id="tpick"></select></label>
+      <div class="vinrow"><label class="f">…or look it up by VIN<input id="tvin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17-character trailer VIN"></label><button id="tvinBtn" type="button">Look up</button></div>
+      <div id="tinfo" class="tinfo"></div>
+     </div>
      <div class="two"><label class="f">Trailer<input id="tname" maxlength="40" placeholder="Name (optional)"></label><label class="f">Loaded weight (lb)<input id="trailer" type="number" inputmode="numeric" min="0" step="100"></label></div>
      <div class="chips" id="tpre" aria-label="Trailer weight presets"><button class="chip mini" data-w="8500">8,500 lb</button><button class="chip mini" data-w="7000">7,000</button><button class="chip mini" data-w="5000">5,000</button><button class="chip mini" data-w="3500">3,500</button><button class="chip mini" data-w="0">No trailer</button></div>
      <div class="two"><label class="f">Hitch<select id="ttype"><option value="tt">Bumper-pull</option><option value="fw">Fifth wheel</option></select></label><label class="f">Trailer length (ft)<input id="tlen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+     <details class="more" id="tlab"><summary>Weights from the trailer’s labels</summary>
+      <div class="fgrid" data-own style="margin-top:6px">
+       <label class="f">GVWR (lb)<input id="tlG" type="number" inputmode="numeric" min="0"></label>
+       <label class="f">Dry weight / UVW (lb)<input id="tlU" type="number" inputmode="numeric" min="0"></label>
+       <label class="f">Dry hitch weight (lb)<input id="tlH" type="number" inputmode="numeric" min="0"></label>
+      </div>
+      <div id="tlOut" class="tlout"></div>
+     </details>
      <label class="f">Tongue weight <output id="twOut"></output><input id="twPct" type="range" min="8" max="16" step="0.5"></label>
      <label class="f">Measured tongue weight (lb, overrides %)<input id="twLb" type="number" inputmode="numeric" min="0" placeholder="Weigh it if you can"></label>
      <fieldset><legend>Who rides (lb) — sample weights, set yours</legend><div id="occList"></div><button id="addOcc" type="button" class="ghost mini">Add person</button></fieldset>
@@ -80,7 +93,7 @@
 </section>
 <section class="view" id="v-lot" hidden>
  <div class="lead"><h2>At the lot</h2><p class="sub">VIN first, then the listing, then the stickers on the actual vehicle — they overrule every average in this tool.</p></div>
- <div class="panel"><h3>Check the VIN</h3><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div id="vinOut"></div></div>
+ <div class="panel"><h3>Check the VIN</h3><div class="vinrow"><label class="f">17-character VIN<input id="vin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="vinLook" type="button" class="pri">Look up</button></div><p class="meta">Look up sends only the VIN to NHTSA’s free public decoder.</p><div id="vinNet"></div><div id="vinOut"></div></div>
  <div class="panel"><h3>Read the listing</h3><label class="f">Paste a listing description or the NHTSA decode text<textarea id="paste" spellcheck="false"></textarea></label>
   <div class="acts" style="margin-top:8px"><button id="parseBtn" class="pri" type="button">Read it</button><button id="aiBtn" type="button" hidden>Read it with Claude</button></div><p id="aiNote" class="meta"></p><div id="parseOut"></div></div>
  <div class="panel"><h3>Check the door stickers</h3>
@@ -117,7 +130,7 @@
   <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
  </details>
  <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
- <p>RigScout v1.1 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>.</p>
+ <p>RigScout v1.2 · vehicle data compiled November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
  <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
 </footer>
 </main>

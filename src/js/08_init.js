@@ -43,7 +43,7 @@ async function aiParse(){const t=$('#paste').value.trim(),note=$('#aiNote'),btn=
 
 // ===== Rig form =====
 function occRows(){$('#occList').innerHTML=S.P.occ.map((o,i)=>`<div class="occ"><input aria-label="Name" data-o="n" data-i="${i}" value="${esc(o.n)}" maxlength="20"><input aria-label="Weight (lb)" type="number" inputmode="numeric" min="0" data-o="w" data-i="${i}" value="${num(o.w)}"><label class="tg"><input type="checkbox" data-o="kid" data-i="${i}"${o.kid?' checked':''}> Under 13</label><button type="button" class="ghost mini" data-o="del" data-i="${i}" aria-label="Remove">×</button></div>`).join('')}
-function fillRig(){const P=S.P;$('#tname').value=P.tname;$('#trailer').value=num(P.trailer);$('#ttype').value=P.type;$('#tlen').value=num(P.tlen)||'';$('#twPct').value=P.twPct;$('#twLb').value=num(P.twLb)||'';$('#cargo').value=num(P.cargo);$('#hitch').value=num(P.hitch);$('#acc').value=num(P.acc);$('#thresh').value=P.thresh;$('#tgPct').value=P.tgPct;$('#best').checked=!!P.best;outs();occRows()}
+function fillRig(){const P=S.P;$('#tname').value=P.tname;$('#trailer').value=num(P.trailer);$('#ttype').value=P.type;$('#tlen').value=num(P.tlen)||'';$('#twPct').value=P.twPct;$('#twLb').value=num(P.twLb)||'';$('#cargo').value=num(P.cargo);$('#hitch').value=num(P.hitch);$('#acc').value=num(P.acc);$('#thresh').value=P.thresh;$('#tgPct').value=P.tgPct;$('#best').checked=!!P.best;outs();occRows();fillTrailer()}
 function outs(){const P=S.P;$('#twOut').textContent=P.type==='fw'?'(fifth-wheel pin uses 20%)':`${P.twPct}% of trailer`;$('#thOut').textContent=`${P.thresh}% of rating`;$('#tgOut').textContent=`${P.tgPct}% of tow rating`}
 function readRig(){const P=S.P;P.tname=$('#tname').value.slice(0,40);P.trailer=Math.max(0,num($('#trailer').value));P.type=$('#ttype').value;P.tlen=num($('#tlen').value);P.twPct=num($('#twPct').value);P.twLb=num($('#twLb').value);P.cargo=num($('#cargo').value);P.hitch=num($('#hitch').value);P.acc=num($('#acc').value);P.thresh=num($('#thresh').value);P.tgPct=num($('#tgPct').value);P.best=$('#best').checked?1:0;outs()}
 // ===== Filters form =====
@@ -61,7 +61,7 @@ function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').val
 
 // ===== Render scheduling, routing, events =====
 let rq=0;const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));
-function renderAll(){renderRigs();renderCompare();renderSaved();renderLot()}
+function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer()}
 function schedule(){if(rq)return;rq=1;raf(()=>{rq=0;renderAll()})}
 function route(){const v=(location.hash||'#rigs').slice(1),ok=['rigs','lot','compare','saved'].includes(v)?v:'rigs';
  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig()}
@@ -74,12 +74,16 @@ document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[
  if(a==='sel'){S.sel=k;save(false);schedule();if(matchMedia('(max-width:999px)').matches)$('#fig').scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='pin'||a==='unpin')pin(k);
  else if(a==='all'){S.F.all=S.F.all?0:1;save(false);schedule()}
+ else if(a==='vin2trailer'){$('#tvin').value=decodeVin($('#vin').value).v;$('#rigedit').open=true;location.hash='#rigs';lookTrailer();setTimeout(()=>$('#tvin').scrollIntoView({block:'center'}),60)}
+ else if(a==='tclass'){const g=S.P.tdec&&S.P.tdec.gv;if(g&&g.hi){S.P.trailer=g.hi;fillRig();save();schedule()}}
+ else if(a==='tlabel'){const g=num((S.P.tl||{}).g);if(g){S.P.trailer=g;fillRig();save();schedule()}}
+ else if(a==='tcat')pickTrailer(b.dataset.id,true);
  else if(a==='lotrec'){const r=byId[b.dataset.id];if(r)setLot(key(r,matchCfg(r,{})))}
- else if(a==='lotload'){const s=S.saved.find(x=>x.id===b.dataset.id);if(s){S.lot.k=s.k;S.lot.st=Object.assign({},s.st);S.lot.meta={vin:s.vin,price:s.price,miles:s.miles};$('#stPay').value=s.st.pay||'';$('#stTow').value=s.st.t||'';$('#stG').value=s.st.g||'';$('#stGv').value=s.st.gvwr||'';$('#stTg').value=s.st.tg||'';$('#vin').value=s.vin||'';$('#svUrl').value=s.url||'';$('#svNotes').value=s.notes||'';save();fillLotSelects();renderVin();renderLot();location.hash='#lot'}}
+ else if(a==='lotload'){const s=S.saved.find(x=>x.id===b.dataset.id);if(s){S.lot.k=s.k;S.lot.st=Object.assign({},s.st);S.lot.meta={vin:s.vin,price:s.price,miles:s.miles};$('#stPay').value=s.st.pay||'';$('#stTow').value=s.st.t||'';$('#stG').value=s.st.g||'';$('#stGv').value=s.st.gvwr||'';$('#stTg').value=s.st.tg||'';$('#vin').value=s.vin||'';$('#vinNet').innerHTML='';$('#svUrl').value=s.url||'';$('#svNotes').value=s.notes||'';save();fillLotSelects();renderVin();renderLot();location.hash='#lot'}}
  else if(a==='del'){if(b.dataset.armed){S.saved=S.saved.filter(x=>x.id!==b.dataset.id);save();renderSaved()}else{b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
 });
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||!d.dataset.lz)return;const r=byId[d.dataset.id];if(r)$('.lz',d).innerHTML=d.dataset.lz==='links'?linksHTML(r):specsHTML(r)},true);
-$('#rigedit').addEventListener('input',e=>{const t=e.target;
+$('#rigedit').addEventListener('input',e=>{const t=e.target;if(t.closest('[data-own]'))return;
  if(t.dataset.o){const o=S.P.occ[+t.dataset.i];if(!o)return;if(t.dataset.o==='n')o.n=t.value.slice(0,20);else if(t.dataset.o==='w')o.w=num(t.value);else if(t.dataset.o==='kid')o.kid=t.checked?1:0}
  else readRig();save();schedule()});
 $('#addOcc').addEventListener('click',()=>{S.P.occ.push({n:'Person',w:150,kid:0});occRows();save();schedule()});
@@ -88,7 +92,14 @@ $('#fpanel').addEventListener('input',()=>{readFilters();save();schedule()});
 $('#sort').addEventListener('change',()=>{readFilters();save();schedule()});
 $('#fBtn').addEventListener('click',()=>{const p=$('#fpanel');p.hidden=!p.hidden;$('#fBtn').setAttribute('aria-expanded',String(!p.hidden))});
 $('#fReset').addEventListener('click',()=>{S.F=clone(DEF.F);S.L=clone(DEF.L);fillFilters();save();schedule()});
-$('#vin').addEventListener('input',renderVin);
+$('#vin').addEventListener('input',()=>{renderVin();$('#vinNet').innerHTML=''});
+$('#vinLook').addEventListener('click',lookVehicle);
+$('#tvinBtn').addEventListener('click',lookTrailer);
+const onEnter=f=>e=>{if(e.key==='Enter'){e.preventDefault();f()}};
+$('#vin').addEventListener('keydown',onEnter(lookVehicle));
+$('#tvin').addEventListener('keydown',onEnter(lookTrailer));
+$('#tpick').addEventListener('change',e=>pickTrailer(e.target.value));
+$('#tlab').addEventListener('input',()=>{readLabels();save();renderTrailer()});
 $('#parseBtn').addEventListener('click',runParse);
 $('#aiBtn').addEventListener('click',aiParse);
 $('#lotRec').addEventListener('change',e=>{const r=byId[e.target.value];if(r)setLot(key(r,matchCfg(r,{})))});
@@ -102,4 +113,4 @@ $('#syncOn').addEventListener('change',e=>{S.sync=e.target.checked?1:0;save(fals
 window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
-fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
+fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();

@@ -35,7 +35,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 
 // ===== State (this browser; optional sync) =====
 const LS='rigscout.v1';
-const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0},
+const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0,tpick:'',tvin:'',tdec:null,tl:{g:0,u:0,h:0}},
  F:{bodies:[],y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,q:'',sort:'fit',all:0},
  L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}}};
 const clone=o=>JSON.parse(JSON.stringify(o));

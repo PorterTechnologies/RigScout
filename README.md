@@ -16,13 +16,16 @@ Listing sites filter by price and mileage. None of them filter by payload, tongu
   - seating, with kids under 13 in back rows
 
   Every miss says why. Every number group carries a confidence tag and its sources.
-- **At the lot.** Checks a VIN's check digit, model year and maker, and links to the NHTSA decode, open recalls, NICB and window-sticker lookups. You can paste a listing or the NHTSA decode to match the exact setup, or type in the door-sticker numbers to re-run the math on the real vehicle.
+- **Your trailer.** Pick a typical size (from a pop-up to a 40-ft fifth wheel) or one of ten popular family floorplans, each with factory specs for one model year. You can also look the trailer up by VIN, or enter the numbers from its own labels (GVWR, dry weight, hitch weight). Loaded weight defaults to the GVWR, the most the trailer can weigh.
+- **At the lot.** Looks up a VIN with NHTSA's public decoder and loads the matching setup. It also checks the check digit, model year and maker offline, and links to open recalls, NICB and window-sticker lookups. You can paste a listing or the NHTSA decode text, or type in the door-sticker numbers to re-run the math on the real vehicle.
 - **Compare and Saved.** Pin up to three setups side by side. A saved vehicle is re-checked every time you change your rig.
 - **Listing search.** Pre-filled searches for Cars.com, Autotrader, Facebook Marketplace, Craigslist and eBay. RigScout narrows by spec, and the listing sites do the rest.
 
 ## Privacy
 
-No accounts, no analytics or tracking scripts, no third-party requests. Your rig, filters and saved list stay in your browser's `localStorage`. The page's Content-Security-Policy allows only its own script (pinned by SHA-256) and fonts from its own folder, so the browser enforces this. It isn't just a promise in a README. Outbound links send no referrer.
+No accounts, no analytics or tracking scripts. Your rig, filters and saved list stay in your browser's `localStorage`.
+
+The page talks to exactly one outside service: NHTSA's public VIN decoder (`vpic.nhtsa.dot.gov`). It sends only the VIN, and only when you press Look up. The page's Content-Security-Policy allows only that endpoint, its own script (pinned by SHA-256) and fonts from its own folder. The browser enforces this, so it isn't just a promise in a README. Outbound links send no referrer.
 
 ## Build and test
 
@@ -39,7 +42,7 @@ python -m playwright install chromium
 pytest -q
 ```
 
-The tests serve the build from `/vibecoded/RigScout/` at phone and desktop sizes. A test fails on any page error, console error, CSP violation or off-origin request.
+The tests serve the build from `/vibecoded/RigScout/` at phone and desktop sizes, with NHTSA answers faked so they run offline. A test fails on any page error, console error, CSP violation or off-origin request.
 
 ## Layout
 
@@ -57,9 +60,12 @@ tests/test_ui.py
 
 Each push to `main` runs [publish.yml](.github/workflows/publish.yml): build, test, then commit `dist/` to the `site` branch. WordPress.com GitHub Deployments watches `site` and copies it to `/vibecoded/RigScout` on portertech.llc. A change that fails the tests never reaches the site.
 
-## Vehicle data
+## Vehicle and trailer data
 
-The specs live in `src/js/02_vehicles.js`: one record per generation and one config per engine, drive and tow package. Each record lists its sources and a confidence tag per number group (verified, partly verified, owner-reported, unverified). If you spot a wrong number, open an issue and include a source; a factory towing-guide page is best.
+- **Vehicles** live in `src/js/02_vehicles.js`: one record per generation and one config per engine, drive and tow package. Each record lists its sources and a confidence tag per number group (verified, partly verified, owner-reported, unverified).
+- **Trailers** live in `src/js/03_trailers.js`. Each catalog entry is one floorplan in one model year, with its source page. Trailer weights shift every model year, and sources disagree even within one year, so the trailer's own labels always win.
+
+If you spot a wrong number, open an issue and include a source. A factory spec page is best.
 
 ## Optional host features
 

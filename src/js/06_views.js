@@ -82,11 +82,13 @@ function renderVin(){const raw=$('#vin').value,out=$('#vinOut');if(!raw.trim()){
  ${cands.length?`<p>Matches in this tool:</p><div class="lrow">${cands.map(r=>`<button class="mini" data-act="lotrec" data-id="${r.id}">${title(r)}</button>`).join('')}</div>`:'<p class="dim">No vehicle in this tool matches that maker and year.</p>'}
  ${b&&BRAND_AX[b]?`<p class="tip">${AX[BRAND_AX[b]]}</p>`:''}`;
 }
+// One NHTSA vPIC result (pasted JSON or a live lookup) -> the facts the matcher reads.
+function fromNhtsa(R,vin){const o={src:'NHTSA decode'};o.year=+R.ModelYear||null;o.h=`${R.Make} ${R.Model} ${R.Series||''} ${R.Trim||''}`;o.disp=+R.DisplacementL||null;
+ o.drive=/4WD|4x4|AWD|All/i.test(R.DriveType||'')?'4x4':(R.DriveType?'4x2':null);o.fuel=/diesel/i.test(R.FuelTypePrimary||'')?'diesel':(/hybrid/i.test((R.ElectrificationLevel||'')+(R.OtherEngineInfo||''))?'hybrid':null);
+ const v=String(vin||'').trim().toUpperCase();o.vin=/^[A-HJ-NPR-Z0-9]{17}$/.test(v)?v:null;return o}
 function parseText(t){const o={};
  const i=t.indexOf('{'),j=t.lastIndexOf('}');
- if(i>=0&&j>i){try{const js=JSON.parse(t.slice(i,j+1)),R=js.Results&&js.Results[0];if(R&&R.Make){o.src='NHTSA decode';o.year=+R.ModelYear||null;o.h=`${R.Make} ${R.Model} ${R.Series||''} ${R.Trim||''}`;o.disp=+R.DisplacementL||null;
-  o.drive=/4WD|4x4|AWD|All/i.test(R.DriveType||'')?'4x4':(R.DriveType?'4x2':null);o.fuel=/diesel/i.test(R.FuelTypePrimary||'')?'diesel':(/hybrid/i.test((R.ElectrificationLevel||'')+(R.OtherEngineInfo||''))?'hybrid':null);
-  const v=String(js.SearchCriteria||'').replace(/^VIN:?/i,'').trim().toUpperCase();o.vin=/^[A-HJ-NPR-Z0-9]{17}$/.test(v)?v:null;return o}}catch(e){}}
+ if(i>=0&&j>i){try{const js=JSON.parse(t.slice(i,j+1)),R=js.Results&&js.Results[0];if(R&&R.Make)return fromNhtsa(R,String(js.SearchCriteria||'').replace(/^VIN:?/i,''))}catch(e){}}
  o.src='listing text';o.h=t;
  const ym=t.match(/\b(19[89]\d|20[0-3]\d)\b/);o.year=ym?+ym[1]:null;
  const dm=t.match(/\b([1-8]\.\d)\s?-?\s?(l|liter|litre)?\b/i);o.disp=dm?+dm[1]:null;
@@ -126,10 +128,12 @@ function renderLot(){const g=getK(S.lot.k)||getK(key(DB[0],0)),st=S.lot.st||{};
  $('#stOut').innerHTML=`<div class="panel" style="margin:12px 0 0;background:var(--bg2)">${ticketHTML(e,ov)}</div>${ov.pay?'':'<p class="dim">Enter the placard payload to replace the trim average.</p>'}`}
 function stickVals(){return {pay:num($('#stPay').value),t:num($('#stTow').value),g:num($('#stG').value),gvwr:num($('#stGv').value),tg:num($('#stTg').value)}}
 function runParse(){const t=$('#paste').value.trim(),out=$('#parseOut');if(!t){out.innerHTML='';return}
- const o=parseText(t),c=matchRecs(o);
+ applyParsed(parseText(t),out)}
+// Match parsed facts to a vehicle and setup, load it into the sticker check, and say what was read.
+function applyParsed(o,out){const c=matchRecs(o);
  const facts=[o.year&&`year ${o.year}`,o.disp&&`${o.disp}L`,o.drive,o.fuel,o.axle&&`${o.axle} axle`,o.pkg==='max'?'top tow package mentioned':o.pkg==='basic'?'basic tow package mentioned':'no tow package mentioned',o.miles&&`${n(o.miles)} mi`,o.price&&`$${n(o.price)}`,o.vin&&`VIN ${o.vin}`].filter(Boolean);
- if(!c.length){out.innerHTML=`<p class="warn">Couldn’t match a vehicle in this tool. Read: ${esc(facts.join(', '))}.</p>`;return}
+ if(!c.length){out.innerHTML=`<p class="warn">Couldn’t match a vehicle in this tool. Read: ${esc(facts.join(', '))}.</p>`;return false}
  const r=c[0],i=matchCfg(r,o);
  if(o.vin){$('#vin').value=o.vin;renderVin()}
  S.lot.k=null;setLot(key(r,i),{year:o.year,miles:o.miles,price:o.price,vin:o.vin});
- out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`}
+ out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`;return true}

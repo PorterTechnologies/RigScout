@@ -10,6 +10,7 @@ violations, and any request that leaves the page's own origin.
 """
 import functools
 import http.server
+import json
 import os
 import re
 import subprocess
@@ -24,6 +25,29 @@ ROOT = Path(__file__).resolve().parents[1]
 SUBPATH = 'vibecoded/RigScout'
 REPO_URL = 'https://github.com/PorterTechnologies/RigScout'
 VIEWPORTS = {'phone': (390, 844), 'desktop': (1280, 900)}
+VPIC = 'https://vpic.nhtsa.dot.gov/**'
+
+_VT = {**{str(d): d for d in range(10)}, 'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 'H': 8,
+       'J': 1, 'K': 2, 'L': 3, 'M': 4, 'N': 5, 'P': 7, 'R': 9, 'S': 2, 'T': 3, 'U': 4, 'V': 5, 'W': 6,
+       'X': 7, 'Y': 8, 'Z': 9}
+_VW = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2]
+
+
+def vin(stem):
+    """Fill the check digit ('?' in position 9) of a made-up VIN."""
+    cd = sum(_VT[c] * w for c, w in zip(stem.replace('?', '0'), _VW)) % 11
+    return stem.replace('?', 'X' if cd == 10 else str(cd))
+
+
+def nhtsa(page, results):
+    """Answer NHTSA vPIC requests with canned decodes, keyed by VIN."""
+    def answer(route):
+        v = route.request.url.split('/DecodeVinValues/')[1].split('?')[0]
+        body = {'Count': 1, 'Message': 'Results returned successfully', 'SearchCriteria': f'VIN:{v}',
+                'Results': [{'ErrorCode': '0', 'ErrorText': '0 - VIN decoded clean.', **results.get(v, {})}]}
+        route.fulfill(status=200, content_type='application/json', body=json.dumps(body),
+                      headers={'Access-Control-Allow-Origin': '*'})
+    page.route(VPIC, answer)
 
 WATCH_CSP = """
 window.__csp = [];
@@ -151,6 +175,7 @@ def test_first_load(watched):
     # Host-only features stay hidden on the public site.
     for sel in ('#aiBtn', '#syncBox', '#syncNote'):
         assert page.locator(sel).is_hidden(), sel
+    assert page.locator('#tpick option').count() > 20
     src = page.locator('footer a', has_text='Source code')
     assert src.get_attribute('href') == REPO_URL
     assert 'AGPL' in page.text_content('footer')
@@ -238,3 +263,96 @@ def test_artifact_build_is_self_contained(browser, tmp_path):
         w.assert_clean()
     finally:
         w.close()
+
+
+def test_trailer_picker_and_labels(watched):
+    page = watched.open(watched.base)
+    page.evaluate("document.querySelector('#rigedit').open = true")
+    page.select_option('#tpick', 'jf28bhs-22')
+    settle(page)
+    assert page.input_value('#trailer') == '8850'
+    assert page.input_value('#tname') == 'Jayco Jay Flight 28BHS'
+    assert 'the 8,850-lb Jayco Jay Flight 28BHS' in page.text_content('#headline')
+    info = page.inner_text('#tinfo')
+    assert 'GVWR 8,850' in info and 'Verified' in info and '33′ 4″' in info
+    page.select_option('#tpick', 's-bigfw')
+    settle(page)
+    assert page.input_value('#ttype') == 'fw' and page.input_value('#trailer') == '14500'
+    assert 'big fifth wheel' in page.text_content('#headline')
+    page.evaluate("document.querySelector('#tlab').open = true")
+    page.fill('#tlG', '9000')
+    page.fill('#tlU', '6900')
+    page.fill('#tlH', '800')
+    settle(page)
+    assert 'Cargo capacity 2,100' in page.inner_text('#tlOut')
+    click(page, '#tlOut button[data-act=tlabel]')
+    assert page.input_value('#trailer') == '9000'
+    page.reload()
+    page.wait_for_function("document.querySelector('#trailer').value === '9000'")
+    assert page.input_value('#tlG') == '9000'
+    watched.assert_clean()
+
+
+def test_trailer_vin_lookup(watched):
+    tv = vin('5ZT2WDTB?NA012345')
+    page = watched.page
+    nhtsa(page, {tv: {'Make': 'FOREST RIVER, INC.', 'Model': 'Wildwood', 'ModelYear': '2022',
+                      'VehicleType': 'TRAILER', 'BodyClass': 'Trailer', 'TrailerType': 'Ball Type Pull',
+                      'TrailerBodyType': 'Travel Trailer', 'TrailerLength': '33',
+                      'GVWR': 'Class 2H: 9,001 - 10,000 lb (4,082 - 4,536 kg)'}})
+    watched.open(watched.base)
+    page.evaluate("document.querySelector('#rigedit').open = true")
+    page.fill('#tvin', tv)
+    click(page, '#tvinBtn')
+    page.wait_for_function("document.querySelector('#tinfo').innerText.includes('Forest River Wildwood')")
+    settle(page)
+    assert page.input_value('#tname') == '2022 Forest River Wildwood'
+    assert page.input_value('#tlen') == '33' and page.input_value('#ttype') == 'tt'
+    click(page, '#tinfo button[data-act=tclass]')
+    assert page.input_value('#trailer') == '10000'
+    click(page, '#tinfo button[data-act=tcat]')
+    assert page.input_value('#trailer') == '9595'
+    info = page.inner_text('#tinfo')
+    assert 'from NHTSA' in info and '2022 Forest River Wildwood 26DBUD' in info
+    watched.assert_clean()
+
+
+def test_vehicle_vin_lookup(watched):
+    car, camper = vin('1FMJU1JT?KEA12345'), vin('4YDT2822?KB012345')
+    page = watched.page
+    nhtsa(page, {car: {'Make': 'FORD', 'Model': 'Expedition', 'ModelYear': '2019', 'Series': 'XLT',
+                       'DriveType': '4WD/4-Wheel Drive/4x4', 'DisplacementL': '3.5', 'EngineCylinders': '6',
+                       'FuelTypePrimary': 'Gasoline', 'VehicleType': 'MULTIPURPOSE PASSENGER VEHICLE (MPV)',
+                       'BodyClass': 'Sport Utility Vehicle (SUV)/Multi-Purpose Vehicle (MPV)',
+                       'GVWR': 'Class 2E: 6,001 - 7,000 lb (2,722 - 3,175 kg)'},
+                 camper: {'Make': 'KEYSTONE RV COMPANY', 'Model': 'Springdale', 'ModelYear': '2019',
+                          'VehicleType': 'TRAILER', 'BodyClass': 'Trailer', 'TrailerLength': '32'}})
+    watched.open(watched.base + '#lot')
+    page.fill('#vin', car)
+    click(page, '#vinLook')
+    page.wait_for_function("document.querySelector('#vinNet').innerText.includes('From the NHTSA decode')")
+    net = page.inner_text('#vinNet')
+    assert 'NHTSA: 2019 Ford Expedition XLT' in net and 'GVWR class 2E' in net
+    rec = page.eval_on_selector('#lotRec', 'e => e.options[e.selectedIndex].text')
+    assert 'Expedition' in rec, rec
+    page.fill('#vin', camper)
+    assert page.inner_text('#vinNet') == ''
+    click(page, '#vinLook')
+    page.wait_for_selector('#vinNet button[data-act=vin2trailer]')
+    click(page, '#vinNet button[data-act=vin2trailer]')
+    page.wait_for_function("document.querySelector('#tname').value === '2019 Keystone Springdale'")
+    assert page.evaluate('location.hash') == '#rigs'
+    assert page.input_value('#tvin') == camper
+    watched.assert_clean()
+
+
+def test_lookup_offline_falls_back(watched):
+    page = watched.page
+    page.route(VPIC, lambda r: r.abort())
+    watched.open(watched.base + '#lot')
+    page.fill('#vin', vin('1FMJU1JT?KEA12345'))
+    click(page, '#vinLook')
+    page.wait_for_function("document.querySelector('#vinNet').innerText.includes('Couldn’t reach NHTSA')")
+    assert 'NHTSA full decode' in page.inner_text('#vinOut')
+    watched.problems = [p for p in watched.problems if 'Failed to load resource' not in p]
+    watched.assert_clean()

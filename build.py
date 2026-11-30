@@ -95,6 +95,7 @@ def render(target: str) -> str:
            "style-src 'unsafe-inline'; "
            "font-src 'self'; "
            "img-src data:; "
+           "connect-src https://vpic.nhtsa.dot.gov; "
            "base-uri 'none'; "
            "form-action 'none'")
     values = {

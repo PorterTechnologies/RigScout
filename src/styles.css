@@ -134,3 +134,9 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media(max-width:600px){table{font-size:13px}}
+.vinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tfind,.tinfo{display:grid;gap:10px}
+.tinfo:empty,.tlout:empty{display:none}
+.tcard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;font-size:15px}
+.tcard p{margin:0}
+.tlout{display:grid;gap:8px;justify-items:start;margin-top:8px}
