@@ -1,0 +1,1792 @@
+{
+ "batch": "B1",
+ "records": [
+  {
+   "id": "tahoe15",
+   "setups": [
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Maximum Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat15t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2015 catalog prints 2WD 8,500 lb (Max Trailering Pkg = 3.42 axle + trailer brake controller; LS/LT add rear air leveling, 4WD adds 2-speed Autotrac). Edmunds 2015 LT 2WD also 'up to 8,500' with GVWR 7,100 and max payload 1,752. 2015 GCWR not found."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Maximum Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat15t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2015 catalog prints 4WD 8,300 lb. GM Canada 2015 brochure agrees (8,500/8,300). 2015 GCWR not found."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": null,
+     "tongue_limit": 660,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cc15t2",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com lists 2015 LS 2WD weight-distributing hitch max 6,600 lb / 660 lb tongue and dead-weight hitch 5,000 lb / 500 lb; no 'max trailering' figure. Base axle 3.08 per GM Canada 2015 brochure (3.08 std, 3.42 with Max Trailering Pkg)."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": null,
+     "tongue_limit": 640,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cc15t4",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com 2015 LS 4WD: weight-distributing hitch 6,400 lb / 640 lb tongue; dead-weight 5,000 / 500 lb. Axle per GM Canada 2015 brochure."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same 8,600 lb in 2016, 2017, 2018, 2019, 2020 catalogs; GCWR 14,000 printed in the 2017, 2019 and 2020 GM guides (2016/2018 GCWR inferred from same table only, not printed in a 2016/2018 source I could read). 2018+ engine is L83 with 6-speed (2018+ some trims 8-speed); GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same 8,400 lb in 2016-2020 catalogs; GCWR 14,000 in 2017/2019/2020 guides. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "LT (Z71 Off-Road Pkg / Z71 Midnight Edition)",
+     "package": "Z71 Off-Road Pkg",
+     "axle": "3.42",
+     "tow": 8400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat17t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2016 and 2017 catalogs list 4WD 8,400 lb 'with Max Trailering Package, Z71 Off-Road Package or Z71 Midnight Edition'. Z71 has 3.42 axle but no trailer brake controller. 2018-2020 catalogs still list Z71 with 3.42 axle but don't name it in the tow table (GM guides rate all 3.42 5.3L 4WD at 8,400) - not separately confirmed for 2018-2020."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same in 2016-2020 catalogs and 2017/2019/2020 guides. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "Same in 2016-2020 catalogs and 2017/2019/2020 guides. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2018,
+      2020
+     ],
+     "engine": "6.2L EcoTec3 V8 (L86)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST 6.2L Performance Pkg; Premier Plus Edition (2019-2020)",
+     "package": "6.2L package (incl. trailer brake controller)",
+     "axle": "3.23",
+     "tow": 8400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "6.2L first offered on Tahoe for 2018 (RST Performance Pkg, 10-speed); 2018, 2019, 2020 catalogs all print 8,400 lb. GCWR from 2019/2020 guides. Not offered 2015-2017. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2018,
+      2020
+     ],
+     "engine": "6.2L EcoTec3 V8 (L86)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST 6.2L Performance Pkg; Premier Plus Edition (2019-2020)",
+     "package": "6.2L package (incl. trailer brake controller)",
+     "axle": "3.23",
+     "tow": 8100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2018-2020 catalogs print 8,100 lb; GCWR from 2019/2020 guides. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2019,
+      2019
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Special Service Vehicle (5W4, fleet)",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1708,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up19ssv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Fleet-only Tahoe SSV. GVWR 7,300; FGAWR 3,600 / RGAWR 4,100; payload 1,670 (40/20/40) or 1,708 (40/40); curb 5,602/5,564. Guide's chassis text says 'up to 6,300 lb' with an SAE Class II hitch - conflicts with the 6,400 table value."
+    },
+    {
+     "years": [
+      2019,
+      2019
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Special Service Vehicle (5W4, fleet)",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": "3.42",
+     "tow": 8400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1708,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up19ssv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Fleet SSV with NHT (GU6 3.42 axle required). Same weights as standard SSV row."
+    },
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Police Pursuit Vehicle (9C1, fleet)",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 4000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6800,
+     "payload_max": 1588,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up17ppv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Police 9C1 2WD: 'Trailer may weigh up to 4,000 pounds' with SAE Class II hitch, 2-in receiver. GVWR 6,800; FGAWR 3,250 / RGAWR 3,700; payload 1,550-1,588; curb 5,185-5,223. Common on the used/auction market."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": "7,100 lb (2WD) - 7,300 lb (4WD) retail; SSV 4WD 7,300; PPV 2WD 6,800",
+    "payload_range": "1,670-1,752 lb US sources (Edmunds 2015 LT 2WD 1,752; 2019 SSV 4WD 1,670-1,708); GM Canada 2015 brochure lists max 1,792 (2WD) / 1,755 (4WD)",
+    "curb_range": "5,308 lb (2015 LT 2WD, Edmunds) - 5,602 lb (2019 SSV 4WD)",
+    "source": "b1ed15t",
+    "note": "GVWR 4WD from Cars.com 2015 LS 4WD (b1cc15t4) and 2019 SSV (b1up19ssv); payload/curb also from b1up19ssv and b1cat15ca."
+   },
+   "not_found": [
+    "2015 GCWR (any setup): 2015 trailering guide's Tahoe page not retrievable",
+    "Z71 Off-Road Pkg 4WD rating for 2018-2020 not separately printed (only 2016-2017 catalogs name Z71)",
+    "Tongue/hitch limits for 2015 beyond Cars.com dead-weight/WD figures",
+    "Retail payload by engine/drive for 2016-2020 (catalogs don't print payload)",
+    "Fifth-wheel/gooseneck: not applicable (SUV)"
+   ],
+   "confirming_sources": [
+    "b1cat15ca",
+    "b1cat16t",
+    "b1cat17t",
+    "b1cat18t",
+    "b1cat19t",
+    "b1cat20t",
+    "b1gm17",
+    "b1gm19",
+    "b1cc15t2",
+    "b1cc15t4"
+   ]
+  },
+  {
+   "id": "sub15",
+   "setups": [
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Maximum Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat15s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2015 catalog: 2WD 8,300 lb; Max Trailering Pkg adds 3.42 axle + trailer brake controller. GCWR not found for 2015."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Maximum Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat15s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2015 catalog: 4WD 8,000 lb. Edmunds 2015 LT 4WD: up to 8,000, GVWR 7,500, max payload 1,796, curb 5,775."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": null,
+     "tongue_limit": 630,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cc15s2",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com 2015 LS 2WD: WD hitch 6,300 lb / 630 lb tongue; dead-weight 5,000 / 500. Axle per GM Canada 2015 brochure."
+    },
+    {
+     "years": [
+      2015,
+      2015
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 600,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cc15s4",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Cars.com 2015 LS 4WD: WD hitch 6,000 / 600 lb tongue; dead-weight 5,000 / 500."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2016 and 2017 catalogs and 2017 GM guide (GCWR 14,000). GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm17",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2016/2017 catalogs and 2017 guide. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2017
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "LT (Z71 Off-Road Pkg / Z71 Midnight Edition)",
+     "package": "Z71 Off-Road Pkg",
+     "axle": "3.42",
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat17s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2016 catalog: '4WD: 8,000 lbs. with Max Trailering Package or Z71 Off-Road Package'; 2017 adds Z71 Midnight Edition. Z71 not available with Max Trailering Pkg (no trailer brake controller)."
+    },
+    {
+     "years": [
+      2019,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2019 and 2020 guides + 2019 catalog. 2020 GM Upfitter 1FL guide (fleet LS) confirms 8,300 at 3.42 and GCWR 14,000 (L83, 6-speed). GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2019,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg",
+     "axle": "3.42",
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2019/2020 guides + 2019 catalog. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2020,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Z71 Off-Road Pkg",
+     "package": "Z71 Off-Road Pkg",
+     "axle": "3.42",
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up20sub",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "GM Upfitter 2020 Suburban guide: 4WD 3.42 axle 'with NHT or Z71' = 8,000 lb; GCWR 14,000 'only available with NHT or Z71'. 2019 catalog: Max Trailering Pkg not available with Z71 (Z71 has 3.42 axle) - 2018-2019 Z71 rating not separately printed."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": 7300,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "6,300 in 2016 catalog, 2017/2019/2020 guides, 2019 catalog, 2020 1FL guide (GVWR 7,300, payload 1,690, curb 5,586). 2018 confirmed only by Cars.com (2018 LS 2WD WD-hitch 6,300 / 630 lb, dead-weight 5,000 / 500). GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2016,
+      2020
+     ],
+     "engine": "5.3L EcoTec3 V8 (L83, FlexFuel)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard",
+     "axle": "3.08",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 12000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "6,000 in 2016 catalog, 2017/2019/2020 guides, 2020 1FL guide (GVWR 7,500, payload 1,650, curb 5,822). 2018 confirmed only by Cars.com (2018 LS/Premier 4WD WD-hitch 6,000 / 600 lb). GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2019,
+      2020
+     ],
+     "engine": "6.2L EcoTec3 V8 (L86)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST 6.2L Performance Pkg / Premier Plus Edition",
+     "package": "6.2L package (incl. trailer brake controller)",
+     "axle": "3.23",
+     "tow": 8100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2019 catalog and 2019/2020 guides. Cars.com 2018 Suburban Premier lists only the 5.3L, so 6.2L appears to start 2019 on Suburban (2018 6.2L not found in any source). GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    },
+    {
+     "years": [
+      2019,
+      2020
+     ],
+     "engine": "6.2L EcoTec3 V8 (L86)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST 6.2L Performance Pkg / Premier Plus Edition",
+     "package": "6.2L package (incl. trailer brake controller)",
+     "axle": "3.23",
+     "tow": 7900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 600,
+     "source": "b1gm20",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2019 catalog and 2019/2020 guides. GM guide (2017/2019/2020): weight-carrying hitch limited to 5,000 lb trailer / 600 lb tongue; weight-distributing hitch + sway control required above 600 lb tongue; tongue 10-15% of trailer up to 1,000 lb, within RGAWR/GVWR. Trailer brakes required above 2,000 lb."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": "7,300 lb (2WD) - 7,500 lb (4WD)",
+    "payload_range": "1,650-1,796 lb (2020 1FL: 1,690 2WD / 1,650 4WD; Edmunds 2015 LT 4WD 1,796); GM Canada 2015 brochure: 1,754 (2WD) / 1,725 (4WD)",
+    "curb_range": "5,586 lb (2020 1FL 2WD) - 5,822 lb (2020 1FL 4WD); Edmunds 2015 LT 4WD 5,775",
+    "source": "b1up20sub",
+    "note": "Also b1ed15s, b1cc15s2/b1cc15s4 (GVWR), b1cat15ca (Canadian payload)."
+   },
+   "not_found": [
+    "2018 Max Trailering Pkg ratings (no 2018 Suburban catalog or 2018 guide table readable; 2017 and 2019 both print 8,300/8,000)",
+    "2018 6.2L availability/rating on Suburban",
+    "2015 GCWR",
+    "Z71 rating for 2018-2019 not separately printed",
+    "Retail payload by trim for 2016-2019"
+   ],
+   "confirming_sources": [
+    "b1cat15ca",
+    "b1cat16s",
+    "b1cat17s",
+    "b1cat19s",
+    "b1gm19",
+    "b1ed15s",
+    "b1cc18s2",
+    "b1cc18s4",
+    "b1cc18sp4"
+   ]
+  },
+  {
+   "id": "tahoe21",
+   "setups": [
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7400,
+     "payload_max": 1834,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021 and 2023 catalogs print 8,400; 2022 and 2024 confirmed by Cars.com LS 2WD (max 8,400, GVWR 7,400, GCWR 14,000). Max payload 1,834 from 2023 catalog payload table (2WD row inferred from flattened text, matches app). MTP = Advanced Trailering Pkg + extra-capacity cooling (+2-speed Autotrac on 4WD). Axle not printed; GM fleet guides for 2021 list 3.23 (GU5) as the only 5.3L ratio. Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": 1746,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021/2023 catalogs 8,200; 2022 (Cars.com LS 4WD, Edmunds Z71) and 2024 (Cars.com LS 4WD, Edmunds Z71) 8,200. GVWR 7,500, GCWR 14,000 (Cars.com). Payload max 1,746 (2023 catalog; Edmunds 2022/2024 Z71 also 1,746). Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST Performance / Premier / High Country",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7400,
+     "payload_max": 1671,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021/2023 catalogs 8,300; 2022 and 2024 Cars.com High Country 2WD 8,300 (GVWR 7,400, GCWR 14,000). Payload 1,671 (2023 catalog). Note: 6.2L L87 is subject to NHTSA recall 25V-274. Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST Performance / Premier / High Country / Z71 Off-Road Performance",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": 1616,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021/2023 catalogs 8,100; 2022 and 2024 Cars.com High Country 4WD 8,100 (GVWR 7,500, GCWR 14,000). Payload 1,616 (2023 catalog). Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x2",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog prints 8,200 both with and without Max Trailering Pkg (MTP's extra-capacity cooling not included with Duramax; diesel was late availability)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x2",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": 1717,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2023 catalog: 8,200 standard and with MTP. Payload 1,717 (2023 catalog table, inferred mapping)."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x4",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog prints 8,000 with and without MTP."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x4",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": 1625,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2023 catalog: 8,000 with and without MTP. Payload 1,625 (inferred mapping)."
+    },
+    {
+     "years": [
+      2021,
+      2023
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7400,
+     "payload_max": null,
+     "tongue_limit": 790,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,900; 2022 Cars.com LS 2WD WD-hitch limit 7,900 / 790 lb tongue. 2024 standard rating not confirmed."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 770,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,700; Cars.com 2022 and 2024 LS 4WD WD-hitch 7,700 / 770 lb tongue."
+    },
+    {
+     "years": [
+      2021,
+      2023
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7400,
+     "payload_max": null,
+     "tongue_limit": 780,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,800; 2022 Cars.com High Country 2WD WD-hitch 7,800 / 780 lb. 2024 not confirmed."
+    },
+    {
+     "years": [
+      2021,
+      2023
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 760,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23t",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,600; 2022 Cars.com High Country 4WD WD-hitch 7,600 / 760 lb. 2024 not confirmed."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Police Pursuit Vehicle (9C1, fleet)",
+     "package": "Standard",
+     "axle": "3.23",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7200,
+     "payload_max": 1600,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up21ppv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Police 9C1: 6,000 lb 2WD and 4WD, SAE Class IV hitch with 2-in receiver. GVWR 7,200; FGAWR 3,300 / RGAWR 4,300; payload 1,600; curb 5,529-5,542."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Police Pursuit Vehicle (9C1, fleet)",
+     "package": "Standard",
+     "axle": "3.23",
+     "tow": 6000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7400,
+     "payload_max": 1610,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1up21ppv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Police 9C1 4WD: GVWR 7,400; FGAWR 3,500 / RGAWR 4,300; payload 1,610; curb 5,717-5,730."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": "7,400 lb (2WD) - 7,500 lb (4WD)",
+    "payload_range": "1,616-1,834 lb (2023 catalog max by engine/drive: 2WD 5.3 1,834 / 6.2 1,671 / 3.0 1,717; 4WD 5.3 1,746 / 6.2 1,616 / 3.0 1,625)",
+    "curb_range": "5,356 lb (2022 LS 2WD, Cars.com) - 5,661 lb (2022/2024 Z71 4WD, Edmunds); High Country as-specced to 5,636",
+    "source": "b1cat23t",
+    "note": "GVWR/curb from b1cc22t2, b1cc22t4, b1ed22t, b1ed24t; payload mapping inferred from flattened 2023 catalog text (4WD 5.3L 1,746 confirmed by Edmunds)."
+   },
+   "not_found": [
+    "Retail axle ratios (catalogs don't print them; fleet guides show 3.23 for 5.3L)",
+    "GCWR for 3.0L Duramax",
+    "Duramax ratings for 2022 and 2024 (no 2022/2024 catalog or guide readable; third-party pages only show 5.3L/6.2L)",
+    "Standard (non-MTP) 5.3L 2WD and 6.2L ratings for 2024",
+    "2021-2024 GM trailering guide Tahoe page (guides on chevrolet.com truncate before the Suburban/Tahoe table)",
+    "Tongue limit with MTP (Cars.com WD-hitch figures appear to be for the standard rating)"
+   ],
+   "confirming_sources": [
+    "b1cat21t",
+    "b1cc21t2",
+    "b1cc22t2",
+    "b1cc22t4",
+    "b1cc22thc2",
+    "b1cc22thc4",
+    "b1cc24t2",
+    "b1cc24t4",
+    "b1cc24thc2",
+    "b1cc24thc4",
+    "b1ed22t",
+    "b1ed24t"
+   ]
+  },
+  {
+   "id": "sub21",
+   "setups": [
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": 1750,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021 and 2023 catalogs 8,300; 2022 Cars.com LS 2WD, 2023 Edmunds LS/Fleet 2WD, 2024 Cars.com LS 2WD all 8,300. GVWR 7,500, GCWR 14,000 (Cars.com). Payload 1,750 (2023 catalog; also Edmunds 2023 LS 2WD and GM 2021 1FL guide). 2021 GM 1FL guide: axle 3.23 (only ratio listed), SAE Class IV hitch. Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7700,
+     "payload_max": 1759,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog: '5.3L 4WD: 8,100 lbs. with Max Trailering Package'; GM 2021 1FL fleet guide table also 8,100 (its narrative says 8,200 - internal conflict). GVWR 7,700, payload 1,759 (1FL)."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7700,
+     "payload_max": 1759,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2023 catalog 4WD row reads 8,000 with MTP (column mapping inferred from flattened text); Cars.com 2022 LS 4WD, 2024 LS 4WD and 2024 Z71 = 8,000; Edmunds 2023 LS 4WD = 8,000. CONFLICT: Edmunds lists 8,100 for Z71 4WD in 2022, 2023 and 2024. GVWR 7,700, GCWR 14,000; payload 1,759. Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST Performance / Premier / High Country",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 8200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": 1612,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021/2023 catalogs 8,200; Cars.com 2022 and 2024 High Country 2WD 8,200 (GVWR 7,500, GCWR 14,000). Payload 1,612 (2023 catalog). 6.2L L87 subject to recall 25V-274. Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST Performance / Premier / High Country / Z71 Off-Road Performance",
+     "package": "Max Trailering Pkg (NHT)",
+     "axle": null,
+     "tow": 7900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7700,
+     "payload_max": 1612,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2021/2023 catalogs 7,900; Cars.com 2022 and 2024 High Country 4WD 7,900; Edmunds 2023 High Country 4WD 7,900 (GVWR 7,700, payload 1,612, curb 6,016). GCWR 14,000 (Cars.com). Cars.com (2021, 2022, 2024 LS): dead-weight hitch 5,000 lb trailer / 500 lb tongue; weight-distributing hitch tongue = 10% of the WD trailer limit."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x2",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog: 8,000 standard and with MTP (late availability)."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x2",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 8000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": 1625,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2023 catalog: 8,000 standard and with MTP. Payload 1,625 (inferred mapping)."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x4",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 7800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog: 7,800 standard and with MTP."
+    },
+    {
+     "years": [
+      2023,
+      2023
+     ],
+     "engine": "3.0L Duramax turbo-diesel I6 (LM2)",
+     "disp": 3.0,
+     "fuel": "diesel",
+     "drive": "4x4",
+     "config": "",
+     "package": "Any (MTP adds no tow rating)",
+     "axle": null,
+     "tow": 7800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": 1539,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": false,
+     "note": "2023 catalog: 7,800. Payload 1,539 (inferred mapping)."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 780,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,800; GM 2021 1FL guide 7,800 (narrative confirms); Cars.com 2022 and 2024 LS 2WD WD-hitch 7,800 / 780 lb."
+    },
+    {
+     "years": [
+      2021,
+      2024
+     ],
+     "engine": "5.3L V8 (L84, DFM)",
+     "disp": 5.3,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7700,
+     "payload_max": null,
+     "tongue_limit": 760,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021/2023 catalogs 7,600; GM 2021 1FL 7,600; Cars.com 2022 and 2024 LS 4WD WD-hitch 7,600 / 760 lb."
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog."
+    },
+    {
+     "years": [
+      2023,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7500,
+     "payload_max": null,
+     "tongue_limit": 770,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2023 catalog; Cars.com 2024 High Country 2WD WD-hitch 7,700 / 770 lb. (Cars.com 2022 High Country 2WD shows 7,600 - conflicting, so 2022 left unconfirmed.)"
+    },
+    {
+     "years": [
+      2021,
+      2021
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "b1cat21s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2021 catalog."
+    },
+    {
+     "years": [
+      2023,
+      2024
+     ],
+     "engine": "6.2L V8 (L87)",
+     "disp": 6.2,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "RST / Premier / High Country",
+     "package": "Standard (no MTP)",
+     "axle": null,
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14000,
+     "gvwr": 7700,
+     "payload_max": null,
+     "tongue_limit": 740,
+     "tongue_limit_no_wd": 500,
+     "source": "b1cat23s",
+     "tier": "archived-manufacturer",
+     "aligned": true,
+     "note": "2023 catalog; Cars.com 2024 High Country 4WD WD-hitch 7,400 / 740 lb. (Cars.com 2022 HC 4WD shows 7,600 - conflicting.)"
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": "7,500 lb (2WD) - 7,700 lb (4WD)",
+    "payload_range": "1,539-1,759 lb (2023 catalog: 2WD 5.3 1,750 / 6.2 1,612 / 3.0 1,625; 4WD 5.3 1,759 / 6.2 1,612 / 3.0 1,539)",
+    "curb_range": "5,500 lb (2022 LS 2WD) - 6,016 lb (2023 High Country 4WD, Edmunds)",
+    "source": "b1cat23s",
+    "note": "GVWR from b1up21sub/b1cc22s2/b1cc22s4; 5.3L payloads also confirmed by b1up21sub and b1ed23sls2/b1ed23sls4; 6.2L 4WD payload by b1ed23shc."
+   },
+   "not_found": [
+    "Retail axle ratios (fleet 1FL guide lists 3.23 only)",
+    "GCWR for 3.0L Duramax",
+    "Duramax ratings for 2022 and 2024",
+    "6.2L standard (non-MTP) ratings for 2022 (Cars.com conflicts with catalogs)",
+    "2021-2024 GM trailering guide Suburban/Tahoe page (truncated in every copy reached)"
+   ],
+   "confirming_sources": [
+    "b1cat21s",
+    "b1up21sub",
+    "b1cc22s2",
+    "b1cc22s4",
+    "b1cc22shc2",
+    "b1cc22shc4",
+    "b1cc24s2",
+    "b1cc24s4",
+    "b1cc24sz71",
+    "b1cc24shc2",
+    "b1cc24shc4",
+    "b1ed22s",
+    "b1ed23sls2",
+    "b1ed23sls4",
+    "b1ed23shc",
+    "b1ed24s"
+   ]
+  }
+ ],
+ "sources": {
+  "b1gm20": [
+   "GM 2020 Chevrolet Trailering Guide, Suburban/Tahoe trailer weight ratings table and Tahoe/Suburban hitch notes (copy hosted on FifthWheelSt)",
+   "https://FifthWheelSt.com/documents/silverado/2020-chevrolet-trailering-guide.pdf"
+  ],
+  "b1gm19": [
+   "GM 2019 Chevrolet Trailering Guide, Suburban/Tahoe trailer weight ratings table and hitch notes (copy hosted on FifthWheelSt)",
+   "https://FifthWheelSt.com/documents/silverado/2019-chevrolet-trailering-guide.pdf"
+  ],
+  "b1gm17": [
+   "GM 2017 Chevrolet Trailering Guide, p. 13 Tahoe/Suburban trailer weight ratings and hitch notes (copy hosted on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2017/07/2017-Chevrolet-Trailering-Towing-Guide.pdf"
+  ],
+  "b1cat15t": [
+   "Chevrolet 2015 Tahoe catalog (Apr 2014), trailer weight rating and Maximum Trailering Package (dealer-hosted copy)",
+   "https://pictures.dealer.com/gengraschevy/0d77cc360a0d02b701e3bddb33a5366b.pdf"
+  ],
+  "b1cat15s": [
+   "Chevrolet 2015 Suburban catalog (Apr 2014), trailer weight rating and Maximum Trailering Package (dealer-hosted copy)",
+   "https://pictures.dealer.com/gengraschevy/0d7773620a0d02b701e3bddb7b464c58.pdf"
+  ],
+  "b1cat15ca": [
+   "GM Canada 2015 Tahoe/Suburban brochure (May 2014): max towing, max payload, axle ratios 3.08/3.42 (Canadian-market document, dealer-hosted)",
+   "https://pictures.dealer.com/nicholsonchevtc/06e6c6c80a0d02b70038c403b3c5bc66.pdf"
+  ],
+  "b1cat16t": [
+   "Chevrolet 2016 Tahoe catalog, trailer weight rating table (copy on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2017/07/2016-Chevrolet-Tahoe.pdf"
+  ],
+  "b1cat16s": [
+   "Chevrolet 2016 Suburban catalog, trailer weight rating table (copy on auto-brochures.com)",
+   "https://www.auto-brochures.com/makes/Chevrolet/Suburban/Chevrolet_US%20Suburban_2016.pdf"
+  ],
+  "b1cat17t": [
+   "Chevrolet 2017 Tahoe catalog (Oct 2016), trailer weight rating table (copy on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2017/07/2017-Chevrolet-Tahoe.pdf"
+  ],
+  "b1cat17s": [
+   "Chevrolet 2017 Suburban catalog (Oct 2016), trailer weight rating table (copy on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2017/07/2017-Chevrolet-Suburban.pdf"
+  ],
+  "b1cat18t": [
+   "Chevrolet 2018 Tahoe catalog (Jul 2017), maximum trailer weight ratings (copy on autoipacket CDN)",
+   "https://s3.amazonaws.com/cdn.autoipacket.com/brochures/chevrolet/2018/2018-tahoe.pdf"
+  ],
+  "b1cat19t": [
+   "Chevrolet 2019 Tahoe catalog (Aug 2018), maximum trailer weight ratings (copy on auto-brochures.com)",
+   "https://www.auto-brochures.com/makes/Chevrolet/Tahoe/Chevrolet_US%20Tahoe_2019.pdf"
+  ],
+  "b1cat19s": [
+   "Chevrolet 2019 Suburban catalog (Aug 2018), maximum trailer weight ratings (dealer-hosted copy)",
+   "https://pictures.dealer.com/davewhitechevroletsylvania/779177070a0e0ca3664f2f8f7e2e2882.pdf"
+  ],
+  "b1cat20t": [
+   "Chevrolet 2020 Tahoe catalog (Aug 2019), maximum trailer weight ratings (copy on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2019/09/2020-Chevrolet-Tahoe.pdf"
+  ],
+  "b1cat21t": [
+   "Chevrolet 2021 Tahoe catalog (Aug 2020), maximum trailer weight ratings (copy on xr793.com)",
+   "https://xr793.com/wp-content/uploads/2020/09/2021-Chevrolet-Tahoe.pdf"
+  ],
+  "b1cat21s": [
+   "Chevrolet 2021 Suburban catalog, maximum trailer weight ratings (copy on pakwheels CDN)",
+   "https://cache2.pakwheels.com/system/brochures/699/original/Chevrolet-Suburban-2021-USA.pdf"
+  ],
+  "b1cat23t": [
+   "Chevrolet 2023 Tahoe eBrochure (Sep 2022), maximum trailering weight ratings and payload tables (copy on dealereprocess CDN)",
+   "https://cdn.dealereprocess.org/cdn/brochures/chevrolet/2023-tahoe.pdf"
+  ],
+  "b1cat23s": [
+   "Chevrolet 2023 Suburban brochure (Nov 2022), maximum trailering weight ratings and payload tables (dealer-hosted copy)",
+   "https://pictures.dealer.com/snyderchevroletcoinc/e4fb3b840a0e09a74e480395fa4ad442.pdf"
+  ],
+  "b1up19ssv": [
+   "GM Upfitter 2019 Tahoe 4x4 Special Service (5W4) specification guide: trailering, GVWR, payload, curb",
+   "https://www.gmupfitter.com/wp-content/uploads/2021/09/2019-Tahoe-4x4-Special-Service-5W4.pdf"
+  ],
+  "b1up17ppv": [
+   "GM Upfitter 2017 Tahoe 9C1 2WD Police specification guide: trailering, GVWR, payload, curb",
+   "https://www.gmupfitter.com/wp-content/uploads/2021/07/Tahoe-9C1-2WD-Specification-Guide-2017.pdf"
+  ],
+  "b1up20sub": [
+   "GM Upfitter 2020 Suburban 1FL specification guide: trailering by axle, GCWR, GVWR, payload, curb",
+   "https://www.gmupfitter.com/wp-content/uploads/2021/05/2020-Suburban-1FL-7.pdf"
+  ],
+  "b1up21sub": [
+   "GM Upfitter 2021 Suburban 1FL Municipal specification guide: trailering, GVWR, payload, curb, axle",
+   "https://www.gmupfitter.com/wp-content/uploads/2021/05/2021-Suburban-1FL-Municipal-Specification-Guide-52421.pdf"
+  ],
+  "b1up21ppv": [
+   "GM Upfitter 2021 Police Tahoe 9C1 Municipal specification guide: trailering, GVWR, payload, curb, axle",
+   "https://www.gmupfitter.com/wp-content/uploads/2021/07/2021-Police-Tahoe-9C1-Municipal-Specification-Guide_v01272021.pdf"
+  ],
+  "b1ed15t": [
+   "Edmunds, 2015 Chevrolet Tahoe LT 2WD features & specs",
+   "https://www.edmunds.com/chevrolet/tahoe/2015/st-200674800/features-specs"
+  ],
+  "b1ed15s": [
+   "Edmunds, 2015 Chevrolet Suburban LT 4WD features & specs",
+   "https://www.edmunds.com/chevrolet/suburban/2015/st-200676793/features-specs"
+  ],
+  "b1ed22t": [
+   "Edmunds, 2022 Chevrolet Tahoe features & specs (Z71 4WD 5.3L shown)",
+   "https://www.edmunds.com/chevrolet/tahoe/2022/features-specs"
+  ],
+  "b1ed24t": [
+   "Edmunds, 2024 Chevrolet Tahoe features & specs (Z71 4WD 5.3L shown)",
+   "https://www.edmunds.com/chevrolet/tahoe/2024/features-specs"
+  ],
+  "b1ed22s": [
+   "Edmunds, 2022 Chevrolet Suburban Z71 4WD features & specs",
+   "https://www.edmunds.com/chevrolet/suburban/2022/st-401909170/features-specs"
+  ],
+  "b1ed23sls2": [
+   "Edmunds, 2023 Chevrolet Suburban LS 2WD features & specs",
+   "https://www.edmunds.com/chevrolet/suburban/2023/st-401946919/features-specs"
+  ],
+  "b1ed23sls4": [
+   "Edmunds, 2023 Chevrolet Suburban LS 4WD features & specs",
+   "https://www.edmunds.com/chevrolet/suburban/2023/st-401946922/features-specs"
+  ],
+  "b1ed23shc": [
+   "Edmunds, 2023 Chevrolet Suburban High Country 4WD features & specs",
+   "https://www.edmunds.com/chevrolet/suburban/2023/st-401946918/features-specs"
+  ],
+  "b1ed24s": [
+   "Edmunds, 2024 Chevrolet Suburban features & specs (Z71 4WD 5.3L shown)",
+   "https://www.edmunds.com/chevrolet/suburban/2024/features-specs"
+  ],
+  "b1cc15t2": [
+   "Cars.com, 2015 Tahoe 2WD LS specs (WD / dead-weight hitch limits, GVWR)",
+   "https://www.cars.com/research/chevrolet-tahoe-2015/specs"
+  ],
+  "b1cc15t4": [
+   "Cars.com, 2015 Tahoe 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2015/specs/364824/"
+  ],
+  "b1cc15s2": [
+   "Cars.com, 2015 Suburban 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2015/specs"
+  ],
+  "b1cc15s4": [
+   "Cars.com, 2015 Suburban 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2015/specs/364737/"
+  ],
+  "b1cc18s2": [
+   "Cars.com, 2018 Suburban 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2018/specs"
+  ],
+  "b1cc18s4": [
+   "Cars.com, 2018 Suburban 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2018/specs/392683/"
+  ],
+  "b1cc18sp4": [
+   "Cars.com, 2018 Suburban 4WD Premier specs (5.3L only listed)",
+   "https://www.cars.com/research/chevrolet-suburban-2018/specs/392685/"
+  ],
+  "b1cc21t2": [
+   "Cars.com, 2021 Tahoe 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2021/specs"
+  ],
+  "b1cc22t2": [
+   "Cars.com, 2022 Tahoe 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2022/specs"
+  ],
+  "b1cc22t4": [
+   "Cars.com, 2022 Tahoe 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2022/specs/423707/"
+  ],
+  "b1cc22thc2": [
+   "Cars.com, 2022 Tahoe 2WD High Country specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2022/specs/423705/"
+  ],
+  "b1cc22thc4": [
+   "Cars.com, 2022 Tahoe 4WD High Country specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2022/specs/423712/"
+  ],
+  "b1cc24t2": [
+   "Cars.com, 2024 Tahoe 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2024/specs"
+  ],
+  "b1cc24t4": [
+   "Cars.com, 2024 Tahoe 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2024/specs/446994/"
+  ],
+  "b1cc24thc2": [
+   "Cars.com, 2024 Tahoe 2WD High Country specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2024/specs/446992/"
+  ],
+  "b1cc24thc4": [
+   "Cars.com, 2024 Tahoe 4WD High Country specs",
+   "https://www.cars.com/research/chevrolet-tahoe-2024/specs/446999/"
+  ],
+  "b1cc22s2": [
+   "Cars.com, 2022 Suburban 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2022/specs"
+  ],
+  "b1cc22s4": [
+   "Cars.com, 2022 Suburban 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2022/specs/423292/"
+  ],
+  "b1cc22shc2": [
+   "Cars.com, 2022 Suburban 2WD High Country specs",
+   "https://www.cars.com/research/chevrolet-suburban-2022/specs/423290/"
+  ],
+  "b1cc22shc4": [
+   "Cars.com, 2022 Suburban 4WD High Country specs",
+   "https://www.cars.com/research/chevrolet-suburban-2022/specs/423297/"
+  ],
+  "b1cc24s2": [
+   "Cars.com, 2024 Suburban 2WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2024/specs/"
+  ],
+  "b1cc24s4": [
+   "Cars.com, 2024 Suburban 4WD LS specs",
+   "https://www.cars.com/research/chevrolet-suburban-2024/specs/446933/"
+  ],
+  "b1cc24sz71": [
+   "Cars.com, 2024 Suburban 4WD Z71 specs",
+   "https://www.cars.com/research/chevrolet-suburban-2024/specs/446936/"
+  ],
+  "b1cc24shc2": [
+   "Cars.com, 2024 Suburban 2WD High Country specs",
+   "https://www.cars.com/research/chevrolet-suburban-2024/specs/446931/"
+  ],
+  "b1cc24shc4": [
+   "Cars.com, 2024 Suburban 4WD High Country specs",
+   "https://www.cars.com/research/chevrolet-suburban-2024/specs/446938/"
+  ]
+ }
+}

@@ -109,5 +109,5 @@ test('F14 getK rejects unknown keys and repairs an out-of-range setup index', ()
   assert.equal(a.getK(''), null);
   assert.equal(a.getK(undefined), null);
   assert.equal(a.getK('exp07:99').i, 0);
-  assert.equal(a.getK('exp07:1').c.t, 9000);
+  assert.equal(a.getK('exp07:1').c.t, 8900);
 });

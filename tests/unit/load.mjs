@@ -7,13 +7,14 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const JS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/js');
-const FILES = fs.readdirSync(JS).filter(f => /^0[1-7]_.*\.js$/.test(f)).sort();
+const FILES = fs.readdirSync(JS).filter(f => /^0[1-7][a-z]?_.*\.js$/.test(f)).sort();
 
 const NAMES = `$ esc num n sg pct VL C SRC DB TSIZE TCAT TBY tTitle ftIn BODY CONF cfTag AX WMI GROUP TYPES BRAND_AX
  byId key getK title makes isTruck norm LS DEF clone merge save pos occW ev pct1 tongueAdvice unconfirmed unconfHTML
  better mpgOf rangeOf cfgOK recOK evalAll SORTS headline lvl ticketHTML cardHTML specsHTML listingModels linksHTML
  seatTxt stickerOv csv csvCell vinCheck vinYear decodeVin brandMatch stickerLinks fromNhtsa parseText matchRecs
- matchCfg VPIC vpic vpicMemo netErr nhtsaNote gvClass gvTxt tidyName trailerFacts catMatches`.split(/\s+/).filter(Boolean);
+ matchCfg VPIC vpic vpicMemo netErr nhtsaNote gvClass gvTxt tidyName trailerFacts catMatches
+ RT RTS rtCfg ratingList ratingRows ratingsHTML`.split(/\s+/).filter(Boolean);
 
 // Plain copy, so node:assert's deepStrictEqual can compare objects made in the VM's own realm.
 export const plain = x => JSON.parse(JSON.stringify(x));

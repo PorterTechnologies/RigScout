@@ -415,13 +415,37 @@ def test_tongue_weight_advice(watched):
     watched.assert_clean()
 
 
-def test_unconfirmed_specs_are_flagged(watched):
+def test_no_card_carries_an_unconfirmed_flag(watched):
+    # Every tow and payload figure now has a source; the flag's own wording is covered by R01-R03.
     page = watched.open(watched.base)
     click(page, 'button[data-act=all]')
-    notes = page.locator('#list .unconf')
-    assert notes.count() >= 3
-    assert 'Unconfirmed payload' in page.inner_text('#list')
-    assert 'door-jamb Tire and Loading label' in notes.first.inner_text()
+    assert page.locator('#list .unconf').count() == 0
+    assert 'Unconfirmed' not in page.inner_text('#list')
+    watched.assert_clean()
+
+
+def test_published_ratings_table_filters_by_year_and_engine(watched):
+    page = watched.open(watched.base)
+    click(page, 'button[data-act=all]')
+    specs = page.locator('#list details[data-lz=specs][data-id=f150_21]')
+    specs.locator('summary').click()
+    settle(page)
+    box = specs.locator('.rt')
+    total = box.locator('tbody tr').count()
+    assert total >= 20
+    assert box.locator('tbody .vd').count() == total
+    assert box.locator('.rtc').inner_text() == f'{total} of {total}'
+    box.locator('select[data-rf=y]').select_option('2021')
+    settle(page)
+    by_year = box.locator('tbody tr').count()
+    assert 0 < by_year < total
+    assert box.locator('.rtc').inner_text() == f'{by_year} of {total}'
+    engine = box.locator('select[data-rf=e] option').nth(1).inner_text()
+    box.locator('select[data-rf=e]').select_option(engine)
+    settle(page)
+    rows = box.locator('tbody tr')
+    assert 0 < rows.count() <= by_year
+    assert all(engine in rows.nth(i).inner_text() for i in range(rows.count()))
     watched.assert_clean()
 
 

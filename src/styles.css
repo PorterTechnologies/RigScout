@@ -148,3 +148,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 .tcard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;font-size:15px}
 .tcard p{margin:0}
 .tlout{display:grid;gap:8px;justify-items:start;margin-top:8px}
+.rtf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:6px 0}
+.rtf label.f{margin:0}
+.rt td small{display:block;max-width:34em;line-height:1.35}
+.rt td:nth-child(2){min-width:14em}

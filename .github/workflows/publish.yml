@@ -40,6 +40,9 @@ jobs:
           node --test --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=junit --test-reporter-destination=test-results/unit.xml 'tests/unit/*.test.mjs'
 
+      - name: Ratings data matches its research files
+        run: python tools/gen_ratings.py --check
+
       - name: Build
         run: python build.py
 

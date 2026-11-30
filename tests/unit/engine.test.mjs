@@ -62,9 +62,9 @@ test('E05 tow use over the guideline is tight and over the rating is over', () =
 test('E06 the hitch tongue limit falls back to a percentage of the tow rating', () => {
   const e = ev('tahoe15', 0, { tgPct: 10 });
   assert.equal(e.tgAssumed, true);
-  assert.equal(e.tgLim, 860);
+  assert.equal(e.tgLim, 850);
   const e2 = ev('tahoe15', 0, { tgPct: 12 });
-  assert.equal(e2.tgLim, 1032);
+  assert.equal(e2.tgLim, 1020);
   const arm = ev('armada17', 0);
   assert.equal(arm.tgLim, 850);
   assert.equal(arm.tgAssumed, false);
@@ -164,4 +164,14 @@ test('E16 a heavier trailer never improves the outcome', () => {
     const hi = (a.reset(), Object.assign(a.S.P, { trailer: 9000 }), a.ev(r, c, a.S.P));
     assert.ok(hi.margin <= lo.margin && hi.score <= lo.score, r.id);
   }
+});
+
+test('E17 a fifth-wheel trailer is scored against the fifth-wheel rating when one is published', () => {
+  const r = a.byId.silv2500_20, c = { ...r.cfg[1], fw: 11530 };
+  const P = fresh({ type: 'fw', trailer: 12000 });
+  const e = a.ev(r, c, P);
+  assert.equal(e.t, 11530);
+  assert.ok(Array.from(e.reasons, x => x.k).includes('tow'));
+  const bp = a.ev(r, c, fresh({ type: 'tt', trailer: 12000 }));
+  assert.equal(bp.t, c.t);
 });

@@ -1,0 +1,1980 @@
+{
+ "batch": "E2",
+ "records": [
+  {
+   "id": "seq08",
+   "setups": [
+    {
+     "years": [
+      2008,
+      2009
+     ],
+     "engine": "4.7L i-Force V8",
+     "disp": 4.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 7800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7000,
+     "payload_max": 1280,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2cc08a",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. cars.com 2008 SR5 4.7L RWD: weight-distributing hitch max 7,800 lb, dead-weight hitch max 5,000 lb. iSeeCars 2008 and 2009 also list 7,800 lb, GVWR 7,000, payload 1,280."
+    },
+    {
+     "years": [
+      2008,
+      2008
+     ],
+     "engine": "4.7L i-Force V8",
+     "disp": 4.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 7500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1340,
+     "tongue_limit": 750,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc08d",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. cars.com 2008 SR5 4.7L 4WD: WD hitch 7,500 lb / 750 lb tongue; dead-weight 5,000 lb / 500 lb. iSeeCars 2008 agrees (GVWR 7,300, payload 1,340)."
+    },
+    {
+     "years": [
+      2009,
+      2009
+     ],
+     "engine": "4.7L i-Force V8",
+     "disp": 4.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 7100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1340,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc09",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Only iSeeCars lists 2009 (7,100 lb), which differs from 2008's 7,500; not confirmed by a manufacturer document. GVWR 7,300, payload 1,340."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 10000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1370,
+     "tongue_limit": 1000,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc08b",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. cars.com 2008: WD hitch 10,000 lb / 1,000 lb tongue; dead-weight 5,000 / 500. iSeeCars 2008-2010 list 10,000. Toyota's 2010 release says the 5.7L tows 'up to 10,000 lbs'. Payload (iSeeCars): 1,350 (2008-09), 1,370 (2010)."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 9600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1315,
+     "tongue_limit": 960,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc08c",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. cars.com 2008: WD 9,600 / 960 lb tongue; dead-weight 5,000 / 500. iSeeCars 2008-2010 agree. 2009-2010 4x4 also sold as FFV (E85-capable), same rating. Payload (iSeeCars): 1,250 (2008-09), 1,315 (2010)."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Limited",
+     "package": "",
+     "axle": null,
+     "tow": 9500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1370,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc08",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. iSeeCars 2008, 2009, 2010. Payload 1,370/1,350/1,370."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Limited",
+     "package": "",
+     "axle": null,
+     "tow": 9100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1340,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc08",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. iSeeCars 2008-2010 (FFV versions same). Payload 1,340 (2008), 1,250 (2009), 1,315 (2010). Toyota Canada's 2008 release (4WD-only market) quotes 9,095 lb."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 9100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1355,
+     "tongue_limit": 910,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc08e",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. cars.com 2008: WD 9,100 / 910 lb tongue; dead-weight 5,000 / 500. Edmunds 2008 Platinum RWD: 9,100 lb, gross weight 7,100, payload 1,330. iSeeCars 2009-2010 agree (payload 1,330/1,355)."
+    },
+    {
+     "years": [
+      2008,
+      2010
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 8800,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1255,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc08",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Pre-SAE J2807 rating. iSeeCars 2008-2010 (FFV same). Payload 1,235 (2008-09), 1,255 (2010)."
+    },
+    {
+     "years": [
+      2010,
+      2010
+     ],
+     "engine": "4.6L i-Force V8",
+     "disp": 4.6,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 7300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7000,
+     "payload_max": 1320,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc10",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "4.6L replaced the 4.7L for 2010. iSeeCars only. GVWR 7,000, payload 1,320."
+    },
+    {
+     "years": [
+      2010,
+      2010
+     ],
+     "engine": "4.6L i-Force V8",
+     "disp": 4.6,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 7000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1380,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc10",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "iSeeCars only. GVWR 7,300, payload 1,380."
+    },
+    {
+     "years": [
+      2011,
+      2012
+     ],
+     "engine": "4.6L i-Force V8",
+     "disp": 4.6,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 6900,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7000,
+     "payload_max": 1320,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl12",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Re-rated for 2011 (iSeeCars 2011: 6,900, GVWR 7,000, payload 1,320); Trailer Life 2012 guide: 6,900. 4.6L dropped after 2012 (absent from Trailer Life 2013)."
+    },
+    {
+     "years": [
+      2011,
+      2012
+     ],
+     "engine": "4.6L i-Force V8",
+     "disp": 4.6,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "",
+     "axle": null,
+     "tow": 6600,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1380,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl12",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "iSeeCars 2011 and Trailer Life 2012. GVWR 7,300, payload 1,380."
+    },
+    {
+     "years": [
+      2011,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5 (and TRD Sport 2018)",
+     "package": "",
+     "axle": null,
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1405,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl13",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Toyota re-rated the 5.7L for 2011 (Toyota 2011 and 2016 releases: 'up to 7,400 lbs'). Trailer Life 2012/2013/2014, iSeeCars 2011/2015/2018. GVWR 7,100. Payload (iSeeCars): 1,370 (2011, 2015), 1,405 (2018)."
+    },
+    {
+     "years": [
+      2011,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5 (and TRD Sport 2018)",
+     "package": "",
+     "axle": null,
+     "tow": 7100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13600,
+     "gvwr": 7300,
+     "payload_max": 1355,
+     "tongue_limit": 710,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc18",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Trailer Life 2012-2014, iSeeCars 2011/2015/2018. cars.com 2018 SR5 4WD: WD 7,100 / 710 lb tongue, dead-weight 5,000 / 500, GVWR 7,300, GCWR 13,600. FFV versions same. Payload (iSeeCars): 1,315 (2011, 2015), 1,355 (2018)."
+    },
+    {
+     "years": [
+      2011,
+      2014
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Limited",
+     "package": "",
+     "axle": null,
+     "tow": 7300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1370,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl14",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Trailer Life 2012/2013/2014 and iSeeCars 2011. GVWR 7,100, payload 1,370."
+    },
+    {
+     "years": [
+      2015,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Limited",
+     "package": "",
+     "axle": null,
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1370,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2isc15",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Rises to 7,400 by 2015 (iSeeCars 2015 and 2018); 2019 Toyota brochure confirms 7,400. Payload 1,370 (2015), 1,335 (2018)."
+    },
+    {
+     "years": [
+      2011,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Limited",
+     "package": "",
+     "axle": null,
+     "tow": 7100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1335,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl14",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Trailer Life 2012-2014, iSeeCars 2011/2015/2018. FFV same. Payload 1,315 (2011, 2015), 1,335 (2018)."
+    },
+    {
+     "years": [
+      2011,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 7200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7100,
+     "payload_max": 1355,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl14",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Trailer Life 2012-2014, iSeeCars 2011/2015/2018. Payload 1,355 (2011), 1,350 (2015), 1,345 (2018)."
+    },
+    {
+     "years": [
+      2011,
+      2018
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 7000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 7300,
+     "payload_max": 1300,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tl14",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "Trailer Life 2012-2014, iSeeCars 2011/2015/2018. FFV same. Payload 1,255 (2011), 1,300 (2015, 2018)."
+    },
+    {
+     "years": [
+      2019,
+      2022
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "SR5 / TRD Sport / Limited / Nightshade",
+     "package": "Tow hitch + 4/7-pin harness standard",
+     "axle": "3.92 or 4.30 (tow pkg)",
+     "tow": 7400,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13600,
+     "gvwr": 7100,
+     "payload_max": 1370,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Toyota 2019 and 2022 eBrochures and 2020/2021 SourceBooks agree (SAE J2807). Curb 5,730. Payload: 1,315 (2020 SourceBook), 1,370 (2021 SourceBook). Axle ratio from 2020/2021 SourceBooks only."
+    },
+    {
+     "years": [
+      2019,
+      2022
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "SR5 / TRD Sport / TRD Pro (2020-22)",
+     "package": "Tow hitch + 4/7-pin harness standard",
+     "axle": "3.92 or 4.30 (tow pkg)",
+     "tow": 7100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13600,
+     "gvwr": 7300,
+     "payload_max": 1315,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,985. Payload: 1,255 (2020), 1,315 (2021). TRD Pro 4x4 only."
+    },
+    {
+     "years": [
+      2019,
+      2022
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Limited / Nightshade (2021-22)",
+     "package": "Tow hitch + 4/7-pin harness standard",
+     "axle": "3.92 or 4.30 (tow pkg)",
+     "tow": 7100,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13500,
+     "gvwr": 7300,
+     "payload_max": 1315,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Toyota lists GCWR 13,500 for Limited and Nightshade 4x4 (vs 13,600 for SR5 4x4). Payload 1,255 (2020), 1,315 (2021)."
+    },
+    {
+     "years": [
+      2019,
+      2022
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "Platinum",
+     "package": "Tow hitch + 4/7-pin harness standard",
+     "axle": "3.92 or 4.30 (tow pkg)",
+     "tow": 7200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13400,
+     "gvwr": 7100,
+     "payload_max": 1350,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,750. Payload 1,315 (2020), 1,350 (2021)."
+    },
+    {
+     "years": [
+      2019,
+      2022
+     ],
+     "engine": "5.7L i-Force V8",
+     "disp": 5.7,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "Platinum",
+     "package": "Tow hitch + 4/7-pin harness standard",
+     "axle": "3.92 or 4.30 (tow pkg)",
+     "tow": 7000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13500,
+     "gvwr": 7300,
+     "payload_max": 1300,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,000. Payload 1,255 (2020), 1,300 (2021)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7000,
+     7300
+    ],
+    "payload_range": [
+     1235,
+     1405
+    ],
+    "curb_range": [
+     5680,
+     6045
+    ],
+    "source": "e2tsb21"
+   },
+   "not_found": [
+    "No manufacturer towing table found for 2008-2018 (Toyota pressroom pages give only 'up to' figures; owner's-manual TWR/GCWR table pages on manualowl not retrievable) - those rows rest on cars.com, Edmunds, iSeeCars and Trailer Life",
+    "GCWR for 2008-2017 (all) and 2018 except SR5 4x4",
+    "Tongue limits for 2008 Limited and all 2009-2017 rows and 2019-2022 rows",
+    "Axle ratios before 2020",
+    "2009 4.7L 4x4 (7,100, iSeeCars only) conflicts with 2008's 7,500"
+   ]
+  },
+  {
+   "id": "seq23",
+   "setups": [
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x2",
+     "config": "SR5",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9520,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7350,
+     "payload_max": 1730,
+     "tongue_limit": 952,
+     "tongue_limit_no_wd": 500,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,620 lb. Same in 2023, 2024, 2025 SourceBooks. cars.com 2023 SR5 RWD: WD tongue 952 lb, dead-weight 5,000 lb / 500 lb tongue."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "SR5",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9120,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7585,
+     "payload_max": 1555,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,030 lb."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x2",
+     "config": "Limited",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9300,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7420,
+     "payload_max": 1565,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,855 lb."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "Limited",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9020,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7615,
+     "payload_max": 1485,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,130 lb."
+    },
+    {
+     "years": [
+      2023,
+      2024
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x2",
+     "config": "Platinum",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9310,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7375,
+     "payload_max": 1520,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,855 lb. The 2025 SourceBook lists Platinum as 4x4 only."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "Platinum",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9010,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7560,
+     "payload_max": 1410,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,150 lb."
+    },
+    {
+     "years": [
+      2025,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "1794 Edition",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9010,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7560,
+     "payload_max": 1410,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb25",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,150 lb. New for 2025; 4x4 only."
+    },
+    {
+     "years": [
+      2023,
+      2024
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x2",
+     "config": "Capstone",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9280,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7375,
+     "payload_max": 1485,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 5,890 lb. The 2025 SourceBook lists Capstone as 4x4 only."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "Capstone",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 8980,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7560,
+     "payload_max": 1375,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,185 lb."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.4L twin-turbo V6 i-FORCE MAX hybrid",
+     "disp": 3.4,
+     "fuel": "hybrid",
+     "drive": "4x4",
+     "config": "TRD Pro",
+     "package": "Class IV hitch + 7/4-pin harness standard",
+     "axle": null,
+     "tow": 9020,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 15600,
+     "gvwr": 7585,
+     "payload_max": 1435,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tsb24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Curb 6,150 lb. 4x4 only."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7350,
+     7615
+    ],
+    "payload_range": [
+     1375,
+     1730
+    ],
+    "curb_range": [
+     5620,
+     6185
+    ],
+    "source": "e2tsb24"
+   },
+   "not_found": [
+    "Axle ratio",
+    "Tongue limits except SR5 4x2 (cars.com)",
+    "Toyota's 2025 1794 Edition 4x2 / Platinum 4x2 / Capstone 4x2 (not listed in 2025 SourceBook; may not exist)"
+   ]
+  },
+  {
+   "id": "armada17",
+   "setups": [
+    {
+     "years": [
+      2017,
+      2021
+     ],
+     "engine": "5.6L Endurance V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "All trims (S 2021, SV, SL, Platinum, Platinum Reserve)",
+     "package": "Class IV hitch (WD hitch required over 5,000 lb)",
+     "axle": "2.937",
+     "tow": 8500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14450,
+     "gvwr": 7300,
+     "payload_max": 1723,
+     "tongue_limit": 850,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn17",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan 2017/2018 press kits and 2020 brochure: 8,500 lb trailer, 850 lb tongue, GVWR 7,300 (4x2), final drive 2.937. GCWR 14,450 and payload from cars.com (2017 SV, 2020 SV, 2021 Platinum); 2018-2019 GCWR not individually checked. Max payload 1,723 (2020 SV 4x2, cars.com). Dead-weight (no WD) limit 5,000 lb / 500 lb (cars.com; Nissan towing guide requires WD hitch over 5,000 lb)."
+    },
+    {
+     "years": [
+      2017,
+      2021
+     ],
+     "engine": "5.6L Endurance V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "All trims",
+     "package": "Class IV hitch (WD hitch required over 5,000 lb)",
+     "axle": "2.937",
+     "tow": 8500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14700,
+     "gvwr": 7500,
+     "payload_max": 1676,
+     "tongue_limit": 850,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn17",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "GVWR 7,500 (4x4). GCWR 14,700 from cars.com (2017 SV 4x4, 2021 S 4x4, 2021 Platinum 4x4). Max payload 1,676 (2021 S 4x4); Edmunds 2018 Platinum 4WD: 1,537."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "5.6L Endurance V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "4x2",
+     "config": "All trims (S, SV, SL, Platinum, Midnight pkg)",
+     "package": "Class IV hitch (WD hitch required over 5,000 lb)",
+     "axle": "2.937",
+     "tow": 8500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14510,
+     "gvwr": 7300,
+     "payload_max": 1650,
+     "tongue_limit": 850,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn23",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan 2023 press kit: 8,500 / 850 tongue, GVWR 7,300, final drive 2.937. GCWR rises to 14,510 per cars.com (2022 S, 2023 S, 2024 Platinum 4x2). Payload 1,650 (2022 S), 1,649 (2023 S), 1,511 (2024 Platinum)."
+    },
+    {
+     "years": [
+      2022,
+      2024
+     ],
+     "engine": "5.6L Endurance V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "4x4",
+     "config": "All trims",
+     "package": "Class IV hitch (WD hitch required over 5,000 lb)",
+     "axle": "2.937",
+     "tow": 8500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 14760,
+     "gvwr": 7500,
+     "payload_max": 1582,
+     "tongue_limit": 850,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn23",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "GVWR 7,500. GCWR 14,760 per cars.com (2022, 2023, 2024 Platinum 4x4; 2023 S 4x4). Payload 1,582 (2023 S 4x4), 1,466 (Platinum)."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     7300,
+     7500
+    ],
+    "payload_range": [
+     1466,
+     1723
+    ],
+    "curb_range": [
+     5576,
+     6034
+    ],
+    "source": "e2nn23"
+   },
+   "not_found": [
+    "GCWR and payload in a Nissan document (press kits omit them; Nissan towing-guide tables did not extract) - taken from cars.com",
+    "2018-2019 GCWR not individually checked"
+   ]
+  },
+  {
+   "id": "nv3500",
+   "setups": [
+    {
+     "years": [
+      2012,
+      2016
+     ],
+     "engine": "4.0L V6",
+     "disp": 4.0,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV",
+     "package": "Dealer-accessory tow hitch",
+     "axle": "3.36",
+     "tow": 6200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16000,
+     "gvwr": 9520,
+     "payload_max": 2825,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn12",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan press kits 2012/2013/2014/2016 and 2015 brochure: 6,200 lb with accessory hitch. GVWR 9,520. Payload: 2,700 (2012-14), 2,623-2,645 (2015 brochure), 2,752-2,825 (2016). cars.com 2012 V6 S: GCWR 16,000, WD 6,200 lb / 930 lb tongue, dead-weight 5,000 / 500 (930 lb is 15% of 6,200; reported as listed)."
+    },
+    {
+     "years": [
+      2017,
+      2021
+     ],
+     "engine": "4.0L V6",
+     "disp": 4.0,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV",
+     "package": "Dealer-accessory tow hitch",
+     "axle": "3.36",
+     "tow": 6200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 13400,
+     "gvwr": 9520,
+     "payload_max": 2820,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2nn20",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan 2017 brochure/press kit, 2019 brochure, 2020 press kit, 2021 release. GVWR 9,520. Payload 2,740-2,820 (2017), 2,730-2,800 (2019-2021). cars.com 2020 V6 S lists GCWR 13,400 (conflicts with its 2012 V6 figure of 16,000)."
+    },
+    {
+     "years": [
+      2015,
+      2020
+     ],
+     "engine": "4.0L V6",
+     "disp": 4.0,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV",
+     "package": "Standard rear-bumper hitch-ball provision (Class I)",
+     "axle": "3.36",
+     "tow": 2000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2nbr17",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Bumper towing, no receiver. Listed in 2015, 2017, 2019 brochures and 2020 press kit; applies to V8 too. cars.com 2020 V6 S lists only this 2,000 lb / 200 lb tongue."
+    },
+    {
+     "years": [
+      2012,
+      2013
+     ],
+     "engine": "5.6L V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV / SL",
+     "package": "Without Factory Tow Package (accessory hitch)",
+     "axle": "3.54",
+     "tow": 6200,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16000,
+     "gvwr": 9500,
+     "payload_max": 2645,
+     "tongue_limit": 930,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn12",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan 2012/2013 press kits. GVWR 9,430-9,500. cars.com 2012 V8 SV: GCWR 16,000, WD 6,200 / 930 tongue."
+    },
+    {
+     "years": [
+      2012,
+      2013
+     ],
+     "engine": "5.6L V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV / SL",
+     "package": "Factory Tow Package",
+     "axle": "3.54",
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 9500,
+     "payload_max": 2645,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2nn12",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Tow Package optional on V8 S (with Power Basic pkg), SV, SL. GVWR 9,430 (SL) - 9,500 (S). Payload 2,480-2,645."
+    },
+    {
+     "years": [
+      2014,
+      2016
+     ],
+     "engine": "5.6L V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV / SL",
+     "package": "Class IV hitch standard",
+     "axle": "3.54",
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 9500,
+     "payload_max": 2711,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2nn16",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Nissan 2014/2016 press kits, 2015 brochure. GVWR 9,430-9,500. Payload 2,460-2,601 (2015), 2,535-2,711 (2016)."
+    },
+    {
+     "years": [
+      2017,
+      2017
+     ],
+     "engine": "5.6L V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV / SL",
+     "package": "Class IV hitch standard",
+     "axle": "3.36",
+     "tow": 8690,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 9500,
+     "payload_max": 2630,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2nn17nv",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2017 press kit and brochure give 8,690 lb (hitch itself rated 8,700). Final drive listed as 3.36. GVWR 9,480-9,500. Payload 2,500-2,630."
+    },
+    {
+     "years": [
+      2018,
+      2021
+     ],
+     "engine": "5.6L V8",
+     "disp": 5.6,
+     "fuel": "gas",
+     "drive": "RWD",
+     "config": "12-passenger, S / SV / SL (SL only for 2021)",
+     "package": "Class IV hitch standard",
+     "axle": "3.36",
+     "tow": 8700,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": 16000,
+     "gvwr": 9500,
+     "payload_max": 2620,
+     "tongue_limit": 870,
+     "tongue_limit_no_wd": 500,
+     "source": "e2nn20",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "2019 brochure, 2020 press kit, 2021 release (2018 not individually checked). GVWR 9,480 (SV/SL), 9,500 (S). Payload 2,490-2,620. cars.com 2020 SL V8: GCWR 16,000, WD 8,700 / 870 lb tongue, dead-weight 5,000 / 500."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     9430,
+     9520
+    ],
+    "payload_range": [
+     2460,
+     2825
+    ],
+    "curb_range": [
+     6694,
+     7048
+    ],
+    "source": "e2nn20"
+   },
+   "not_found": [
+    "GCWR and tongue limits in a Nissan document (only cars.com); cars.com V6 GCWR differs by year (16,000 in 2012 vs 13,400 in 2020)",
+    "2018 model-year document not read",
+    "No 2500 passenger version exists in the U.S. range; none added"
+   ]
+  },
+  {
+   "id": "tell20",
+   "setups": [
+    {
+     "years": [
+      2020,
+      2022
+     ],
+     "engine": "3.8L Lambda II V6",
+     "disp": 3.8,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "LX / S / EX / SX",
+     "package": "",
+     "axle": "3.648",
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 5776,
+     "payload_max": 1664,
+     "tongue_limit": 500,
+     "tongue_limit_no_wd": 500,
+     "source": "e2kia22",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Kia media specs 2020 and 2022 (2021 confirmed by cars.com). GVWR 5,578 (7-pass) / 5,776 (8-pass). cars.com 2021 EX FWD: 500 lb tongue (WD and dead-weight). Max payload 1,664 (iSeeCars 2020 LX/EX FWD; secondary)."
+    },
+    {
+     "years": [
+      2020,
+      2022
+     ],
+     "engine": "3.8L Lambda II V6",
+     "disp": 3.8,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "LX / S / EX / SX",
+     "package": "",
+     "axle": "3.648",
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 5917,
+     "payload_max": 1662,
+     "tongue_limit": 500,
+     "tongue_limit_no_wd": 500,
+     "source": "e2kia22",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "GVWR 5,736 (7-pass) / 5,917 (8-pass). cars.com 2021 EX AWD: 500 lb tongue. Payload 1,662 (iSeeCars 2020 AWD LX/EX)."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.8L Lambda II V6",
+     "disp": 3.8,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "LX / S / EX / SX",
+     "package": "",
+     "axle": null,
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 500,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc23tl",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "cars.com 2023 LX FWD: 5,000 lb, 500 lb tongue."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.8L Lambda II V6",
+     "disp": 3.8,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "S / EX / SX / SX-Prestige / X-Line",
+     "package": "",
+     "axle": null,
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 500,
+     "tongue_limit_no_wd": 500,
+     "source": "e2cc25tl",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "cars.com 2025 EX AWD: 5,000 lb, 500 lb tongue. X-Line trims are not X-Pro and keep 5,000."
+    },
+    {
+     "years": [
+      2023,
+      2025
+     ],
+     "engine": "3.8L Lambda II V6",
+     "disp": 3.8,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "EX / SX / SX-Prestige X-Pro",
+     "package": "X-Pro (AWD, self-leveling rear suspension)",
+     "axle": null,
+     "tow": 5500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 5917,
+     "payload_max": 1395,
+     "tongue_limit": 550,
+     "tongue_limit_no_wd": 500,
+     "source": "e2kia25",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Kia.com 2025 SX Prestige X-Pro: 5,500 lb, gross weight 5,917, curb 4,455-4,522. cars.com 2023 and 2025: WD 5,500 / 550 lb tongue; dead-weight 5,000 / 500. Edmunds 2024 SX-Prestige X-Pro: payload 1,395."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     5578,
+     5917
+    ],
+    "payload_range": [
+     1395,
+     1664
+    ],
+    "curb_range": [
+     4112,
+     4522
+    ],
+    "source": "e2kia22"
+   },
+   "not_found": [
+    "GCWR (not published)",
+    "Kia media specification pages for 2021, 2023, 2024 (2021 and 2023 pages would not load)",
+    "Payload in a Kia document"
+   ]
+  },
+  {
+   "id": "gh24",
+   "setups": [
+    {
+     "years": [
+      2024,
+      2025
+     ],
+     "engine": "2.4L turbo I4",
+     "disp": 2.4,
+     "fuel": "gas",
+     "drive": "FWD",
+     "config": "XLE / Limited (LE added 2025)",
+     "package": "",
+     "axle": null,
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6010,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tbrgh24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Toyota 2024 eBrochure: 5,000 lb; GVWR 6,010, curb 4,300 (XLE) / 4,420 (Limited). Toyota's 2025 release: 5,000 lb on gas grades."
+    },
+    {
+     "years": [
+      2024,
+      2025
+     ],
+     "engine": "2.4L turbo I4",
+     "disp": 2.4,
+     "fuel": "gas",
+     "drive": "AWD",
+     "config": "XLE / Limited / Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6030,
+     "payload_max": 1575,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tbrgh24",
+     "tier": "secondary",
+     "aligned": true,
+     "note": "eBrochure: Platinum GVWR 6,030, curb 4,575. Edmunds 2024 XLE AWD: GVWR 6,030, payload 1,575. (iSeeCars lists 1,245 payload for every trim - inconsistent, not used.)"
+    },
+    {
+     "years": [
+      2024,
+      2025
+     ],
+     "engine": "2.5L I4 hybrid",
+     "disp": 2.5,
+     "fuel": "hybrid",
+     "drive": "FWD",
+     "config": "XLE / Limited",
+     "package": "",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6030,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tbrgh24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "eBrochure: 3,500 lb; XLE GVWR 6,030, curb 4,455. FWD/AWD split from iSeeCars 2024 hybrid."
+    },
+    {
+     "years": [
+      2024,
+      2025
+     ],
+     "engine": "2.5L I4 hybrid",
+     "disp": 2.5,
+     "fuel": "hybrid",
+     "drive": "AWD",
+     "config": "LE (2025) / XLE / Limited / Nightshade (2025)",
+     "package": "",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6125,
+     "payload_max": null,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tbrgh24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "eBrochure: Limited GVWR 6,125, curb 4,710. iSeeCars: AWD XLE GVWR 6,085. Toyota 2025 release: 3,500 lb on Hybrid grades; LE hybrid is AWD-only."
+    },
+    {
+     "years": [
+      2024,
+      2025
+     ],
+     "engine": "2.4L turbo I4 Hybrid MAX",
+     "disp": 2.4,
+     "fuel": "hybrid",
+     "drive": "AWD",
+     "config": "Limited / Platinum",
+     "package": "",
+     "axle": null,
+     "tow": 5000,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6340,
+     "payload_max": 1420,
+     "tongue_limit": null,
+     "tongue_limit_no_wd": null,
+     "source": "e2tbrgh24",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "eBrochure: GVWR 6,340, curb 4,920. Edmunds 2024 MAX Platinum: payload 1,420."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": [
+     6010,
+     6340
+    ],
+    "payload_range": [
+     1420,
+     1575
+    ],
+    "curb_range": [
+     4300,
+     4920
+    ],
+    "source": "e2tbrgh24"
+   },
+   "not_found": [
+    "GCWR",
+    "Tongue limits",
+    "Toyota 2025 Product Information PDF (would not load)",
+    "Payload for FWD gas and for 2.5L hybrid"
+   ]
+  },
+  {
+   "id": "sienna21",
+   "setups": [
+    {
+     "years": [
+      2021,
+      2025
+     ],
+     "engine": "2.5L I4 hybrid",
+     "disp": 2.5,
+     "fuel": "hybrid",
+     "drive": "FWD",
+     "config": "LE / XLE / XSE / Limited / Platinum (7- or 8-pass)",
+     "package": "Toyota accessory tow hitch",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": null,
+     "payload_max": null,
+     "tongue_limit": 350,
+     "tongue_limit_no_wd": 350,
+     "source": "e2tsbsi21",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Toyota 2021 and 2025 SourceBooks: 3,500 lb (SAE J2807) every grade. Curb 4,610 (LE) - 4,725 (Limited/Platinum). Hitch disables the kick-sensor liftgate. cars.com 2023 XSE: 350 lb tongue (WD and dead-weight)."
+    },
+    {
+     "years": [
+      2021,
+      2025
+     ],
+     "engine": "2.5L I4 hybrid",
+     "disp": 2.5,
+     "fuel": "hybrid",
+     "drive": "AWD",
+     "config": "LE / XLE / XSE / Woodland (2025) / Limited / Platinum",
+     "package": "Toyota accessory tow hitch (standard on Woodland)",
+     "axle": null,
+     "tow": 3500,
+     "fifth_wheel": null,
+     "gooseneck": null,
+     "gcwr": null,
+     "gvwr": 6170,
+     "payload_max": 1545,
+     "tongue_limit": 350,
+     "tongue_limit_no_wd": 350,
+     "source": "e2tcsi25",
+     "tier": "manufacturer",
+     "aligned": true,
+     "note": "Tow 3,500 lb from the 2021 and 2025 SourceBooks. toyota.com compare page, 2025 XLE 7-pass AWD: GVWR 6,170, payload 1,545, curb 4,625 - Toyota does publish payload for this generation. 2025 Woodland lists hitch receiver with 4-pin harness."
+    }
+   ],
+   "record_facts": {
+    "gvwr_range": null,
+    "payload_range": null,
+    "curb_range": [
+     4610,
+     4725
+    ],
+    "source": "e2tsbsi21"
+   },
+   "not_found": [
+    "GVWR/payload for grades other than 2025 XLE AWD 7-pass (2021 SourceBook shows GVWR 'TBD')",
+    "GCWR"
+   ]
+  }
+ ],
+ "sources": {
+  "e2cc08a": [
+   "cars.com, 2008 Toyota Sequoia SR5 4.7L RWD specs",
+   "https://www.cars.com/research/toyota-sequoia-2008/specs"
+  ],
+  "e2cc08b": [
+   "cars.com, 2008 Toyota Sequoia SR5 5.7L RWD specs",
+   "https://www.cars.com/research/toyota-sequoia-2008/specs/292932/"
+  ],
+  "e2cc08c": [
+   "cars.com, 2008 Toyota Sequoia SR5 5.7L 4WD specs",
+   "https://www.cars.com/research/toyota-sequoia-2008/specs/292944/"
+  ],
+  "e2cc08d": [
+   "cars.com, 2008 Toyota Sequoia SR5 4.7L 4WD specs",
+   "https://www.cars.com/research/toyota-sequoia-2008/specs/292941/"
+  ],
+  "e2cc08e": [
+   "cars.com, 2008 Toyota Sequoia Platinum RWD specs",
+   "https://www.cars.com/research/toyota-sequoia-2008/specs/292938/"
+  ],
+  "e2ed08": [
+   "Edmunds, 2008 Toyota Sequoia Platinum features & specs",
+   "https://www.edmunds.com/toyota/sequoia/2008/st-100962632/features-specs"
+  ],
+  "e2isc08": [
+   "iSeeCars, 2008 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2008-toyota-sequoia-specs"
+  ],
+  "e2isc09": [
+   "iSeeCars, 2009 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2009-toyota-sequoia-specs"
+  ],
+  "e2isc10": [
+   "iSeeCars, 2010 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2010-toyota-sequoia-specs"
+  ],
+  "e2isc11": [
+   "iSeeCars, 2011 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2011-toyota-sequoia-specs"
+  ],
+  "e2isc15": [
+   "iSeeCars, 2015 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2015-toyota-sequoia-specs"
+  ],
+  "e2isc18": [
+   "iSeeCars, 2018 Toyota Sequoia specs",
+   "https://www.iseecars.com/car/2018-toyota-sequoia-specs"
+  ],
+  "e2tca08": [
+   "Toyota Canada media, all-new 2008 Sequoia release (9,095 lb)",
+   "https://media.toyota.ca/en/releases/2008/the-all-new-2008-sequoia-has-a-new-larger-more-powerful-engine-and-lower-suggested-pricing.html"
+  ],
+  "e2tpr10": [
+   "Toyota pressroom, 2010 Sequoia adds 4.6L V8 (5.7L up to 10,000 lb)",
+   "https://pressroom.toyota.com/toyota-sequoia-adds-all-new-4-6-liter-v8-wider-array-of-standard-features-for-2010/"
+  ],
+  "e2tpr11": [
+   "Toyota pressroom, 2011 Sequoia release PDF (up to 7,400 lb)",
+   "https://pressroom.toyota.com/?generate_pdf=47625"
+  ],
+  "e2tpr16": [
+   "Toyota pressroom, 2016 Sequoia release PDF (up to 7,400 lb)",
+   "https://pressroom.toyota.com/?generate_pdf=22022"
+  ],
+  "e2tl12": [
+   "Trailer Life 2012 Towing Guide, Toyota section (Forest River-hosted)",
+   "https://forestriverinc.com/Downloads/DigitalTLTowGuide2012.pdf"
+  ],
+  "e2tl13": [
+   "Trailer Life 2013 Towing Guide, Toyota section (Forest River-hosted)",
+   "https://forestriverinc.com/Downloads/DigitalTLTowGuide2013.pdf"
+  ],
+  "e2tl14": [
+   "Trailer Life 2014 Towing Guide, Toyota section p. 27 (dealer-hosted)",
+   "https://vrstcyr.com/wp-content/uploads/TowingCapacityGuide2014.pdf"
+  ],
+  "e2cc18": [
+   "cars.com, 2018 Toyota Sequoia SR5 4WD specs",
+   "https://www.cars.com/research/toyota-sequoia-2018/specs/394372/"
+  ],
+  "e2tbr19": [
+   "Toyota 2019 Sequoia eBrochure, specifications pp. 19-20",
+   "https://toyotacertified.com/content/dam/tcuv/sections/brochures/en/sequoia/2019_sequoia_ebrochure.pdf"
+  ],
+  "e2tsb20": [
+   "Toyota 2020 Sequoia SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2020_sequoia_en_SourceBook.pdf"
+  ],
+  "e2tsb21": [
+   "Toyota 2021 Sequoia SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2021_sequoia_en_SourceBook.pdf"
+  ],
+  "e2tbr22": [
+   "Toyota 2022 Sequoia eBrochure, specifications",
+   "https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/sequoia_ebrochure.pdf"
+  ],
+  "e2tsb23": [
+   "Toyota 2023 Sequoia SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2023_sequoia_en_SourceBook.pdf"
+  ],
+  "e2tsb24": [
+   "Toyota 2024 Sequoia SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2024_sequoia_en_SourceBook.pdf"
+  ],
+  "e2tsb25": [
+   "Toyota 2025 Sequoia SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2025_sequoia_en_SourceBook.pdf"
+  ],
+  "e2cc23": [
+   "cars.com, 2023 Toyota Sequoia SR5 RWD specs",
+   "https://www.cars.com/research/toyota-sequoia-2023/specs/428335/"
+  ],
+  "e2nn17": [
+   "Nissan 2017 Armada press kit, specs",
+   "https://usa.nissannews.com/en-US/releases/us-2017-nissan-armada-press-kit"
+  ],
+  "e2nn18": [
+   "Nissan 2018 Armada press kit, specs",
+   "https://usa.nissannews.com:443/en-US/releases/release-03d9814b39cd4aa58b76be9224a76416-us-2018-nissan-armada-press-kit"
+  ],
+  "e2nbr20": [
+   "Nissan 2020 Armada brochure (dealer-hosted copy)",
+   "https://xr793.com/wp-content/uploads/2019/08/2020-Nissan-Armada.pdf"
+  ],
+  "e2nn23": [
+   "Nissan 2023 Armada press kit, specs",
+   "https://usa.nissannews.com/releases/2023-nissan-armada-press-kit"
+  ],
+  "e2ntg24": [
+   "Nissan 2024 Towing Guide (WD hitch required over 5,000 lb)",
+   "https://Nissanusa.Com/content/dam/Nissan/us/manuals-and-guides/shared/2024/2024-nissan-towing-guide.pdf"
+  ],
+  "e2ccar17a": [
+   "cars.com, 2017 Armada SV 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2017/specs/387207/"
+  ],
+  "e2ccar17b": [
+   "cars.com, 2017 Armada SV 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2017/specs/387210/"
+  ],
+  "e2ccar20": [
+   "cars.com, 2020 Armada SV 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2020/specs/405876"
+  ],
+  "e2ccar21a": [
+   "cars.com, 2021 Armada S 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2021/specs/419494"
+  ],
+  "e2ccar21b": [
+   "cars.com, 2021 Armada Platinum 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2021/specs/417012/"
+  ],
+  "e2ccar21c": [
+   "cars.com, 2021 Armada Platinum 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2021/specs/417015/"
+  ],
+  "e2ccar22a": [
+   "cars.com, 2022 Armada S 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2022/specs/420844/"
+  ],
+  "e2ccar22b": [
+   "cars.com, 2022 Armada Platinum 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2022/specs/420847"
+  ],
+  "e2ccar23a": [
+   "cars.com, 2023 Armada S 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2023/specs/430358/"
+  ],
+  "e2ccar23b": [
+   "cars.com, 2023 Armada S 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2023/specs/430362/"
+  ],
+  "e2ccar23c": [
+   "cars.com, 2023 Armada Platinum 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2023/specs/430365/"
+  ],
+  "e2ccar24a": [
+   "cars.com, 2024 Armada Platinum 4x2 specs",
+   "https://www.cars.com/research/nissan-armada-2024/specs/442096/"
+  ],
+  "e2ccar24b": [
+   "cars.com, 2024 Armada Platinum 4x4 specs",
+   "https://www.cars.com/research/nissan-armada-2024/specs/442099/"
+  ],
+  "e2edar18": [
+   "Edmunds, 2018 Armada Platinum 4WD features & specs",
+   "https://www.edmunds.com/nissan/armada/2018/suv/features-specs"
+  ],
+  "e2nn12": [
+   "Nissan 2012 NV Passenger press kit, specs",
+   "https://usa.nissannews.com/en-US/releases/release-245e2fe072e545339e613c42ad628685-US-2012-nissan-nv-passenger-van-press-kit"
+  ],
+  "e2nn13": [
+   "Nissan 2013 NV Passenger press kit, specs",
+   "https://usa.nissannews.com/en-US/releases/release-48b66118d2494da9b639eaa5cee4447e-2013-nissan-nv-passenger-van-press-kit"
+  ],
+  "e2nn14": [
+   "Nissan 2014 NV Passenger press kit, specs",
+   "https://usa.nissannews.com:443/en-US/releases/release-5dfcbc358f574216b602986ee7ffe38b-us-2014-nissan-nv-passenger-press-kit"
+  ],
+  "e2nbr15": [
+   "Nissan 2015 NV Passenger brochure (dealer-hosted copy)",
+   "https://xr793.com/wp-content/uploads/2021/06/2015-Nissan-NV-Passenger.pdf"
+  ],
+  "e2nn16": [
+   "Nissan 2016 NV Passenger press kit, specs",
+   "https://usa.nissannews.com:443/en-US/releases/release-afb4da13816b4620824ecf333624bc85-us-2016-nissan-nv-passenger-press-kit"
+  ],
+  "e2nn17nv": [
+   "Nissan 2017 NV Passenger press kit, specs",
+   "https://usa.nissannews.com:443/en-US/releases/release-b3a57c83b3074376a43e9c08569032ba-us-2017-nv-passenger-van-press-kit"
+  ],
+  "e2nbr17": [
+   "Nissan 2017 NV Passenger brochure, Maximum Towing",
+   "https://www.nissanusa.com/content/dam/Nissan/us/vehicle-brochures/2017/2017-nv-passenger-brochure-en.pdf"
+  ],
+  "e2nbr19": [
+   "Nissan 2019 NV Passenger brochure (dealer-hosted copy)",
+   "https://xr793.com/wp-content/uploads/2019/05/2019-Nissan-NV-Passenger.pdf"
+  ],
+  "e2nn20": [
+   "Nissan 2020 NV Passenger press kit, specs",
+   "https://usa.nissannews.com/releases/2020-nissan-nv-passenger-press-kit"
+  ],
+  "e2nn21": [
+   "Nissan 2021 NV3500 HD Passenger release, specs",
+   "https://usa.nissannews.com/releases/2021-nissan-nv-3500-hd-passenger-van"
+  ],
+  "e2ccnv12a": [
+   "cars.com, 2012 NV Passenger 3500 V6 S specs",
+   "https://www.cars.com/research/nissan-nv_passenger-2012/specs/350729/"
+  ],
+  "e2ccnv12b": [
+   "cars.com, 2012 NV Passenger 3500 V8 SV specs",
+   "https://www.cars.com/research/nissan-nv_passenger-2012/specs/350732"
+  ],
+  "e2ccnv20a": [
+   "cars.com, 2020 NV3500 HD S V6 specs",
+   "https://www.cars.com/research/nissan-nv_passenger_nv3500_hd-2020/specs"
+  ],
+  "e2ccnv20b": [
+   "cars.com, 2020 NV3500 HD SL V8 specs",
+   "https://www.cars.com/research/nissan-nv_passenger_nv3500_hd-2020/specs/406053/"
+  ],
+  "e2kia20": [
+   "Kia America media, 2020 Telluride specifications",
+   "https://kiamedia.com/us/en/models/telluride/2020/specifications"
+  ],
+  "e2kia22": [
+   "Kia America media, 2022 Telluride specifications",
+   "https://www.kiamedia.com/us/en/models/telluride/2022/specifications"
+  ],
+  "e2kia25": [
+   "Kia.com, 2025 Telluride SX Prestige X-Pro specs",
+   "https://kia.com/us/en/telluride/specs.SX%20Prestige%20X-Pro"
+  ],
+  "e2cc21tla": [
+   "cars.com, 2021 Telluride EX FWD specs",
+   "https://www.cars.com/research/kia-telluride-2021/specs/414367"
+  ],
+  "e2cc21tlb": [
+   "cars.com, 2021 Telluride EX AWD specs",
+   "https://www.cars.com/research/kia-telluride-2021/specs/414371"
+  ],
+  "e2cc23tl": [
+   "cars.com, 2023 Telluride LX FWD specs",
+   "https://www.cars.com/research/kia-telluride-2023/specs/433627/"
+  ],
+  "e2cc23tlx": [
+   "cars.com, 2023 Telluride SX Prestige X-Pro specs",
+   "https://www.cars.com/research/kia-telluride-2023/specs/433640/"
+  ],
+  "e2cc25tl": [
+   "cars.com, 2025 Telluride EX AWD specs",
+   "https://www.cars.com/research/kia-telluride-2025/specs/464408/"
+  ],
+  "e2cc25tlx": [
+   "cars.com, 2025 Telluride SX-Prestige X-Pro specs",
+   "https://www.cars.com/research/kia-telluride-2025/specs/464414/"
+  ],
+  "e2ed24tlx": [
+   "Edmunds, 2024 Telluride SX-Prestige X-Pro features & specs",
+   "https://www.edmunds.com/kia/telluride/2024/st-401996057/features-specs"
+  ],
+  "e2isc20tl": [
+   "iSeeCars, 2020 Kia Telluride specs",
+   "https://www.iseecars.com/car/2020-kia-telluride-specs"
+  ],
+  "e2tbrgh24": [
+   "Toyota 2024 Grand Highlander eBrochure, specifications",
+   "https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/grandhighlander_ebrochure.pdf"
+  ],
+  "e2tprgh25": [
+   "Toyota pressroom, Grand Highlander adds Hybrid Nightshade and LE for 2025",
+   "https://pressroom.toyota.com/toyota-grand-highlander-adds-hybrid-nightshade-edition-and-le-grade-for-2025/"
+  ],
+  "e2tprgh24": [
+   "Toyota pressroom, 2024 Grand Highlander release PDF (drivetrains)",
+   "https://pressroom.toyota.com/?generate_pdf=84546"
+  ],
+  "e2edgh24a": [
+   "Edmunds, 2024 Grand Highlander XLE AWD features & specs",
+   "https://www.edmunds.com/toyota/grand-highlander/2024/st-401991568/features-specs"
+  ],
+  "e2edgh24b": [
+   "Edmunds, 2024 Grand Highlander Hybrid MAX Platinum features & specs",
+   "https://edmunds.com/toyota/grand-highlander-hybrid/2024/st-401993094/features-specs"
+  ],
+  "e2iscgh24h": [
+   "iSeeCars, 2024 Grand Highlander Hybrid specs (FWD/AWD split)",
+   "https://www.iseecars.com/car/2024-toyota-grand_highlander_hybrid-specs"
+  ],
+  "e2tsbsi21": [
+   "Toyota 2021 Sienna SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2021_sienna_en_SourceBook.pdf"
+  ],
+  "e2tsbsi25": [
+   "Toyota 2025 Sienna SourceBook, specs",
+   "https://engage.toyota.com/static/sourcebooks/2025_sienna_en_SourceBook.pdf"
+  ],
+  "e2tcsi25": [
+   "toyota.com Sienna compare summary (2025 XLE 7-pass Hybrid AWD)",
+   "https://www.toyota.com/sienna/compare/summary/82176802023/5066212023/5322502023"
+  ],
+  "e2ccsi23": [
+   "cars.com, 2023 Sienna XSE 25th Anniversary AWD specs",
+   "https://www.cars.com/research/toyota-sienna-2023/specs/429262"
+  ]
+ }
+}

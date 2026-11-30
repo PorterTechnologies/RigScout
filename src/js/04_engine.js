@@ -54,7 +54,8 @@ function ev(r,c,P,ov){
  const tw=T?(pos(P.twLb)>0?pos(P.twLb):Math.round(T*twPct/100)):0;
  const pay=c.pay||r.pay;
  let cap=ov.pay||(P.best?pay.m:pay.t);
- const t=ov.t||c.t, g=ov.g||c.g||null;
+ // A fifth-wheel/gooseneck rating, where one is published, replaces the conventional one.
+ const t=ov.t||(fw&&c.fw)||c.t, g=ov.g||c.g||null;
  const curb=c.curb||r.curb;
  let cw=curb?(P.best?curb[0]:curb[1]):null;
  if(ov.pay&&ov.gvwr)cw=ov.gvwr-ov.pay;
