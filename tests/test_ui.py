@@ -56,6 +56,18 @@ document.addEventListener('securitypolicyviolation',
 """
 
 
+# Most tests start from a visitor who has already answered the start page, so they land on
+# the Rigs view with the default rig. The start-page tests open a first visit instead.
+SEEN_START = """try { if (!localStorage.getItem('rigscout.v1'))
+  localStorage.setItem('rigscout.v1', JSON.stringify({done: 1})); } catch (e) {}"""
+
+UNNAMED_CONTROLS = """() => [...document.querySelectorAll('input, select, textarea, button')]
+    .filter(e => e.offsetParent !== null)
+    .filter(e => !((e.getAttribute('aria-label') || '') + [...(e.labels || [])].map(l => l.textContent).join('')
+                   + (e.tagName === 'BUTTON' ? e.textContent : '')).trim())
+    .map(e => e.outerHTML.slice(0, 90))"""
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8'}
@@ -92,12 +104,14 @@ def browser():
 class Watched:
     """A page plus everything it did that a clean page should never do."""
 
-    def __init__(self, browser, size, origin):
+    def __init__(self, browser, size, origin, seen_start=True):
         w, h = VIEWPORTS[size]
         self.ctx = browser.new_context(viewport={'width': w, 'height': h})
         self.page = self.ctx.new_page()
         self.problems, self.external = [], []
         self.page.add_init_script(WATCH_CSP)
+        if seen_start:
+            self.page.add_init_script(SEEN_START)
         self.page.on('pageerror', lambda e: self.problems.append(f'pageerror: {e}'))
         self.page.on('console', lambda m: self.problems.append(f'console.{m.type}: {m.text}')
                      if m.type in ('error', 'warning') else None)
@@ -131,6 +145,17 @@ class Watched:
 def watched(request, browser, base_url):
     origin = re.match(r'https?://[^/]+', base_url).group(0)
     w = Watched(browser, request.param, origin)
+    w.base = base_url
+    w.size = request.param
+    yield w
+    w.close()
+
+
+@pytest.fixture(params=list(VIEWPORTS))
+def first_visit(request, browser, base_url):
+    """A page with nothing stored: the visitor has never answered the start page."""
+    origin = re.match(r'https?://[^/]+', base_url).group(0)
+    w = Watched(browser, request.param, origin, seen_start=False)
     w.base = base_url
     w.size = request.param
     yield w
@@ -374,11 +399,7 @@ def test_accessibility_basics(watched):
     page = watched.open(watched.base)
     page.evaluate("document.querySelector('#rigedit').open = true")
     settle(page)
-    unnamed = page.evaluate("""() => [...document.querySelectorAll('input, select, textarea, button')]
-        .filter(e => e.offsetParent !== null)
-        .filter(e => !((e.getAttribute('aria-label') || '') + [...(e.labels || [])].map(l => l.textContent).join('')
-                       + (e.tagName === 'BUTTON' ? e.textContent : '')).trim())
-        .map(e => e.outerHTML.slice(0, 90))""")
+    unnamed = page.evaluate(UNNAMED_CONTROLS)
     assert not unnamed, unnamed
     assert page.evaluate('document.documentElement.lang') == 'en'
     assert page.locator('h1').count() == 1
@@ -508,3 +529,82 @@ def test_vin_input_errors(watched):
     click(page, '#vinLook')
     assert 'Type or paste the VIN first' in page.inner_text('#vinNet')
     watched.assert_clean()
+
+
+def card_meta(page):
+    return page.locator('#list article.card .ch .meta').all_inner_texts()
+
+
+def test_first_visit_starts_with_what_you_tow(first_visit):
+    page = first_visit.open(first_visit.base)
+    assert page.locator('#v-start').is_visible() and page.locator('#v-rigs').is_hidden()
+    assert page.get_attribute('#tabs a[data-v=start]', 'aria-current') == 'page'
+    # Nothing is assumed: no trailer picked, two riders, no kids.
+    assert page.locator('#towTiles button[aria-pressed=true]').count() == 0
+    assert page.locator('#towTiles button').count() == 9
+    assert page.locator('#towMore').is_hidden()
+    assert (page.input_value('#sAd'), page.input_value('#sKd')) == ('2', '0')
+    assert page.locator('h1').count() == 1
+    click(page, '#towTiles [data-tow=fw]')
+    assert page.get_attribute('#towTiles [data-tow=fw]', 'aria-pressed') == 'true'
+    assert page.locator('#towMore').is_visible()
+    assert page.input_value('#sW') == '12500'
+    assert page.locator('#towSizes button').count() == 2
+    assert 'only pickups' in page.inner_text('#towNote')
+    assert page.is_disabled('#vTypes [data-vt=suv]') and page.is_disabled('#vTypes [data-vt=minivan]')
+    assert page.get_attribute('#vTypes [data-vt=truck]', 'aria-pressed') == 'true'
+    assert page.get_attribute('#vTypes [data-vt=hdtruck]', 'aria-pressed') == 'true'
+    assert page.input_value('#sTow') == '12500' and page.is_disabled('#sTow')
+    assert re.match(r'^\d+ vehicles? fits? and \d+ (is|are) tight', page.inner_text('#sCount')), page.inner_text('#sCount')
+    click(page, '#towSizes button[data-sz=s-bigfw]')
+    assert page.input_value('#sW') == '14500'
+    assert not page.evaluate('document.documentElement.scrollWidth > document.documentElement.clientWidth')
+    assert not page.evaluate(UNNAMED_CONTROLS)
+    click(page, '#sGo')
+    page.wait_for_function("location.hash === '#rigs'")
+    settle(page)
+    assert page.locator('#v-rigs').is_visible() and page.locator('#v-start').is_hidden()
+    assert '2 people and the 14,500-lb big fifth wheel' in page.text_content('#headline'), page.text_content('#headline')
+    meta = card_meta(page)
+    assert meta and all('pickup' in m for m in meta), meta
+    # The answers stick: the next visit goes straight to the results.
+    page.goto(first_visit.base)
+    settle(page)
+    assert page.locator('#v-rigs').is_visible()
+    first_visit.assert_clean()
+
+
+def test_start_picks_set_the_search(first_visit):
+    page = first_visit.open(first_visit.base)
+    click(page, '#towTiles [data-tow=boat]')
+    assert page.input_value('#sW') == '4000'
+    set_value(page, '#sW', '5200')
+    assert page.input_value('#sTow') == '5500'
+    assert 'under your trailer' in page.inner_text('#vTypes [data-vt=minivan]')
+    page.select_option('#sMk', 'Toyota')
+    settle(page)
+    models = page.locator('#sMd option').all_inner_texts()
+    assert models[0] == 'Any model' and 'Sequoia' in models and 'Tundra CrewMax' in models, models
+    set_value(page, '#sKd', '2')
+    click(page, '#sGo')
+    page.wait_for_function("location.hash === '#rigs'")
+    settle(page)
+    assert '4 people and the 5,200-lb boat' in page.text_content('#headline'), page.text_content('#headline')
+    titles = page.locator('#list article.card h3').all_inner_texts()
+    assert titles and all('Toyota' in t for t in titles), titles
+    assert not any('Sienna' in t for t in titles), 'rated under the trailer'
+    assert page.input_value('#fmk') == 'Toyota'
+    # Back to the start page: the answers are still there to change.
+    click(page, '.leadacts a[href="#start"]')
+    page.wait_for_function("location.hash === '#start'")
+    settle(page)
+    assert page.get_attribute('#towTiles [data-tow=boat]', 'aria-pressed') == 'true'
+    assert page.input_value('#sW') == '5200' and page.input_value('#sMk') == 'Toyota'
+    click(page, '#towTiles [data-tow=none]')
+    assert page.locator('#towMore').is_hidden()
+    assert page.input_value('#sTow') == '' and not page.is_checked('#sTowAuto')
+    click(page, '#sSkip')
+    page.wait_for_function("location.hash === '#rigs'")
+    settle(page)
+    assert re.match(r'^\d+ of \d+ rigs? carr(y|ies) 4 people comfortably', page.text_content('#headline')), page.text_content('#headline')
+    first_visit.assert_clean()

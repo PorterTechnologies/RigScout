@@ -101,7 +101,7 @@ function renderTrailer(){const P=S.P,T=num(P.trailer),t=TBY[P.tpick],f=P.tdec;le
   h+=`<div class="tcard"><p><b>${esc(tTitle(t))}</b> · ${esc(t.kind)} · ${fw?'fifth wheel':'bumper-pull'} · ${ftIn(t.len)}${t.sl?' · sleeps '+t.sl:''} ${cfTag(t.conf)}</p>`+
    `<p class="meta">Dry ${n(t.uvw)} lb · GVWR ${n(t.gvwr)} lb · dry ${fw?'pin':'hitch'} ${n(t.hitch)} lb (${pct(t.hitch/t.uvw)} of dry)</p>`+
    `<p class="meta">${T===t.gvwr?'Loaded weight is set to its GVWR, the most it can weigh.':`Its GVWR is ${n(t.gvwr)} lb; you’ve entered ${n(T)} lb loaded.`} ${t.y} figures; other years differ, and your trailer’s labels win.${t.note?' '+esc(t.note):''} <a href="${esc(t.src[1])}">${esc(t.src[0])}</a></p></div>`}
- else if(t)h+=`<div class="tcard"><p class="meta"><b>${esc(t.n)}</b>: typical planning numbers, ${n(t.w)} lb loaded and about ${t.len} ft long. Swap in your trailer’s GVWR when you have it.</p></div>`;
+ else if(t)h+=`<div class="tcard"><p class="meta"><b>${esc(t.n)}</b>: typical planning numbers, ${n(t.w)} lb loaded and about ${t.len} ft long.${T&&T!==t.w?` You’ve entered ${n(T)} lb.`:''} Swap in your trailer’s GVWR when you have it.</p></div>`;
  $('#tinfo').innerHTML=h;
  const l=P.tl||{},g=num(l.g),u=num(l.u),hw=num(l.h),out=[];
  if(g&&u)out.push(g>u?`Cargo capacity ${n(g-u)} lb (GVWR minus dry weight).`:'The GVWR should be above the dry weight — check both labels.');

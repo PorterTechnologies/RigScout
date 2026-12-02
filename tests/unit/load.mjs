@@ -1,5 +1,5 @@
 // RigScout unit-test loader · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
-// Runs src/js/01–07 (everything except the DOM wiring in 08_init.js) in a fresh VM context,
+// Runs src/js/01–07, 06b included (everything except the DOM wiring in 08_init.js) in a fresh VM context,
 // the same strict-mode, single-scope way build.py bundles them, and hands back the functions.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,9 @@ const NAMES = `$ esc num n sg pct VL C SRC DB TSIZE TCAT TBY tTitle ftIn BODY CO
  better mpgOf rangeOf cfgOK recOK evalAll SORTS headline lvl ticketHTML cardHTML specsHTML listingModels linksHTML
  seatTxt stickerOv csv csvCell vinCheck vinYear decodeVin brandMatch stickerLinks fromNhtsa parseText matchRecs
  matchCfg VPIC vpic vpicMemo netErr nhtsaNote gvClass gvTxt tidyName trailerFacts catMatches
- RT RTS rtCfg ratingList ratingRows ratingsHTML`.split(/\s+/).filter(Boolean);
+ RT RTS rtCfg ratingList ratingRows ratingsHTML
+ TOWK TOWBY VTYPE PICKUPS minTowFor minTow typeMax modelsOf makeList modelList towKindOf startState setTow
+ setRiders toggleType startCountText`.split(/\s+/).filter(Boolean);
 
 // Plain copy, so node:assert's deepStrictEqual can compare objects made in the VM's own realm.
 export const plain = x => JSON.parse(JSON.stringify(x));

@@ -1,10 +1,10 @@
 # RigScout test cases
 
-135 test cases: 102 unit tests in Node, 8 build-output tests, 20 browser tests and 5 theme tests. Most browser tests and all theme tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 159 checks.
+149 test cases: 114 unit tests in Node, 8 build-output tests, 22 browser tests and 5 theme tests. Most browser tests and all theme tests run at both phone (390×844) and desktop (1280×900) sizes, so a full run is 175 checks.
 
 | Suite | Runs where | Command |
 |---|---|---|
-| Unit (U, D, E, F, L, N, R) | Node 22+ with no dependencies; CI uses the current Node LTS | `node --test 'tests/unit/*.test.mjs'` |
+| Unit (U, D, E, F, L, N, R, S) | Node 22+ with no dependencies; CI uses the current Node LTS | `node --test 'tests/unit/*.test.mjs'` |
 | Build output (B) | Python 3.10+ with pytest | `pytest -q tests/test_build.py` |
 | Browser (P) | Python + Playwright Chromium; served from `/vibecoded/RigScout/` | `pytest -q tests/test_ui.py` |
 | Theme (T) | Same as Browser; `SHOTS_DIR=shots` also saves light and dark screenshots | `pytest -q tests/test_theme.py` |
@@ -123,6 +123,21 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **N07** NHTSA caveats are shown escaped and only when there is a real error code
 - **N08** A slow NHTSA answer is aborted after 15 seconds
 
+### Start page: what you tow, then the vehicle (`tests/unit/start.test.mjs`)
+
+- **S01** Every tow choice offers real sizes, and every typical size belongs to exactly one choice · new
+- **S02** Picking a travel trailer sets the rig from its typical size and the tow-rating floor · new
+- **S03** The tow-rating floor rounds the trailer up to the next 500 lb and follows later weight changes · new
+- **S04** A fifth wheel keeps the search to pickups, and switching away gives the other types back · new
+- **S05** Nothing to tow clears the trailer and the tow-rating floor · new
+- **S06** A boat keeps its lighter tongue and the boat tongue floor · new
+- **S07** Riders by count keep weights already entered and add sample weights for new people · new
+- **S08** Make and model narrow the list, badge twins included · new
+- **S09** The model list follows the chosen make and vehicle types, one entry per name · new
+- **S10** Each vehicle type reports its strongest published rating · new
+- **S11** A rig saved before the start page fills in what it tows; a first visit starts with nothing picked · new
+- **S12** The start page count says how many fit and how many the choices leave out · new
+
 ### Rendered cards, ticket, specs and links (`tests/unit/render.test.mjs`)
 
 - **R01** Cards flag an unconfirmed payload and leave sourced ones alone (on a copy marked unconfirmed, since none is left)
@@ -171,6 +186,8 @@ Every pull request runs all three suites in GitHub Actions before anything can p
 - **P17** `test_saved_vehicle_without_sticker_numbers_opens` (phone and desktop) · new
 - **P18** `test_lookup_server_error_is_explained` (phone and desktop) · new
 - **P19** `test_vin_input_errors` (phone and desktop) · new
+- **P21** `test_first_visit_starts_with_what_you_tow` (phone and desktop) · new
+- **P22** `test_start_picks_set_the_search` (phone and desktop) · new
 
 ### Porter Tech theme (`tests/test_theme.py`, Chromium via Playwright)
 

@@ -36,12 +36,15 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // ===== State (this browser; optional sync) =====
 const LS='rigscout.v1';
 const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0,tpick:'',tvin:'',tdec:null,tl:{g:0,u:0,h:0}},
- F:{bodies:[],y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,q:'',sort:'fit',all:0},
- L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}}};
+ F:{bodies:[],mk:'',md:'',y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,towAuto:0,q:'',sort:'fit',all:0},
+ L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}},start:{tow:'',size:'',fwAuto:0},done:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function merge(a,b){for(const k in b){const x=b[k];if(x&&typeof x==='object'&&!Array.isArray(x)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],x);else if(x!==undefined)a[k]=x}return a}
 let S=clone(DEF);
-try{const raw=localStorage.getItem(LS);if(raw)S=merge(clone(DEF),JSON.parse(raw))}catch(e){}
+// FRESH: nothing stored yet (a first visit). LEGACY: a rig saved before the start page existed,
+// so the start page fills in what it tows from that rig once.
+let FRESH=true,LEGACY=false;
+try{const raw=localStorage.getItem(LS);if(raw){FRESH=false;const o=JSON.parse(raw);LEGACY=!!o&&typeof o==='object'&&!o.start;S=merge(clone(DEF),o)}}catch(e){}
 function save(push=true){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(push)queuePush()}
 
 // ===== Tow math =====
@@ -106,9 +109,11 @@ const mpgOf=(r,c)=>c.mpg||r.mpg||null;
 const rangeOf=(r,c)=>{const m=mpgOf(r,c);return m&&r.tank?Math.round(r.tank*m[1]*0.5):null};
 
 // ===== Filters =====
-function cfgOK(r,c){const F=S.F,f=c.f||r.f;if(!F.fuel[f])return false;if(F.awd&&!/4x4|AWD/.test(c.d))return false;if(F.tow&&c.t<F.tow)return false;if(F.mpg){const m=mpgOf(r,c);if(!m||m[2]<F.mpg)return false}return true}
+function cfgOK(r,c){const F=S.F,f=c.f||r.f;if(!F.fuel[f])return false;if(F.awd&&!/4x4|AWD/.test(c.d))return false;const mt=minTow();if(mt&&c.t<mt)return false;if(F.mpg){const m=mpgOf(r,c);if(!m||m[2]<F.mpg)return false}return true}
 function recOK(r){const F=S.F;
  if(F.bodies.length&&!F.bodies.includes(r.body))return false;
+ if(F.mk&&!makes(r).includes(F.mk))return false;
+ if(F.md&&!modelsOf(r).includes(F.md))return false;
  if(r.y[1]<F.y0||r.y[0]>F.y1)return false;
  if(F.cap&&!r.cap)return false;
  if(F.leg3&&!(r.leg3>=F.leg3))return false;
