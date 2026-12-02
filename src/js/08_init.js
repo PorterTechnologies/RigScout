@@ -147,5 +147,5 @@ window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
 // A first visit starts from a neutral two-person rig with nothing picked; the start page asks the rest.
-if(FRESH)setRiders(2,0);startState();
+if(FRESH){setRiders(2,0);Object.assign(S.P,{trailer:0,tname:'',tpick:'',tlen:0})}startState();
 fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
