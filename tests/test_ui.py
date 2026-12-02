@@ -545,6 +545,7 @@ def test_first_visit_starts_with_what_you_tow(first_visit):
     assert page.locator('#towMore').is_hidden()
     assert (page.input_value('#sAd'), page.input_value('#sKd')) == ('2', '0')
     assert page.locator('h1').count() == 1
+    assert 'under your trailer' not in page.inner_text('#vTypes')
     click(page, '#towTiles [data-tow=fw]')
     assert page.get_attribute('#towTiles [data-tow=fw]', 'aria-pressed') == 'true'
     assert page.locator('#towMore').is_visible()
