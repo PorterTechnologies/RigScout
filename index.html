@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build 19a2e5c2237f -->
+<!-- RigScout · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/RigScout --><!-- build a5481fab1acb -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4ChYMWTGjBuRuyjO88x8M5EllFzEdB2+suh/nOr2Ukc='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https://vpic.nhtsa.dot.gov; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MNEa6HVl55opeKQEhT6WxdxQk9YD+/eP4yE8UoKWy9M='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https://vpic.nhtsa.dot.gov; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>RigScout · family tow-vehicle finder</title>
-<meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
+<title>RigScout · used tow-vehicle finder</title>
+<meta name="description" content="Tell RigScout what you tow, from a pop-up camper to a fifth wheel or a boat, and the kind of vehicle you want. It finds used SUVs, vans and pickups that tow it, with payload, tongue weight, tow rating and seating checked together.">
 <meta name="theme-color" content="#0e0e0e">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3c437'/%3E%3Cpath d='M5 19h15v5H5z' fill='%2316130a'/%3E%3Cpath d='M19 15h4v9h-4z' fill='%2316130a'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%2316130a'/%3E%3C/svg%3E">
@@ -231,6 +231,30 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
 .rtf label.f{margin:0}
 .rt td small{display:block;max-width:34em;line-height:1.35}
 .rt td:nth-child(2){min-width:14em}
+/* Start page: what you tow, then the vehicle you want. Tiles are big tap targets; the picked one gets the placard edge. */
+h2.big{font:700 clamp(30px,5.4vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.steps{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.step{margin:0;display:grid;gap:12px}
+.step h3{display:flex;align-items:center;gap:10px}
+.stepn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--plac);color:var(--plink);font:700 18px/30px Barlow,sans-serif;text-align:center}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:64px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.tile b{font:600 17px/1.15 "Barlow Condensed",sans-serif}
+.tile span{font:400 13px/1.3 Barlow,sans-serif;color:var(--mute)}
+.tile[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--plact);box-shadow:0 0 0 1px var(--plact)}
+.tile[aria-pressed=true] b::before{content:"✓ ";color:var(--plact)}
+.tile.low span{color:var(--warn)}
+.tile:disabled span{color:var(--dim)}
+.stepmore{padding:0}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.chip[aria-pressed=true]{color:var(--bg)}
+.sgap{margin-top:4px}
+.step h4{margin:4px 0 0}
+.startgo{margin-top:16px;display:grid;gap:10px}
+.startgo .count{margin:0;color:var(--ink)}
+.leadacts{margin-top:10px}
+.btn.mini{min-height:36px;padding:0 10px;font-size:14px}
 
 </style>
 </head>
@@ -239,6 +263,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
  <a class="pt-home" href="https://portertech.llc/vibecoded/" aria-label="All Porter Tech apps"><span class="pt-mark" aria-hidden="true"></span></a>
  <div class="brand"><i></i>RigScout</div>
  <nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#start" data-v="start">Start</a>
   <a href="#rigs" data-v="rigs">Rigs</a>
   <a href="#lot" data-v="lot">At the lot</a>
   <a href="#compare" data-v="compare">Compare <b id="pinN"></b></a>
@@ -247,8 +272,44 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
  <button type="button" class="pt-toggle" data-pt-toggle data-next="light" aria-label="Switch to light theme" title="Switch to light theme"><svg class="pt-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="pt-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
 </div></header>
 <main class="wrap">
+<section class="view" id="v-start" hidden>
+ <div class="lead"><h2 class="big">What are you towing?</h2><p class="sub">Start with the trailer, then the kind of vehicle you want. RigScout checks every used tow vehicle it knows against your answers: tow rating, payload, hitch and seats.</p></div>
+ <div class="steps">
+  <section class="panel step" aria-labelledby="st1h"><h3 id="st1h"><span class="stepn" aria-hidden="true">1</span>What do you want to tow?</h3>
+   <div class="tiles" id="towTiles" role="group" aria-label="What you tow"></div>
+   <div id="towMore" class="fields stepmore" hidden>
+    <div class="chips wrapchips" id="towSizes" aria-label="Trailer size"></div>
+    <div class="two"><label class="f">Loaded weight, roughly (lb)<input id="sW" type="number" inputmode="numeric" min="0" step="100"></label><label class="f">Length (ft)<input id="sLen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+    <p class="meta" id="towNote"></p>
+   </div>
+  </section>
+  <section class="panel step" aria-labelledby="st2h"><h3 id="st2h"><span class="stepn" aria-hidden="true">2</span>What vehicle are you after?</h3>
+   <div class="tiles vt" id="vTypes" role="group" aria-label="Vehicle types"></div>
+   <div class="fgrid sgap">
+    <label class="f">Make<select id="sMk"></select></label>
+    <label class="f">Model<select id="sMd"></select></label>
+    <label class="f">Model years from<select id="sY0"></select></label>
+    <label class="f">to<select id="sY1"></select></label>
+   </div>
+   <h4>Who rides along</h4>
+   <div class="two"><label class="f">People 13 and older<input id="sAd" type="number" inputmode="numeric" min="1" max="15"></label><label class="f">Kids under 13<input id="sKd" type="number" inputmode="numeric" min="0" max="14"></label></div>
+   <h4>What matters to you</h4>
+   <div class="tgs"><label class="tg"><input type="checkbox" id="sCap"> Captain’s chairs</label><label class="tg"><input type="checkbox" id="sAwd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="sgas"> Gas</label><label class="tg"><input type="checkbox" id="sdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="shybrid"> Hybrid</label></div>
+   <div class="fgrid">
+    <label class="f">Min tow rating (lb)<input id="sTow" type="number" inputmode="numeric" step="500" min="0"></label>
+    <label class="f">Min combined MPG<input id="sMpg" type="number" inputmode="numeric" min="0"></label>
+    <label class="f">Budget, max price ($)<input id="sPrice" type="number" inputmode="numeric" min="0" step="1000"></label>
+    <label class="f">ZIP for listing searches<input id="sZip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+    <label class="f">Sort results by<select id="sSort"></select></label>
+   </div>
+   <label class="tg"><input type="checkbox" id="sTowAuto"> Set the min tow rating from my trailer</label>
+   <p class="meta">Budget and ZIP go into the listing-site searches; RigScout itself doesn’t track prices.</p>
+  </section>
+ </div>
+ <div class="startgo panel"><p class="count" id="sCount" role="status" aria-live="polite"></p><div class="acts"><button class="pri" id="sGo" type="button">Show matching vehicles</button><button class="ghost" id="sSkip" type="button">Skip to the full list</button></div></div>
+</section>
 <section class="view" id="v-rigs">
- <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p></div>
+ <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p><p class="leadacts"><a class="btn mini" href="#start">Change what you tow or want</a></p></div>
  <div class="grid">
   <aside class="rigpanel" aria-label="Your rig">
    <div class="fig" id="fig"><svg id="rigsvg" role="img" aria-label="Side view of the selected tow vehicle and trailer"></svg></div>
@@ -291,13 +352,14 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
    <div id="fpanel" class="fpanel" hidden>
     <div class="fgrid">
      <label class="f">Model years from<select id="y0"></select></label><label class="f">to<select id="y1"></select></label>
+     <label class="f">Make<select id="fmk"></select></label><label class="f">Model<select id="fmd"></select></label>
      <label class="f">Search<input id="q" placeholder="suburban, diesel, ford…"></label>
      <label class="f">Min tow rating (lb)<input id="ftow" type="number" inputmode="numeric" step="500" min="0"></label>
      <label class="f">Min combined MPG<input id="fmpg" type="number" inputmode="numeric" min="0"></label>
      <label class="f">Min 3rd-row legroom (in)<input id="fleg" type="number" inputmode="decimal" step="0.5" min="0"></label>
      <label class="f">Min cargo behind 3rd row (cu ft)<input id="fcargo" type="number" inputmode="numeric" min="0"></label>
     </div>
-    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label></div>
+    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label><label class="tg"><input type="checkbox" id="ftowAuto"> Min tow rating from my trailer</label></div>
     <h4>Listing searches</h4>
     <div class="fgrid">
      <label class="f">ZIP code<input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
@@ -352,7 +414,7 @@ footer details{margin-bottom:10px}footer summary{min-height:44px;display:flex;al
   <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
  </details>
  <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
- <p>RigScout v1.3 · vehicle data compiled and source-checked November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
+ <p>RigScout v1.4 · vehicle data compiled and source-checked November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
  <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
 </footer>
 </main>
@@ -821,12 +883,15 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // ===== State (this browser; optional sync) =====
 const LS='rigscout.v1';
 const DEF={P:{tname:'',trailer:8500,type:'tt',twPct:12,twLb:0,tlen:0,tgPct:10,occ:[{n:'Adult',w:190,kid:0},{n:'Adult',w:150,kid:0},{n:'Child',w:90,kid:1},{n:'Child',w:70,kid:1},{n:'Child',w:55,kid:1},{n:'Child',w:45,kid:1}],cargo:150,hitch:100,acc:0,thresh:80,best:0,tpick:'',tvin:'',tdec:null,tl:{g:0,u:0,h:0}},
- F:{bodies:[],y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,q:'',sort:'fit',all:0},
- L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}}};
+ F:{bodies:[],mk:'',md:'',y0:2000,y1:2025,cap:0,awd:0,fuel:{gas:1,diesel:1,hybrid:1},leg3:0,cargo3:0,mpg:0,tow:0,towAuto:0,q:'',sort:'fit',all:0},
+ L:{zip:'',rad:150,price:0,miles:0,cl:''},pins:[],saved:[],sel:null,sync:0,ts:0,lot:{k:null,st:{},meta:{}},start:{tow:'',size:'',fwAuto:0},done:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function merge(a,b){for(const k in b){const x=b[k];if(x&&typeof x==='object'&&!Array.isArray(x)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],x);else if(x!==undefined)a[k]=x}return a}
 let S=clone(DEF);
-try{const raw=localStorage.getItem(LS);if(raw)S=merge(clone(DEF),JSON.parse(raw))}catch(e){}
+// FRESH: nothing stored yet (a first visit). LEGACY: a rig saved before the start page existed,
+// so the start page fills in what it tows from that rig once.
+let FRESH=true,LEGACY=false;
+try{const raw=localStorage.getItem(LS);if(raw){FRESH=false;const o=JSON.parse(raw);LEGACY=!!o&&typeof o==='object'&&!o.start;S=merge(clone(DEF),o)}}catch(e){}
 function save(push=true){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(push)queuePush()}
 
 // ===== Tow math =====
@@ -891,9 +956,11 @@ const mpgOf=(r,c)=>c.mpg||r.mpg||null;
 const rangeOf=(r,c)=>{const m=mpgOf(r,c);return m&&r.tank?Math.round(r.tank*m[1]*0.5):null};
 
 // ===== Filters =====
-function cfgOK(r,c){const F=S.F,f=c.f||r.f;if(!F.fuel[f])return false;if(F.awd&&!/4x4|AWD/.test(c.d))return false;if(F.tow&&c.t<F.tow)return false;if(F.mpg){const m=mpgOf(r,c);if(!m||m[2]<F.mpg)return false}return true}
+function cfgOK(r,c){const F=S.F,f=c.f||r.f;if(!F.fuel[f])return false;if(F.awd&&!/4x4|AWD/.test(c.d))return false;const mt=minTow();if(mt&&c.t<mt)return false;if(F.mpg){const m=mpgOf(r,c);if(!m||m[2]<F.mpg)return false}return true}
 function recOK(r){const F=S.F;
  if(F.bodies.length&&!F.bodies.includes(r.body))return false;
+ if(F.mk&&!makes(r).includes(F.mk))return false;
+ if(F.md&&!modelsOf(r).includes(F.md))return false;
  if(r.y[1]<F.y0||r.y[0]>F.y1)return false;
  if(F.cap&&!r.cap)return false;
  if(F.leg3&&!(r.leg3>=F.leg3))return false;
@@ -1223,6 +1290,101 @@ function applyParsed(o,out){const c=matchRecs(o);
  if(o.vin){$('#vin').value=o.vin;renderVin()}
  S.lot.k=null;setLot(key(r,i),{year:o.year,miles:o.miles,price:o.price,vin:o.vin});
  out.innerHTML=`<p>From the ${o.src}: <b>${title(r)}</b> — ${esc(r.cfg[i].e)}, ${r.cfg[i].d}${r.cfg[i].p?', '+esc(r.cfg[i].p):''}.</p><p class="meta">Read: ${esc(facts.join(', '))}.${o.pkg?'':' With no package mentioned, the lower rating is assumed.'}${c.length>1?` Also possible: ${c.slice(1).map(x=>esc(title(x))).join('; ')}.`:''}</p>`;return true}
+// RigScout · Start page: what you tow first, then the vehicle you want.
+// Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
+// The start page is a friendlier editor of the same state the Rigs view uses: picking what you
+// tow sets the rig (S.P) and the tow defaults, and the vehicle picks set the filters (S.F, S.L).
+
+// ===== What you tow =====
+// sizes are TSIZE ids (03_trailers.js); def is the size picked first.
+const TOWK=[
+ {k:'tt',n:'Travel trailer',d:'Bumper-pull camper',sizes:['s-small','s-mid','s-bunk','s-bigbunk'],def:'s-mid'},
+ {k:'fw',n:'Fifth wheel',d:'Hitches in a pickup bed',sizes:['s-fw','s-bigfw'],def:'s-fw'},
+ {k:'pop',n:'Pop-up or teardrop',d:'Light camper',sizes:['s-tear','s-popup'],def:'s-popup'},
+ {k:'toy',n:'Toy hauler',d:'Camper with a garage',sizes:['s-toy'],def:'s-toy'},
+ {k:'boat',n:'Boat',d:'Boat on its trailer',sizes:['s-boat'],def:'s-boat'},
+ {k:'util',n:'Utility or cargo trailer',d:'Open or enclosed',sizes:['s-util'],def:'s-util'},
+ {k:'car',n:'Car hauler',d:'With a car on it',sizes:['s-car'],def:'s-car'},
+ {k:'horse',n:'Horse trailer',d:'Bumper-pull, loaded',sizes:['s-horse'],def:'s-horse'},
+ {k:'none',n:'Nothing',d:'Just people and cargo',sizes:[],def:''}
+];
+const TOWBY=Object.fromEntries(TOWK.map(t=>[t.k,t]));
+// ===== What you drive =====
+const VTYPE=[['suv','3-row SUV'],['hdsuv','Heavy-duty SUV'],['xover','3-row crossover'],['minivan','Minivan'],['van','Passenger van'],['truck','Half-ton pickup'],['hdtruck','Heavy-duty pickup, ¾ ton and up']];
+const PICKUPS=['truck','hdtruck'];
+// The tow-rating floor the start page sets: the loaded trailer, rounded up to the next 500 lb.
+// Vehicles rated near it still show, marked Tight; ones rated below it are hidden.
+const minTowFor=w=>{w=num(w);return w>0?Math.ceil(w/500)*500:0};
+const minTow=()=>S.F.towAuto?minTowFor(S.P.trailer):num(S.F.tow);
+const typeMax=b=>Math.max(0,...DB.filter(r=>r.body===b).flatMap(r=>r.cfg.map(c=>c.t)));
+const modelsOf=r=>[r.mk+'|'+r.md,...(r.tw||[]).map(t=>t[0]+'|'+t[1])];
+const makeList=()=>[...new Set(DB.flatMap(makes))].sort();
+// Models on offer for the chosen make and vehicle types, newest generation first, one entry per name.
+function modelList(F){const seen=new Map();
+ for(const r of [...DB].sort((a,b)=>b.y[1]-a.y[1]))if(!F.bodies.length||F.bodies.includes(r.body))
+  for(const m of modelsOf(r)){const [mk,md]=m.split('|');if(F.mk&&mk!==F.mk)continue;if(!seen.has(m))seen.set(m,F.mk?md:mk+' '+md)}
+ return [...seen].sort((a,b)=>a[1].localeCompare(b[1]))}
+// What a saved rig tows, for visitors who set their rig up before the start page existed.
+function towKindOf(P){if(!pos(P.trailer))return {k:'none',size:''};
+ const s=TSIZE.find(x=>x.id===P.tpick);if(s){const t=TOWK.find(x=>x.sizes.includes(s.id));return {k:t.k,size:s.id}}
+ const c=TCAT.find(x=>x.id===P.tpick);
+ if(c)return {k:c.type==='fw'?'fw':/toy/.test(c.kind)?'toy':/tent/.test(c.kind)?'pop':'tt',size:''};
+ return {k:P.type==='fw'?'fw':'tt',size:''}}
+function startState(){if(!S.start||typeof S.start!=='object')S.start=clone(DEF.start);
+ if(LEGACY){LEGACY=false;if(!S.start.tow){const t=towKindOf(S.P);S.start.tow=t.k;S.start.size=t.size}}
+ return S.start}
+// Pick what you tow (and optionally its size): sets the rig and the tow-rating floor.
+function setTow(k,sz){const P=S.P,F=S.F,K=TOWBY[k];if(!K)return;const st=startState();
+ const wasFw=st.fwAuto;st.tow=k;st.fwAuto=0;
+ Object.assign(P,{twLb:0,tvin:'',tdec:null,tl:{g:0,u:0,h:0}});
+ if(k==='none'){st.size='';Object.assign(P,{trailer:0,tpick:'',tname:'',tlen:0,type:'tt'});F.towAuto=0;F.tow=0}
+ else{const s=TBY[K.sizes.includes(sz)?sz:K.def];st.size=s.id;
+  Object.assign(P,{tpick:s.id,trailer:s.w,tname:SHORT[s.id]||K.n.toLowerCase(),tlen:s.len,type:s.type});if(s.type==='tt')P.twPct=s.tw;
+  F.towAuto=1}
+ // A fifth wheel needs a pickup bed, so only pickups stay in the search; undo that when switching away.
+ if(P.type==='fw'){const pk=F.bodies.filter(b=>PICKUPS.includes(b));if(pk.length)F.bodies=pk;else{F.bodies=PICKUPS.slice();st.fwAuto=1}}
+ else if(wasFw&&F.bodies.length===2&&PICKUPS.every(b=>F.bodies.includes(b)))F.bodies=[];
+ if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md=''}
+// Riders by count: keeps the weights already entered, adds sample weights for anyone new.
+const AW=[190,150,170,160],KW=[90,70,55,45];
+function setRiders(a,k){a=Math.max(1,Math.min(15,Math.round(num(a))||1));k=Math.max(0,Math.min(15-a,Math.round(num(k))));
+ const ad=S.P.occ.filter(o=>!o.kid),kd=S.P.occ.filter(o=>o.kid);
+ while(ad.length<a)ad.push({n:'Adult',w:AW[ad.length]||170,kid:0});
+ while(kd.length<k)kd.push({n:'Child',w:KW[kd.length]||60,kid:1});
+ S.P.occ=[...ad.slice(0,a),...kd.slice(0,k)]}
+function toggleType(b){const F=S.F;if(!b){F.bodies=S.P.type==='fw'?PICKUPS.slice():[];return}
+ if(S.P.type==='fw'&&!PICKUPS.includes(b))return;
+ const i=F.bodies.indexOf(b);i>=0?F.bodies.splice(i,1):F.bodies.push(b);S.start.fwAuto=0;
+ if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md=''}
+function startCountText(list){
+ const fit=list.filter(x=>x.best.v==='fit').length,tight=list.filter(x=>x.best.v==='tight').length,hid=DB.length-list.length;
+ if(!list.length)return 'Nothing matches these choices yet. Try another type, make or year range.';
+ return `${fit} ${fit===1?'vehicle fits':'vehicles fit'} and ${tight} ${tight===1?'is':'are'} tight with these answers${hid?`; ${hid} ${hid===1?'is':'are'} left out by your choices`:''}.`}
+
+// ===== Start page rendering (browser only) =====
+function renderStart(){const st=startState(),P=S.P,F=S.F,K=TOWBY[st.tow],fw=P.type==='fw',T=num(P.trailer);
+ $('#towTiles').innerHTML=TOWK.map(t=>`<button type="button" class="tile" data-tow="${t.k}" aria-pressed="${st.tow===t.k}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join('');
+ const more=K&&K.k!=='none';$('#towMore').hidden=!more;
+ $('#towSizes').innerHTML=more&&K.sizes.length>1?K.sizes.map(id=>{const s=TBY[id];return `<button type="button" class="chip mini" data-sz="${id}" aria-pressed="${st.size===id}">${esc(s.n)} · ${n(s.w)} lb</button>`}).join(''):'';
+ $('#towNote').textContent=more?(fw?'A fifth wheel rides in a pickup bed and puts about 20% of its weight on the hitch, so only pickups are searched.':`Planning weight for a typical ${(SHORT[st.size]||K.n).toLowerCase()}, loaded. Use your trailer’s GVWR, the most it may weigh, if you know it.`):'';
+ $('#vTypes').innerHTML=`<button type="button" class="tile" data-vt="" aria-pressed="${fw?F.bodies.length===2&&PICKUPS.every(b=>F.bodies.includes(b)):!F.bodies.length}"><b>Any type</b><span>${fw?'Any pickup':'Show them all'}</span></button>`+
+  VTYPE.map(([b,l])=>{const mx=typeMax(b),off=fw&&!PICKUPS.includes(b),low=!off&&T>0&&mx<T;
+   return `<button type="button" class="tile${low?' low':''}" data-vt="${b}" aria-pressed="${F.bodies.includes(b)}"${off?' disabled':''}><b>${esc(l)}</b><span>${off?'No bed for a fifth wheel':`Rated up to ${n(mx)} lb${low?', under your trailer':''}`}</span></button>`}).join('');
+ const mk=$('#sMk');mk.innerHTML='<option value="">Any make</option>'+makeList().map(m=>`<option${m===F.mk?' selected':''}>${esc(m)}</option>`).join('');
+ const ml=modelList(F);$('#sMd').innerHTML='<option value="">Any model</option>'+ml.map(([v,l])=>`<option value="${esc(v)}"${v===F.md?' selected':''}>${esc(l)}</option>`).join('');
+ const tw=$('#sTow');tw.disabled=!!F.towAuto;if(F.towAuto)tw.value=minTow()||'';
+ $('#sTowAuto').checked=!!F.towAuto;$('#sTowAuto').disabled=!T;
+ $('#sCount').textContent=startCountText(evalAll());
+ $('#sGo').textContent=st.tow?'Show matching vehicles':'Show vehicles without a trailer picked'}
+// Typed fields: filled when the page opens or the state changes elsewhere, never while typing.
+function fillStart(){const P=S.P,F=S.F,L=S.L;
+ $('#sW').value=num(P.trailer)||'';$('#sLen').value=num(P.tlen)||'';
+ $('#sAd').value=P.occ.filter(o=>!o.kid).length;$('#sKd').value=P.occ.filter(o=>o.kid).length;
+ const ys=[];for(let y=2000;y<=2026;y++)ys.push(y);
+ $('#sY0').innerHTML=ys.map(y=>`<option${y===F.y0?' selected':''}>${y}</option>`).join('');$('#sY1').innerHTML=ys.map(y=>`<option${y===F.y1?' selected':''}>${y}</option>`).join('');
+ $('#sCap').checked=!!F.cap;$('#sAwd').checked=!!F.awd;['gas','diesel','hybrid'].forEach(f=>$('#s'+f).checked=!!F.fuel[f]);
+ $('#sMpg').value=F.mpg||'';$('#sTow').value=minTow()||'';$('#sSort').innerHTML=$('#sort').innerHTML;$('#sSort').value=F.sort;
+ $('#sPrice').value=L.price||'';$('#sZip').value=L.zip;renderStart()}
 // RigScout · NHTSA VIN lookups for the vehicle and the trailer, and the trailer picker.
 // Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -1326,7 +1488,7 @@ function renderTrailer(){const P=S.P,T=num(P.trailer),t=TBY[P.tpick],f=P.tdec;le
   h+=`<div class="tcard"><p><b>${esc(tTitle(t))}</b> · ${esc(t.kind)} · ${fw?'fifth wheel':'bumper-pull'} · ${ftIn(t.len)}${t.sl?' · sleeps '+t.sl:''} ${cfTag(t.conf)}</p>`+
    `<p class="meta">Dry ${n(t.uvw)} lb · GVWR ${n(t.gvwr)} lb · dry ${fw?'pin':'hitch'} ${n(t.hitch)} lb (${pct(t.hitch/t.uvw)} of dry)</p>`+
    `<p class="meta">${T===t.gvwr?'Loaded weight is set to its GVWR, the most it can weigh.':`Its GVWR is ${n(t.gvwr)} lb; you’ve entered ${n(T)} lb loaded.`} ${t.y} figures; other years differ, and your trailer’s labels win.${t.note?' '+esc(t.note):''} <a href="${esc(t.src[1])}">${esc(t.src[0])}</a></p></div>`}
- else if(t)h+=`<div class="tcard"><p class="meta"><b>${esc(t.n)}</b>: typical planning numbers, ${n(t.w)} lb loaded and about ${t.len} ft long. Swap in your trailer’s GVWR when you have it.</p></div>`;
+ else if(t)h+=`<div class="tcard"><p class="meta"><b>${esc(t.n)}</b>: typical planning numbers, ${n(t.w)} lb loaded and about ${t.len} ft long.${T&&T!==t.w?` You’ve entered ${n(T)} lb.`:''} Swap in your trailer’s GVWR when you have it.</p></div>`;
  $('#tinfo').innerHTML=h;
  const l=P.tl||{},g=num(l.g),u=num(l.u),hw=num(l.h),out=[];
  if(g&&u)out.push(g>u?`Cargo capacity ${n(g-u)} lb (GVWR minus dry weight).`:'The GVWR should be above the dry weight — check both labels.');
@@ -1388,22 +1550,25 @@ function fillFilters(){const F=S.F,L=S.L;
  $('#bodyChips').innerHTML=BCH.map(([k,l])=>`<button class="chip" data-b="${k}" aria-pressed="${k?F.bodies.includes(k):!F.bodies.length}">${l}</button>`).join('');
  const ys=[];for(let y=2000;y<=2026;y++)ys.push(y);
  $('#y0').innerHTML=ys.map(y=>`<option${y===F.y0?' selected':''}>${y}</option>`).join('');$('#y1').innerHTML=ys.map(y=>`<option${y===F.y1?' selected':''}>${y}</option>`).join('');
- $('#q').value=F.q;$('#ftow').value=F.tow||'';$('#fmpg').value=F.mpg||'';$('#fleg').value=F.leg3||'';$('#fcargo').value=F.cargo3||'';$('#fcap').checked=!!F.cap;$('#fawd').checked=!!F.awd;
+ $('#fmk').innerHTML='<option value="">Any make</option>'+makeList().map(m=>`<option${m===F.mk?' selected':''}>${esc(m)}</option>`).join('');
+ $('#fmd').innerHTML='<option value="">Any model</option>'+modelList(F).map(([v,l])=>`<option value="${esc(v)}"${v===F.md?' selected':''}>${esc(l)}</option>`).join('');
+ $('#q').value=F.q;$('#ftowAuto').checked=!!F.towAuto;$('#ftow').disabled=!!F.towAuto;$('#ftow').value=minTow()||'';$('#fmpg').value=F.mpg||'';$('#fleg').value=F.leg3||'';$('#fcargo').value=F.cargo3||'';$('#fcap').checked=!!F.cap;$('#fawd').checked=!!F.awd;
  ['gas','diesel','hybrid'].forEach(f=>$('#f'+f).checked=!!F.fuel[f]);$('#sort').value=F.sort;
  $('#zip').value=L.zip;$('#rad').value=L.rad;$('#lprice').value=L.price||'';$('#lmiles').value=L.miles||'';$('#cl').value=L.cl}
-function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0];F.q=$('#q').value.slice(0,60);F.tow=num($('#ftow').value);F.mpg=num($('#fmpg').value);F.leg3=num($('#fleg').value);F.cargo3=num($('#fcargo').value);F.cap=$('#fcap').checked?1:0;F.awd=$('#fawd').checked?1:0;
+function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0];F.q=$('#q').value.slice(0,60);F.mk=$('#fmk').value;F.md=$('#fmd').value;if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md='';F.towAuto=$('#ftowAuto').checked?1:0;if(!F.towAuto)F.tow=num($('#ftow').value);F.mpg=num($('#fmpg').value);F.leg3=num($('#fleg').value);F.cargo3=num($('#fcargo').value);F.cap=$('#fcap').checked?1:0;F.awd=$('#fawd').checked?1:0;
  ['gas','diesel','hybrid'].forEach(f=>F.fuel[f]=$('#f'+f).checked?1:0);F.sort=$('#sort').value;
  L.zip=$('#zip').value.replace(/\D/g,'').slice(0,5);L.rad=num($('#rad').value)||150;L.price=num($('#lprice').value);L.miles=num($('#lmiles').value);L.cl=$('#cl').value.toLowerCase().replace(/[^a-z]/g,'').slice(0,24)}
 
 // ===== Render scheduling, routing, events =====
 let rq=0;const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));
-function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer()}
+function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer();if(!$('#v-start').hidden)renderStart()}
 function schedule(){if(rq)return;rq=1;raf(()=>{rq=0;renderAll()})}
-function route(){const v=(location.hash||'#rigs').slice(1),ok=['rigs','lot','compare','saved'].includes(v)?v:'rigs';
- $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig()}
+// With no hash, a visitor who hasn't answered the start page yet lands on it.
+function route(){const v=location.hash.slice(1)||(S.done?'rigs':'start'),ok=['start','rigs','lot','compare','saved'].includes(v)?v:'rigs';
+ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig();if(ok==='start')fillStart()}
 function pin(k){const i=S.pins.indexOf(k);if(i>=0)S.pins.splice(i,1);else{S.pins.push(k);if(S.pins.length>3)S.pins.shift()}save();schedule()}
 document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[data-b],[data-w],[data-o="del"]');if(!b)return;
- if(b.dataset.b!==undefined){const k=b.dataset.b,F=S.F;if(!k)F.bodies=[];else{const i=F.bodies.indexOf(k);i>=0?F.bodies.splice(i,1):F.bodies.push(k)}save();fillFilters();schedule();return}
+ if(b.dataset.b!==undefined){const k=b.dataset.b,F=S.F;if(!k)F.bodies=[];else{const i=F.bodies.indexOf(k);i>=0?F.bodies.splice(i,1):F.bodies.push(k)}if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md='';save();fillFilters();schedule();return}
  if(b.dataset.w!==undefined){S.P.trailer=num(b.dataset.w);$('#trailer').value=S.P.trailer;save();schedule();return}
  if(b.dataset.o==='del'){S.P.occ.splice(+b.dataset.i,1);occRows();save();schedule();return}
  const a=b.dataset.act,k=b.dataset.k;
@@ -1426,7 +1591,7 @@ $('#rigedit').addEventListener('input',e=>{const t=e.target;if(t.closest('[data-
  else readRig();save();schedule()});
 $('#addOcc').addEventListener('click',()=>{S.P.occ.push({n:'Person',w:150,kid:0});occRows();save();schedule()});
 $('#rigReset').addEventListener('click',()=>{S.P=clone(DEF.P);fillRig();save();schedule()});
-$('#fpanel').addEventListener('input',()=>{readFilters();save();schedule()});
+$('#fpanel').addEventListener('input',e=>{readFilters();if(['fmk','fmd','ftowAuto'].includes(e.target.id))fillFilters();save();schedule()});
 $('#sort').addEventListener('change',()=>{readFilters();save();schedule()});
 $('#fBtn').addEventListener('click',()=>{const p=$('#fpanel');p.hidden=!p.hidden;$('#fBtn').setAttribute('aria-expanded',String(!p.hidden))});
 $('#fReset').addEventListener('click',()=>{S.F=clone(DEF.F);S.L=clone(DEF.L);fillFilters();save();schedule()});
@@ -1448,9 +1613,39 @@ $('#svBtn').addEventListener('click',()=>{const g=getK(S.lot.k)||getK(key(DB[0],
  S.saved.unshift(item);save();renderSaved();$('#svMsg').textContent=url&&!item.url?'Saved — the link was left off because it doesn’t start with https://.':'Saved to your list.'});
 $('#csvBtn').addEventListener('click',async()=>{const t=csv();try{await navigator.clipboard.writeText(t);$('#csvMsg').textContent='Copied — paste into a spreadsheet.'}catch(e){$('#csvMsg').textContent='Copy was blocked here; select the text below.';$('#savedList').insertAdjacentHTML('afterbegin',`<textarea readonly>${esc(t)}</textarea>`)}});
 $('#syncOn').addEventListener('change',e=>{S.sync=e.target.checked?1:0;save(false);if(S.sync)startSync();else{if(unsub){unsub();unsub=null}inited=false;setSync('Sync off — saving on this device only.')}});
+// ===== Start page =====
+function startChanged(){save();fillRig();fillFilters();renderStart();schedule()}
+$('#v-start').addEventListener('click',e=>{const b=e.target.closest('[data-tow],[data-sz],[data-vt]');if(!b||b.disabled)return;
+ if(b.dataset.tow!==undefined)setTow(b.dataset.tow);
+ else if(b.dataset.sz!==undefined)setTow(startState().tow,b.dataset.sz);
+ else toggleType(b.dataset.vt);
+ startChanged();if(b.dataset.vt===undefined)fillStart()});
+$('#v-start').addEventListener('input',e=>{const t=e.target,id=t.id,P=S.P,F=S.F,L=S.L;
+ if(id==='sW')P.trailer=Math.max(0,num(t.value));
+ else if(id==='sLen')P.tlen=Math.max(0,num(t.value));
+ else if(id==='sAd'||id==='sKd'){if(t.value==='')return;setRiders($('#sAd').value,$('#sKd').value)}
+ else if(id==='sMk'){F.mk=t.value;if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md=''}
+ else if(id==='sMd')F.md=t.value;
+ else if(id==='sY0'||id==='sY1'){F.y0=+$('#sY0').value;F.y1=+$('#sY1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0]}
+ else if(id==='sCap')F.cap=t.checked?1:0;
+ else if(id==='sAwd')F.awd=t.checked?1:0;
+ else if(/^s(gas|diesel|hybrid)$/.test(id))F.fuel[id.slice(1)]=t.checked?1:0;
+ else if(id==='sMpg')F.mpg=num(t.value);
+ else if(id==='sTow')F.tow=num(t.value);
+ else if(id==='sTowAuto'){F.towAuto=t.checked?1:0;if(!F.towAuto){F.tow=minTowFor(P.trailer);$('#sTow').value=F.tow||''}}
+ else if(id==='sPrice')L.price=num(t.value);
+ else if(id==='sZip')L.zip=t.value.replace(/\D/g,'').slice(0,5);
+ else if(id==='sSort')F.sort=t.value;
+ else return;
+ startChanged()});
+const startDone=()=>{S.done=1;save();location.hash='#rigs';window.scrollTo(0,0)};
+$('#sGo').addEventListener('click',startDone);
+$('#sSkip').addEventListener('click',startDone);
 window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
+// A first visit starts from a neutral two-person rig with nothing picked; the start page asks the rest.
+if(FRESH)setRiders(2,0);startState();
 fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();
 // Porter Tech theme toggle v1 · Copyright (C) 2026 Porter Tech LLC · SPDX-License-Identifier: AGPL-3.0-or-later
 // Source of truth: https://github.com/PorterTechnologies/vibecoded/tree/main/theme (each app keeps a copy).
