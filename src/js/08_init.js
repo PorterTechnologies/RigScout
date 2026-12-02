@@ -52,22 +52,25 @@ function fillFilters(){const F=S.F,L=S.L;
  $('#bodyChips').innerHTML=BCH.map(([k,l])=>`<button class="chip" data-b="${k}" aria-pressed="${k?F.bodies.includes(k):!F.bodies.length}">${l}</button>`).join('');
  const ys=[];for(let y=2000;y<=2026;y++)ys.push(y);
  $('#y0').innerHTML=ys.map(y=>`<option${y===F.y0?' selected':''}>${y}</option>`).join('');$('#y1').innerHTML=ys.map(y=>`<option${y===F.y1?' selected':''}>${y}</option>`).join('');
- $('#q').value=F.q;$('#ftow').value=F.tow||'';$('#fmpg').value=F.mpg||'';$('#fleg').value=F.leg3||'';$('#fcargo').value=F.cargo3||'';$('#fcap').checked=!!F.cap;$('#fawd').checked=!!F.awd;
+ $('#fmk').innerHTML='<option value="">Any make</option>'+makeList().map(m=>`<option${m===F.mk?' selected':''}>${esc(m)}</option>`).join('');
+ $('#fmd').innerHTML='<option value="">Any model</option>'+modelList(F).map(([v,l])=>`<option value="${esc(v)}"${v===F.md?' selected':''}>${esc(l)}</option>`).join('');
+ $('#q').value=F.q;$('#ftowAuto').checked=!!F.towAuto;$('#ftow').disabled=!!F.towAuto;$('#ftow').value=minTow()||'';$('#fmpg').value=F.mpg||'';$('#fleg').value=F.leg3||'';$('#fcargo').value=F.cargo3||'';$('#fcap').checked=!!F.cap;$('#fawd').checked=!!F.awd;
  ['gas','diesel','hybrid'].forEach(f=>$('#f'+f).checked=!!F.fuel[f]);$('#sort').value=F.sort;
  $('#zip').value=L.zip;$('#rad').value=L.rad;$('#lprice').value=L.price||'';$('#lmiles').value=L.miles||'';$('#cl').value=L.cl}
-function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0];F.q=$('#q').value.slice(0,60);F.tow=num($('#ftow').value);F.mpg=num($('#fmpg').value);F.leg3=num($('#fleg').value);F.cargo3=num($('#fcargo').value);F.cap=$('#fcap').checked?1:0;F.awd=$('#fawd').checked?1:0;
+function readFilters(){const F=S.F,L=S.L;F.y0=+$('#y0').value;F.y1=+$('#y1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0];F.q=$('#q').value.slice(0,60);F.mk=$('#fmk').value;F.md=$('#fmd').value;if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md='';F.towAuto=$('#ftowAuto').checked?1:0;if(!F.towAuto)F.tow=num($('#ftow').value);F.mpg=num($('#fmpg').value);F.leg3=num($('#fleg').value);F.cargo3=num($('#fcargo').value);F.cap=$('#fcap').checked?1:0;F.awd=$('#fawd').checked?1:0;
  ['gas','diesel','hybrid'].forEach(f=>F.fuel[f]=$('#f'+f).checked?1:0);F.sort=$('#sort').value;
  L.zip=$('#zip').value.replace(/\D/g,'').slice(0,5);L.rad=num($('#rad').value)||150;L.price=num($('#lprice').value);L.miles=num($('#lmiles').value);L.cl=$('#cl').value.toLowerCase().replace(/[^a-z]/g,'').slice(0,24)}
 
 // ===== Render scheduling, routing, events =====
 let rq=0;const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));
-function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer()}
+function renderAll(){renderRigs();renderCompare();renderSaved();renderLot();renderTrailer();if(!$('#v-start').hidden)renderStart()}
 function schedule(){if(rq)return;rq=1;raf(()=>{rq=0;renderAll()})}
-function route(){const v=(location.hash||'#rigs').slice(1),ok=['rigs','lot','compare','saved'].includes(v)?v:'rigs';
- $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig()}
+// With no hash, a visitor who hasn't answered the start page yet lands on it.
+function route(){const v=location.hash.slice(1)||(S.done?'rigs':'start'),ok=['start','rigs','lot','compare','saved'].includes(v)?v:'rigs';
+ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));if(ok==='rigs')drawRig();if(ok==='start')fillStart()}
 function pin(k){const i=S.pins.indexOf(k);if(i>=0)S.pins.splice(i,1);else{S.pins.push(k);if(S.pins.length>3)S.pins.shift()}save();schedule()}
 document.addEventListener('click',ev_=>{const b=ev_.target.closest('[data-act],[data-b],[data-w],[data-o="del"]');if(!b)return;
- if(b.dataset.b!==undefined){const k=b.dataset.b,F=S.F;if(!k)F.bodies=[];else{const i=F.bodies.indexOf(k);i>=0?F.bodies.splice(i,1):F.bodies.push(k)}save();fillFilters();schedule();return}
+ if(b.dataset.b!==undefined){const k=b.dataset.b,F=S.F;if(!k)F.bodies=[];else{const i=F.bodies.indexOf(k);i>=0?F.bodies.splice(i,1):F.bodies.push(k)}if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md='';save();fillFilters();schedule();return}
  if(b.dataset.w!==undefined){S.P.trailer=num(b.dataset.w);$('#trailer').value=S.P.trailer;save();schedule();return}
  if(b.dataset.o==='del'){S.P.occ.splice(+b.dataset.i,1);occRows();save();schedule();return}
  const a=b.dataset.act,k=b.dataset.k;
@@ -90,7 +93,7 @@ $('#rigedit').addEventListener('input',e=>{const t=e.target;if(t.closest('[data-
  else readRig();save();schedule()});
 $('#addOcc').addEventListener('click',()=>{S.P.occ.push({n:'Person',w:150,kid:0});occRows();save();schedule()});
 $('#rigReset').addEventListener('click',()=>{S.P=clone(DEF.P);fillRig();save();schedule()});
-$('#fpanel').addEventListener('input',()=>{readFilters();save();schedule()});
+$('#fpanel').addEventListener('input',e=>{readFilters();if(['fmk','fmd','ftowAuto'].includes(e.target.id))fillFilters();save();schedule()});
 $('#sort').addEventListener('change',()=>{readFilters();save();schedule()});
 $('#fBtn').addEventListener('click',()=>{const p=$('#fpanel');p.hidden=!p.hidden;$('#fBtn').setAttribute('aria-expanded',String(!p.hidden))});
 $('#fReset').addEventListener('click',()=>{S.F=clone(DEF.F);S.L=clone(DEF.L);fillFilters();save();schedule()});
@@ -112,7 +115,37 @@ $('#svBtn').addEventListener('click',()=>{const g=getK(S.lot.k)||getK(key(DB[0],
  S.saved.unshift(item);save();renderSaved();$('#svMsg').textContent=url&&!item.url?'Saved — the link was left off because it doesn’t start with https://.':'Saved to your list.'});
 $('#csvBtn').addEventListener('click',async()=>{const t=csv();try{await navigator.clipboard.writeText(t);$('#csvMsg').textContent='Copied — paste into a spreadsheet.'}catch(e){$('#csvMsg').textContent='Copy was blocked here; select the text below.';$('#savedList').insertAdjacentHTML('afterbegin',`<textarea readonly>${esc(t)}</textarea>`)}});
 $('#syncOn').addEventListener('change',e=>{S.sync=e.target.checked?1:0;save(false);if(S.sync)startSync();else{if(unsub){unsub();unsub=null}inited=false;setSync('Sync off — saving on this device only.')}});
+// ===== Start page =====
+function startChanged(){save();fillRig();fillFilters();renderStart();schedule()}
+$('#v-start').addEventListener('click',e=>{const b=e.target.closest('[data-tow],[data-sz],[data-vt]');if(!b||b.disabled)return;
+ if(b.dataset.tow!==undefined)setTow(b.dataset.tow);
+ else if(b.dataset.sz!==undefined)setTow(startState().tow,b.dataset.sz);
+ else toggleType(b.dataset.vt);
+ startChanged();if(b.dataset.vt===undefined)fillStart()});
+$('#v-start').addEventListener('input',e=>{const t=e.target,id=t.id,P=S.P,F=S.F,L=S.L;
+ if(id==='sW')P.trailer=Math.max(0,num(t.value));
+ else if(id==='sLen')P.tlen=Math.max(0,num(t.value));
+ else if(id==='sAd'||id==='sKd'){if(t.value==='')return;setRiders($('#sAd').value,$('#sKd').value)}
+ else if(id==='sMk'){F.mk=t.value;if(F.md&&!modelList(F).some(([m])=>m===F.md))F.md=''}
+ else if(id==='sMd')F.md=t.value;
+ else if(id==='sY0'||id==='sY1'){F.y0=+$('#sY0').value;F.y1=+$('#sY1').value;if(F.y0>F.y1)[F.y0,F.y1]=[F.y1,F.y0]}
+ else if(id==='sCap')F.cap=t.checked?1:0;
+ else if(id==='sAwd')F.awd=t.checked?1:0;
+ else if(/^s(gas|diesel|hybrid)$/.test(id))F.fuel[id.slice(1)]=t.checked?1:0;
+ else if(id==='sMpg')F.mpg=num(t.value);
+ else if(id==='sTow')F.tow=num(t.value);
+ else if(id==='sTowAuto'){F.towAuto=t.checked?1:0;if(!F.towAuto){F.tow=minTowFor(P.trailer);$('#sTow').value=F.tow||''}}
+ else if(id==='sPrice')L.price=num(t.value);
+ else if(id==='sZip')L.zip=t.value.replace(/\D/g,'').slice(0,5);
+ else if(id==='sSort')F.sort=t.value;
+ else return;
+ startChanged()});
+const startDone=()=>{S.done=1;save();location.hash='#rigs';window.scrollTo(0,0)};
+$('#sGo').addEventListener('click',startDone);
+$('#sSkip').addEventListener('click',startDone);
 window.addEventListener('hashchange',route);
 try{new ResizeObserver(()=>drawRig()).observe($('#fig'))}catch(e){window.addEventListener('resize',drawRig)}
 if(matchMedia('(min-width:1000px)').matches)$('#rigedit').open=true;
+// A first visit starts from a neutral two-person rig with nothing picked; the start page asks the rest.
+if(FRESH)setRiders(2,0);startState();
 fillPick();fillRig();fillFilters();fillLotSelects();route();renderAll();initCaps();

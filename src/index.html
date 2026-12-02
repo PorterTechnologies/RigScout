@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--@CSP-->
 <meta name="referrer" content="no-referrer">
-<title>RigScout · family tow-vehicle finder</title>
-<meta name="description" content="Find used 3-row SUVs, vans and crew-cab pickups that carry the whole family and tow your trailer: payload, tongue weight, tow rating, axle ratio and seating checked together.">
+<title>RigScout · used tow-vehicle finder</title>
+<meta name="description" content="Tell RigScout what you tow, from a pop-up camper to a fifth wheel or a boat, and the kind of vehicle you want. It finds used SUVs, vans and pickups that tow it, with payload, tongue weight, tow rating and seating checked together.">
 <meta name="theme-color" content="#0e0e0e">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3c437'/%3E%3Cpath d='M5 19h15v5H5z' fill='%2316130a'/%3E%3Cpath d='M19 15h4v9h-4z' fill='%2316130a'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%2316130a'/%3E%3C/svg%3E">
@@ -21,6 +21,7 @@
  <a class="pt-home" href="https://portertech.llc/vibecoded/" aria-label="All Porter Tech apps"><span class="pt-mark" aria-hidden="true"></span></a>
  <div class="brand"><i></i>RigScout</div>
  <nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#start" data-v="start">Start</a>
   <a href="#rigs" data-v="rigs">Rigs</a>
   <a href="#lot" data-v="lot">At the lot</a>
   <a href="#compare" data-v="compare">Compare <b id="pinN"></b></a>
@@ -29,8 +30,44 @@
  <button type="button" class="pt-toggle" data-pt-toggle data-next="light" aria-label="Switch to light theme" title="Switch to light theme"><svg class="pt-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="pt-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
 </div></header>
 <main class="wrap">
+<section class="view" id="v-start" hidden>
+ <div class="lead"><h2 class="big">What are you towing?</h2><p class="sub">Start with the trailer, then the kind of vehicle you want. RigScout checks every used tow vehicle it knows against your answers: tow rating, payload, hitch and seats.</p></div>
+ <div class="steps">
+  <section class="panel step" aria-labelledby="st1h"><h3 id="st1h"><span class="stepn" aria-hidden="true">1</span>What do you want to tow?</h3>
+   <div class="tiles" id="towTiles" role="group" aria-label="What you tow"></div>
+   <div id="towMore" class="fields stepmore" hidden>
+    <div class="chips wrapchips" id="towSizes" aria-label="Trailer size"></div>
+    <div class="two"><label class="f">Loaded weight, roughly (lb)<input id="sW" type="number" inputmode="numeric" min="0" step="100"></label><label class="f">Length (ft)<input id="sLen" type="number" inputmode="numeric" min="0" placeholder="optional"></label></div>
+    <p class="meta" id="towNote"></p>
+   </div>
+  </section>
+  <section class="panel step" aria-labelledby="st2h"><h3 id="st2h"><span class="stepn" aria-hidden="true">2</span>What vehicle are you after?</h3>
+   <div class="tiles vt" id="vTypes" role="group" aria-label="Vehicle types"></div>
+   <div class="fgrid sgap">
+    <label class="f">Make<select id="sMk"></select></label>
+    <label class="f">Model<select id="sMd"></select></label>
+    <label class="f">Model years from<select id="sY0"></select></label>
+    <label class="f">to<select id="sY1"></select></label>
+   </div>
+   <h4>Who rides along</h4>
+   <div class="two"><label class="f">People 13 and older<input id="sAd" type="number" inputmode="numeric" min="1" max="15"></label><label class="f">Kids under 13<input id="sKd" type="number" inputmode="numeric" min="0" max="14"></label></div>
+   <h4>What matters to you</h4>
+   <div class="tgs"><label class="tg"><input type="checkbox" id="sCap"> Captain’s chairs</label><label class="tg"><input type="checkbox" id="sAwd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="sgas"> Gas</label><label class="tg"><input type="checkbox" id="sdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="shybrid"> Hybrid</label></div>
+   <div class="fgrid">
+    <label class="f">Min tow rating (lb)<input id="sTow" type="number" inputmode="numeric" step="500" min="0"></label>
+    <label class="f">Min combined MPG<input id="sMpg" type="number" inputmode="numeric" min="0"></label>
+    <label class="f">Budget, max price ($)<input id="sPrice" type="number" inputmode="numeric" min="0" step="1000"></label>
+    <label class="f">ZIP for listing searches<input id="sZip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+    <label class="f">Sort results by<select id="sSort"></select></label>
+   </div>
+   <label class="tg"><input type="checkbox" id="sTowAuto"> Set the min tow rating from my trailer</label>
+   <p class="meta">Budget and ZIP go into the listing-site searches; RigScout itself doesn’t track prices.</p>
+  </section>
+ </div>
+ <div class="startgo panel"><p class="count" id="sCount" role="status" aria-live="polite"></p><div class="acts"><button class="pri" id="sGo" type="button">Show matching vehicles</button><button class="ghost" id="sSkip" type="button">Skip to the full list</button></div></div>
+</section>
 <section class="view" id="v-rigs">
- <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p></div>
+ <div class="lead"><h1 id="headline">Loading the numbers…</h1><p class="sub" id="subline"></p><p class="leadacts"><a class="btn mini" href="#start">Change what you tow or want</a></p></div>
  <div class="grid">
   <aside class="rigpanel" aria-label="Your rig">
    <div class="fig" id="fig"><svg id="rigsvg" role="img" aria-label="Side view of the selected tow vehicle and trailer"></svg></div>
@@ -73,13 +110,14 @@
    <div id="fpanel" class="fpanel" hidden>
     <div class="fgrid">
      <label class="f">Model years from<select id="y0"></select></label><label class="f">to<select id="y1"></select></label>
+     <label class="f">Make<select id="fmk"></select></label><label class="f">Model<select id="fmd"></select></label>
      <label class="f">Search<input id="q" placeholder="suburban, diesel, ford…"></label>
      <label class="f">Min tow rating (lb)<input id="ftow" type="number" inputmode="numeric" step="500" min="0"></label>
      <label class="f">Min combined MPG<input id="fmpg" type="number" inputmode="numeric" min="0"></label>
      <label class="f">Min 3rd-row legroom (in)<input id="fleg" type="number" inputmode="decimal" step="0.5" min="0"></label>
      <label class="f">Min cargo behind 3rd row (cu ft)<input id="fcargo" type="number" inputmode="numeric" min="0"></label>
     </div>
-    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label></div>
+    <div class="tgs"><label class="tg"><input type="checkbox" id="fcap"> Captain’s chairs (“pilot seats”)</label><label class="tg"><input type="checkbox" id="fawd"> 4WD / AWD only</label><label class="tg"><input type="checkbox" id="fgas"> Gas</label><label class="tg"><input type="checkbox" id="fdiesel"> Diesel</label><label class="tg"><input type="checkbox" id="fhybrid"> Hybrid</label><label class="tg"><input type="checkbox" id="ftowAuto"> Min tow rating from my trailer</label></div>
     <h4>Listing searches</h4>
     <div class="fgrid">
      <label class="f">ZIP code<input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
@@ -134,7 +172,7 @@
   <p>Each vehicle shows its sources and a confidence tag per number group: <span class="cf v">Verified</span> matches a factory towing guide or published spec sheet, <span class="cf m">Partly verified</span> mixes the two, <span class="cf rep">Owner-reported</span> comes from owner forums, <span class="cf r">Unverified</span> hasn’t been checked against a published source yet. No listing site publishes tow ratings or axle ratios, so the tool filters by spec here and hands the search to the listing sites.</p>
  </details>
  <p>RigScout is a planning aid, not a safety certification: confirm every rating on the vehicle’s own door stickers and owner’s manual before you tow. Vehicle names are trademarks of their owners; RigScout isn’t affiliated with any automaker or listing site.</p>
- <p>RigScout v1.3 · vehicle data compiled and source-checked November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
+ <p>RigScout v1.4 · vehicle data compiled and source-checked November 2026 · your rig, filters and saved list stay in this browser<span id="syncNote" hidden> unless you turn on sync</span>. A VIN goes to NHTSA’s public decoder only when you press Look up.</p>
  <p>© 2026 Porter Tech LLC · free software under the <a href="https://github.com/PorterTechnologies/RigScout/blob/main/LICENSE" rel="license">GNU AGPL v3 or later</a> · <a href="https://github.com/PorterTechnologies/RigScout">Source code</a></p>
 </footer>
 </main>

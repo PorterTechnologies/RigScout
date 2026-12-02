@@ -1,13 +1,14 @@
 # RigScout
 
-Find a used tow vehicle that carries the whole family **and** the trailer.
+Find a used tow vehicle that carries your people **and** whatever you tow.
 
 **Live:** https://portertech.llc/vibecoded/RigScout/
 
-Listing sites filter by price and mileage. None of them filter by payload, tongue weight, axle ratio or seating with a car seat in every row, and those are the numbers that decide whether a family of six can tow a travel trailer safely. RigScout checks them together.
+Listing sites filter by price and mileage. None of them filter by payload, tongue weight, axle ratio or seating with a car seat in every row, and those are the numbers that decide whether a vehicle can tow your trailer safely with everyone aboard. RigScout checks them together.
 
 ## What it does
 
+- **Start.** A first visit opens on two questions instead of assuming a rig. What do you tow: a travel trailer, fifth wheel, pop-up or teardrop, toy hauler, boat, utility or cargo trailer, car hauler, horse trailer, or nothing? Pick a size or type a rough loaded weight. Then what vehicle are you after: type (3-row SUV, heavy-duty SUV, crossover, minivan, passenger van, half-ton or heavy-duty pickup), make, model, model years, who rides along, captain’s chairs, 4WD, fuel, MPG, budget and ZIP for the listing searches. The tow choice sets the defaults: a fifth wheel searches only pickups and uses a 20% pin weight, a boat keeps its lighter tongue, and the trailer weight (rounded up to the next 500 lb) becomes the minimum tow rating, which you can switch off. Each type shows its strongest rating, and the page counts what fits as you answer. Returning visitors go straight to their results, and Start is one tab away.
 - **Rigs.** Checks 36 vehicle generations from 2000 to 2025 (3-row SUVs, heavy-duty SUVs, passenger vans, crew-cab and HD pickups, crossovers, minivans) against your rig:
   - payload left after people, cargo, tongue weight and hitch hardware
   - tow rating against your guideline (80% by default)
